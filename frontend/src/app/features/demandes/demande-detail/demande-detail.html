@@ -142,6 +142,10 @@
     <p class="text-xs font-semibold uppercase tracking-widest text-gray-400 mb-3">Livraison</p>
     <div class="flex items-center gap-2">
       <p-tag [value]="labelStatut(d.livraison.statut)" [severity]="severite(d.livraison.statut)" />
+      @if (!estExpediteur()) {
+      <a [routerLink]="['/livraisons', d.livraison.id_livraison]" class="text-sm text-blue-600 hover:underline">Voir la
+        livraison</a>
+      }
       @if (d.livraison.motif_inachevement) { <span class="text-gray-500">{{ d.livraison.motif_inachevement }}</span> }
     </div>
   </section>

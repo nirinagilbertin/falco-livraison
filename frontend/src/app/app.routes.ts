@@ -68,6 +68,16 @@ export const routes: Routes = [
         path: 'demandes/:id',
         loadComponent: () => import('./features/demandes/demande-detail/demande-detail').then((m) => m.DemandeDetail),
       },
+            {
+        path: 'livraisons',
+        canActivate: [roleGuard('administrateur', 'gestionnaire', 'superviseur')],
+        loadComponent: () => import('./features/livraisons/livraisons/livraisons').then((m) => m.Livraisons),
+      },
+      {
+        path: 'livraisons/:id',
+        canActivate: [roleGuard('administrateur', 'gestionnaire', 'superviseur')],
+        loadComponent: () => import('./features/livraisons/livraison-detail/livraison-detail').then((m) => m.LivraisonDetail),
+      },
     ],
   },
   { path: '**', redirectTo: '' },

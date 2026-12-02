@@ -19,6 +19,7 @@ export function severiteStatut(s: string): Severity {
     case 'occupe':
     case 'en_attente':
     case 'inachevee':
+    case 'expiree':
       return 'warn';
     case 'inactif':
     case 'inactive':
@@ -32,7 +33,33 @@ export function severiteStatut(s: string): Severity {
   }
 }
 
+const LIBELLES: Record<string, string> = {
+  en_attente: 'En attente',
+  en_cours: 'En cours',
+  validee: 'Validée',
+  verifiee: 'Vérifiée',
+  annulee: 'Annulée',
+  affectee: 'Affectée',
+  terminee: 'Terminée',
+  inachevee: 'Inachevée',
+  acceptee: 'Acceptée',
+  refusee: 'Refusée',
+  expiree: 'Expirée',
+  a_recuperer: 'À récupérer',
+  recupere: 'Récupéré',
+  livre: 'Livré',
+  depose: 'Déposé',
+  occupe: 'Occupé',
+  hors_service: 'Hors service',
+  en_service: 'En service',
+  en_maintenance: 'En maintenance',
+  nouvelle: 'Nouvelle',
+  resolue: 'Résolue',
+  resolu: 'Résolu',
+};
+
 export function labelStatut(s: string): string {
+  if (LIBELLES[s]) return LIBELLES[s];
   const t = s.replace(/_/g, ' ');
   return t.charAt(0).toUpperCase() + t.slice(1);
 }

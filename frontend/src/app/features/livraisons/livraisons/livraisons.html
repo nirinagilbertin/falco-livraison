@@ -1,0 +1,89 @@
+<div class="flex flex-col gap-6">
+  <div class="flex flex-wrap items-center justify-between gap-4">
+    <div>
+      <h1 class="text-2xl font-semibold tracking-tight">Livraisons</h1>
+      <p class="text-sm text-gray-500">Suivi des livraisons, mis à jour automatiquement toutes les 30 secondes.</p>
+    </div>
+    <div class="flex gap-2">
+      <p-button icon="pi pi-refresh" severity="secondary" [outlined]="true" (onClick)="recharger()" />
+      @if (peutAgir) {
+        <p-button label="Lancer la redistribution" icon="pi pi-replay" severity="secondary" [outlined]="true" [loading]="redistribution()" (onClick)="redistribuer()" />
+      }
+    </div>
+  </div>
+
+  <div class="flex flex-wrap items-center gap-3">
+    <input pInputText [formControl]="recherche" placeholder="N° de suivi, adresse, expéditeur…" class="w-full sm:w-80" />
+    <p-select
+      [options]="statuts"
+      optionLabel="label"
+      optionValue="value"
+      placeholder="Tous les statuts"
+      [showClear]="true"
+      [formControl]="filtreStatut"
+      class="w-full sm:w-52"
+    />
+    <label class="flex items-center gap-2 text-sm text-gray-600">
+      <p-checkbox [formControl]="sansLivreur" [binary]="true" inputId="sans" />
+      Sans livreur
+    </label>
+  </div>
+
+  <div class="bg-white border border-gray-100 rounded-2xl overflow-hidden">
+    <p-table
+      [value]="items()"
+      [lazy]="true"
+      (onLazyLoad)="charger($event)"
+      [paginator]="true"
+      [rows]="20"
+      [rowsPerPageOptions]="[10, 20, 50]"
+      [totalRecords]="total()"
+      [loading]="loading()"
+      [scrollable]="true"
+    >
+      <ng-template #header>
+        <tr>
+          <th>N° de suivi</th>
+          <th>Expéditeur</th>
+          <th>Trajet</th>
+          <th>Livreur</th>
+          <th>Livraison</th>
+          <th>Créée le</th>
+        </tr>
+      </ng-template>
+      <ng-template #body let-l>
+        <tr>
+          <td>
+            <a [routerLink]="['/livraisons', l.id_livraison]" class="font-medium text-blue-600 hover:underline">{{ l.numero_suivi }}</a>
+          </td>
+          <td class="text-sm">{{ l.expediteur_nom }}</td>
+          <td class="text-sm max-w-xs">
+            <div class="truncate">{{ l.adresse_recuperation }}</div>
+            <div class="truncate text-gray-400">→ {{ l.adresse_livraison }}</div>
+            <div class="text-xs text-gray-400">{{ l.distance_estimee | number: '1.0-2' }} km</div>
+          </td>
+          <td class="text-sm">
+            @if (l.livreur_nom) {
+              {{ l.livreur_nom }}
+            } @else if (l.proposition_livreur_nom) {
+              <span class="text-gray-500">{{ l.proposition_livreur_nom }}</span>
+              <div class="text-xs text-amber-600">proposition en attente</div>
+            } @else {
+              <span class="text-gray-400">—</span>
+            }
+          </td>
+          <td>
+            <p-tag [value]="labelStatut(l.statut)" [severity]="severite(l.statut)" />
+            @if (l.statut === 'inachevee' && l.motif_inachevement) {
+              <div class="text-xs text-gray-400 mt-1 max-w-48 truncate">{{ l.motif_inachevement }}</div>
+            }
+          </td>
+          <td class="text-sm text-gray-500 whitespace-nowrap">{{ l.date_creation | date: 'dd/MM/yyyy HH:mm' }}</td>
+        </tr>
+      </ng-template>
+      <ng-template #emptymessage>
+        <tr><td colspan="6" class="text-center py-8 text-gray-400">Aucune livraison</td></tr>
+      </ng-template>
+    </p-table>
+  </div>
+</div>
