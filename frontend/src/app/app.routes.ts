@@ -78,6 +78,11 @@ export const routes: Routes = [
         canActivate: [roleGuard('administrateur', 'gestionnaire', 'superviseur')],
         loadComponent: () => import('./features/livraisons/livraison-detail/livraison-detail').then((m) => m.LivraisonDetail),
       },
+      {
+        path: 'carte',
+        canActivate: [roleGuard('administrateur', 'gestionnaire', 'superviseur')],
+        loadComponent: () => import('./features/suivi/carte-suivi/carte-suivi').then((m) => m.CarteSuivi),
+      },
     ],
   },
   { path: '**', redirectTo: '' },

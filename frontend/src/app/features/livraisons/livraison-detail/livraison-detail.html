@@ -79,6 +79,8 @@
       </section>
     </div>
 
+    <app-suivi-livraison [livraison]="l" />
+
     <section class="bg-white border border-gray-100 rounded-2xl overflow-hidden">
       <p class="text-xs font-semibold uppercase tracking-widest text-gray-400 p-6 pb-2">Colis</p>
       <p-table [value]="l.colis" [scrollable]="true">

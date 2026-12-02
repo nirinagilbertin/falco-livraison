@@ -1,0 +1,26 @@
+<section class="bg-white border border-gray-100 rounded-2xl p-6 flex flex-col gap-4">
+  <div class="flex flex-wrap items-center justify-between gap-3">
+    <p class="text-xs font-semibold uppercase tracking-widest text-gray-400">Suivi géographique</p>
+    <div class="flex flex-wrap gap-4 text-xs text-gray-500">
+      <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-violet-600"></span> Récupération</span>
+      <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-red-600"></span> Livraison</span>
+      <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-blue-600"></span> Livreur / itinéraire</span>
+      <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span> Trajet parcouru</span>
+    </div>
+  </div>
+
+  @if (resume(); as r) {
+    <div class="rounded-xl bg-blue-50 text-blue-900 text-sm p-3 flex flex-wrap items-center gap-x-4 gap-y-1">
+      <span class="font-medium">{{ r.etape }}</span>
+      <span>{{ r.distance | number: '1.0-2' }} km</span>
+      <span>≈ {{ r.duree | number: '1.0-0' }} min</span>
+      @if (r.approx) { <span class="text-amber-700">Tracé approximatif (service de routage indisponible)</span> }
+    </div>
+  }
+
+  @if (texteLivreur(); as t) {
+    <p class="text-sm" [class]="positionAncienne() ? 'text-amber-700' : 'text-gray-600'">{{ t }}</p>
+  }
+
+  <app-tracking-map [marqueurs]="marqueurs()" [lignes]="lignes()" hauteur="24rem" />
+</section>

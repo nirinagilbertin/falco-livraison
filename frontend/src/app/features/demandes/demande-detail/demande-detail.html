@@ -151,6 +151,10 @@
   </section>
   }
 
+  @if (estExpediteur() && d.livraison?.statut === 'en_cours') {
+  <app-suivi-expediteur [idLivraison]="d.livraison!.id_livraison" />
+  }
+
   @if (d.historique?.length) {
   <section class="bg-white border border-gray-100 rounded-2xl p-6">
     <p class="text-xs font-semibold uppercase tracking-widest text-gray-400 mb-4">Historique</p>

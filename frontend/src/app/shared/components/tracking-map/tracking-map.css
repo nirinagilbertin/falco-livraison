@@ -1,0 +1,30 @@
+:host {
+  display: block;
+}
+
+.carte {
+  width: 100%;
+  border-radius: 0.75rem;
+  border: 1px solid #f3f4f6;
+}
+
+.recentrer {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  z-index: 1000;
+  width: 2rem;
+  height: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  border: 1px solid #d1d5db;
+  border-radius: 0.5rem;
+  color: #374151;
+  cursor: pointer;
+}
+
+.recentrer:hover {
+  background: #f9fafb;
+}

@@ -61,6 +61,10 @@ export interface LivraisonFiche {
     adresse_livraison: string;
     distance_estimee: Montant;
     poids_total: Montant;
+    latitude_recuperation: Montant;
+    longitude_recuperation: Montant;
+    latitude_livraison: Montant;
+    longitude_livraison: Montant;
   };
   expediteur: { nom_complet: string; telephone: string } | null;
   colis: ColisFiche[];

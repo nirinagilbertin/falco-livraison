@@ -1,0 +1,15 @@
+<section class="bg-white border border-gray-100 rounded-2xl p-6 flex flex-col gap-4">
+  <div class="flex items-center justify-between">
+    <p class="text-xs font-semibold uppercase tracking-widest text-gray-400">Suivi en direct</p>
+    <span class="text-xs text-gray-400">Mise à jour automatique</span>
+  </div>
+
+  @if (position(); as p) {
+    <p class="text-sm" [class]="p.ancienne ? 'text-amber-700' : 'text-gray-600'">
+      Dernière position du livreur : {{ texteAge() }}{{ p.ancienne ? ' (ancienne)' : '' }}.
+    </p>
+    <app-tracking-map [marqueurs]="marqueurs()" hauteur="20rem" />
+  } @else {
+    <p class="text-sm text-gray-500">La position du livreur n'est pas encore disponible.</p>
+  }
+</section>

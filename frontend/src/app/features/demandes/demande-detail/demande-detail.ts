@@ -14,10 +14,11 @@ import { DemandeService } from '../../../core/services/demande.service';
 import { NotifyService } from '../../../core/services/notify.service';
 import { labelStatut, severiteStatut } from '../../../shared/utils/statut';
 import { PaiementsDemande } from '../paiements-demande/paiements-demande';
+import { SuiviExpediteur } from '../suivi-expediteur/suivi-expediteur';
 
 @Component({
   selector: 'app-demande-detail',
-  imports: [DatePipe, DecimalPipe, ReactiveFormsModule, RouterLink, TableModule, TagModule, ButtonModule, DialogModule, TextareaModule, PaiementsDemande],
+  imports: [DatePipe, DecimalPipe, ReactiveFormsModule, RouterLink, TableModule, TagModule, ButtonModule, DialogModule, TextareaModule, PaiementsDemande, SuiviExpediteur],
   templateUrl: './demande-detail.html',
   styleUrl: './demande-detail.css',
 })

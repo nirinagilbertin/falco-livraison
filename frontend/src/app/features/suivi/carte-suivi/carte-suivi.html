@@ -1,0 +1,53 @@
+<div class="flex flex-col gap-6">
+  <div class="flex flex-wrap items-center justify-between gap-4">
+    <div>
+      <h1 class="text-2xl font-semibold tracking-tight">Carte de suivi</h1>
+      <p class="text-sm text-gray-500">Position des livreurs, actualisée toutes les 15 secondes.</p>
+    </div>
+    <div class="flex items-center gap-3 text-sm text-gray-500">
+      @if (maj(); as m) { <span>Mis à jour à {{ m | date: 'HH:mm:ss' }}</span> }
+      <p-button icon="pi pi-refresh" severity="secondary" [outlined]="true" [loading]="loading()" (onClick)="charger()" />
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 xl:grid-cols-3 gap-4">
+    <section class="xl:col-span-2 bg-white border border-gray-100 rounded-2xl p-4 flex flex-col gap-3">
+      <div class="flex flex-wrap gap-4 text-xs text-gray-500">
+        <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-green-600"></span> Libre</span>
+        <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-blue-600"></span> Occupé</span>
+        <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-gray-400"></span> Hors service ou position ancienne</span>
+      </div>
+      <app-tracking-map [marqueurs]="marqueurs()" hauteur="32rem" />
+    </section>
+
+    <section class="bg-white border border-gray-100 rounded-2xl p-4">
+      <p class="text-xs font-semibold uppercase tracking-widest text-gray-400 mb-3">
+        Livreurs ({{ localises().length }}/{{ livreurs().length }} localisés)
+      </p>
+
+      <ul class="flex flex-col gap-2 max-h-[32rem] overflow-y-auto">
+        @for (l of livreurs(); track l.id_livreur) {
+          <li>
+            <button
+              type="button"
+              class="w-full text-left rounded-xl border border-gray-100 px-3 py-2 hover:bg-gray-50 disabled:opacity-60 disabled:cursor-default disabled:hover:bg-transparent"
+              [disabled]="!estLocalise(l)"
+              (click)="centrer(l)"
+            >
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-sm font-medium">{{ l.prenom }} {{ l.nom }}</span>
+                <p-tag [value]="labelStatut(l.disponibilite)" [severity]="severite(l.disponibilite)" />
+              </div>
+              <div class="text-xs text-gray-400 mt-1">
+                {{ ageTexte(l.age_secondes) }}{{ l.ancienne ? ' · ancienne' : '' }}
+                @if (l.numero_suivi_en_cours) { · {{ l.numero_suivi_en_cours }} }
+              </div>
+            </button>
+          </li>
+        } @empty {
+          <li class="text-sm text-gray-400 py-4 text-center">{{ loading() ? 'Chargement…' : 'Aucun livreur' }}</li>
+        }
+      </ul>
+    </section>
+  </div>
+</div>

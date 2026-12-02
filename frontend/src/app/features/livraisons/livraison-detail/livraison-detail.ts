@@ -13,10 +13,11 @@ import { NotifyService } from '../../../core/services/notify.service';
 import { messagesServeur } from '../../../shared/utils/form-errors';
 import { labelStatut, severiteStatut } from '../../../shared/utils/statut';
 import { AffecterDialog } from '../affecter-dialog/affecter-dialog';
+import { SuiviLivraison } from '../suivi-livraison/suivi-livraison';
 
 @Component({
   selector: 'app-livraison-detail',
-  imports: [DatePipe, DecimalPipe, RouterLink, TableModule, TagModule, ButtonModule, AffecterDialog],
+  imports: [DatePipe, DecimalPipe, RouterLink, TableModule, TagModule, ButtonModule, AffecterDialog, SuiviLivraison],
   templateUrl: './livraison-detail.html',
   styleUrl: './livraison-detail.css',
 })
