@@ -15,10 +15,11 @@ import { NotifyService } from '../../../core/services/notify.service';
 import { labelStatut, severiteStatut } from '../../../shared/utils/statut';
 import { PaiementsDemande } from '../paiements-demande/paiements-demande';
 import { SuiviExpediteur } from '../suivi-expediteur/suivi-expediteur';
+import { DeclarerIncidentDialog } from '../../incidents/declarer-incident-dialog/declarer-incident-dialog';
 
 @Component({
   selector: 'app-demande-detail',
-  imports: [DatePipe, DecimalPipe, ReactiveFormsModule, RouterLink, TableModule, TagModule, ButtonModule, DialogModule, TextareaModule, PaiementsDemande, SuiviExpediteur],
+  imports: [DatePipe, DecimalPipe, ReactiveFormsModule, RouterLink, TableModule, TagModule, ButtonModule, DialogModule, TextareaModule, PaiementsDemande, SuiviExpediteur, DeclarerIncidentDialog],
   templateUrl: './demande-detail.html',
   styleUrl: './demande-detail.css',
 })
@@ -35,6 +36,8 @@ export class DemandeDetail {
   erreur = signal<string | null>(null);
   saving = signal(false);
   annulerOuvert = signal(false);
+  incidentOuvert = signal(false);
+  
   motif = new FormControl('', { nonNullable: true, validators: [Validators.maxLength(255)] });
 
   estExpediteur = computed(() => this.auth.role() === 'expediteur');

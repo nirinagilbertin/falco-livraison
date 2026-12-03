@@ -12,6 +12,10 @@
     </div>
     <div class="flex items-center gap-3">
       <p-tag [value]="labelStatut(d.statut)" [severity]="severite(d.statut)" />
+      @if (estExpediteur() && d.livraison && d.livraison.statut !== 'annulee') {
+      <p-button label="Déclarer un incident" icon="pi pi-exclamation-triangle" severity="secondary" [outlined]="true"
+        (onClick)="incidentOuvert.set(true)" />
+      }
       @if (peutAnnuler()) {
       <p-button label="Annuler la demande" icon="pi pi-times" severity="danger" [outlined]="true"
         (onClick)="ouvrirAnnulation()" />
@@ -60,8 +64,9 @@
         </div>
         <div class="flex justify-between">
           <dt class="text-gray-500">Frais définitifs</dt>
-          <dd class="font-medium">{{ d.frais_definitifs != null ? (d.frais_definitifs | number: '1.0-2') : 'après
-            vérification du colis' }}</dd>
+          <dd class="font-medium">
+            {{ d.frais_definitifs != null ? (d.frais_definitifs | number: '1.0-2') : 'après vérification du colis' }}
+          </dd>
         </div>
         @if (d.poids_total_estime != null) {
         <div class="flex justify-between">
@@ -175,6 +180,10 @@
       }
     </ol>
   </section>
+  }
+  @if (d.livraison) {
+  <app-declarer-incident-dialog [(visible)]="incidentOuvert" [idLivraison]="d.livraison.id_livraison"
+    [numeroSuivi]="d.numero_suivi" (declare)="recharger()" />
   }
   } @else {
   <div class="text-gray-400 text-sm">Chargement…</div>

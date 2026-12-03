@@ -1,0 +1,64 @@
+<p-dialog
+  [(visible)]="visible"
+  [modal]="true"
+  [draggable]="false"
+  [header]="incident() ? 'Incident n° ' + incident()!.id_incident : 'Incident'"
+  [style]="{ width: '34rem' }"
+>
+  @if (incident(); as i) {
+    <div class="flex flex-col gap-4">
+      <div class="flex flex-wrap items-center gap-2">
+        <p-tag [value]="labelStatut(i.statut)" [severity]="severite(i.statut)" />
+        <span class="text-sm font-medium">{{ libelleType(i.type_incident) }}</span>
+      </div>
+
+      <p class="text-sm whitespace-pre-line rounded-xl bg-gray-50 p-3">{{ i.description }}</p>
+
+      <dl class="grid grid-cols-2 gap-3 text-sm">
+        <div>
+          <dt class="text-gray-400">Livraison</dt>
+          <dd>
+            @if (estPersonnel) {
+              <a [routerLink]="['/livraisons', i.id_livraison]" (click)="visible.set(false)" class="text-blue-600 hover:underline">{{ i.numero_suivi }}</a>
+            } @else {
+              {{ i.numero_suivi }}
+            }
+          </dd>
+        </div>
+        <div><dt class="text-gray-400">Déclaré par</dt><dd>{{ i.declarant }} ({{ roleDeclarant(i) }})</dd></div>
+        <div><dt class="text-gray-400">Déclaré le</dt><dd>{{ i.date_creation | date: 'dd/MM/yyyy HH:mm' }}</dd></div>
+        <div><dt class="text-gray-400">Responsable</dt><dd>{{ i.responsable ?? '—' }}</dd></div>
+        @if (i.date_resolution) {
+          <div><dt class="text-gray-400">Résolu le</dt><dd>{{ i.date_resolution | date: 'dd/MM/yyyy HH:mm' }}</dd></div>
+        }
+      </dl>
+
+      @if (i.alertes?.length) {
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-widest text-gray-400 mb-2">Alerte associée</p>
+          <ul class="flex flex-col gap-2 text-sm">
+            @for (a of i.alertes; track a.id_alerte) {
+              <li class="flex flex-wrap items-center gap-2">
+                <p-tag [value]="libellePriorite(a.niveau_priorite)" [severity]="severitePriorite(a.niveau_priorite)" />
+                <span>{{ a.libelle }}</span>
+                <span class="text-gray-400">· {{ labelStatut(a.statut) }}</span>
+              </li>
+            }
+          </ul>
+        </div>
+      }
+
+      <div class="flex justify-end gap-2 pt-2">
+        <p-button label="Fermer" severity="secondary" [text]="true" (onClick)="visible.set(false)" />
+        @if (peutAgir() && i.statut === 'nouveau') {
+          <p-button label="Prendre en charge" icon="pi pi-user-edit" [loading]="enAction()" (onClick)="prendreEnCharge()" />
+        }
+        @if (peutAgir() && i.statut === 'en_cours') {
+          <p-button label="Marquer comme résolu" icon="pi pi-check" [loading]="enAction()" (onClick)="resoudre()" />
+        }
+      </div>
+    </div>
+  } @else {
+    <p class="text-sm text-gray-400 py-6 text-center">{{ erreur() ?? 'Chargement…' }}</p>
+  }
+</p-dialog>

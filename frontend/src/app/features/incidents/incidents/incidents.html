@@ -1,0 +1,65 @@
+<div class="flex flex-col gap-6">
+  <div>
+    <h1 class="text-2xl font-semibold tracking-tight">{{ estPersonnel ? 'Incidents' : 'Mes incidents' }}</h1>
+    <p class="text-sm text-gray-500">
+      {{ estPersonnel ? 'Problèmes signalés par les livreurs et les expéditeurs.' : "Pour déclarer un incident, ouvrez le détail de la demande concernée." }}
+    </p>
+  </div>
+
+  <p-select
+    [options]="statuts"
+    optionLabel="label"
+    optionValue="value"
+    placeholder="Tous les statuts"
+    [showClear]="true"
+    [formControl]="filtreStatut"
+    class="w-full sm:w-56"
+  />
+
+  <div class="bg-white border border-gray-100 rounded-2xl overflow-hidden">
+    <p-table
+      [value]="items()"
+      [lazy]="true"
+      (onLazyLoad)="charger($event)"
+      [paginator]="true"
+      [rows]="20"
+      [rowsPerPageOptions]="[10, 20, 50]"
+      [totalRecords]="total()"
+      [loading]="loading()"
+      [scrollable]="true"
+    >
+      <ng-template #header>
+        <tr>
+          <th>N°</th>
+          <th>Type</th>
+          <th>Livraison</th>
+          @if (estPersonnel) { <th>Déclaré par</th> }
+          <th>Statut</th>
+          <th>Responsable</th>
+          <th>Déclaré le</th>
+          <th></th>
+        </tr>
+      </ng-template>
+      <ng-template #body let-i>
+        <tr>
+          <td class="font-medium">{{ i.id_incident }}</td>
+          <td>
+            <div class="text-sm">{{ libelleType(i.type_incident) }}</div>
+            <div class="text-xs text-gray-400 max-w-xs truncate">{{ i.description }}</div>
+          </td>
+          <td class="text-sm">{{ i.numero_suivi }}</td>
+          @if (estPersonnel) { <td class="text-sm">{{ i.declarant }}</td> }
+          <td><p-tag [value]="labelStatut(i.statut)" [severity]="severite(i.statut)" /></td>
+          <td class="text-sm text-gray-500">{{ i.responsable ?? '—' }}</td>
+          <td class="text-sm text-gray-500 whitespace-nowrap">{{ i.date_creation | date: 'dd/MM/yyyy HH:mm' }}</td>
+          <td><p-button label="Ouvrir" size="small" severity="secondary" [text]="true" (onClick)="ouvrir(i)" /></td>
+        </tr>
+      </ng-template>
+      <ng-template #emptymessage>
+        <tr><td [attr.colspan]="estPersonnel ? 8 : 7" class="text-center py-8 text-gray-400">Aucun incident</td></tr>
+      </ng-template>
+    </p-table>
+  </div>
+</div>
+
+<app-incident-dialog [(visible)]="dialogOuvert" [idIncident]="idOuvert()" [peutAgir]="peutAgir" (modifie)="recharger()" />

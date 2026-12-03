@@ -83,6 +83,20 @@ export const routes: Routes = [
         canActivate: [roleGuard('administrateur', 'gestionnaire', 'superviseur')],
         loadComponent: () => import('./features/suivi/carte-suivi/carte-suivi').then((m) => m.CarteSuivi),
       },
+            {
+        path: 'incidents',
+        canActivate: [roleGuard('administrateur', 'gestionnaire', 'superviseur', 'expediteur')],
+        loadComponent: () => import('./features/incidents/incidents/incidents').then((m) => m.Incidents),
+      },
+      {
+        path: 'alertes',
+        canActivate: [roleGuard('administrateur', 'gestionnaire', 'superviseur')],
+        loadComponent: () => import('./features/alertes/alertes/alertes').then((m) => m.Alertes),
+      },
+      {
+        path: 'notifications',
+        loadComponent: () => import('./features/notifications/notifications/notifications').then((m) => m.Notifications),
+      },
     ],
   },
   { path: '**', redirectTo: '' },

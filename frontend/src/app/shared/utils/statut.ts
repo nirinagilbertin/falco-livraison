@@ -9,6 +9,8 @@ export function severiteStatut(s: string): Severity {
     case 'validee':
     case 'terminee':
     case 'acceptee':
+    case 'resolue':
+    case 'resolu':
       return 'success';
     case 'en_service':
     case 'en_cours':
@@ -27,6 +29,8 @@ export function severiteStatut(s: string): Severity {
     case 'suspendu':
     case 'annulee':
     case 'refusee':
+    case 'nouvelle':
+    case 'nouveau':
       return 'danger';
     default:
       return 'secondary';
@@ -54,6 +58,7 @@ const LIBELLES: Record<string, string> = {
   en_service: 'En service',
   en_maintenance: 'En maintenance',
   nouvelle: 'Nouvelle',
+  nouveau: 'Nouveau',
   resolue: 'Résolue',
   resolu: 'Résolu',
 };

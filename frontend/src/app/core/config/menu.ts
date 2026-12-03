@@ -29,6 +29,7 @@ export const MENU: NavItem[] = [
   { label: 'Carte de suivi', icon: 'pi-map', route: '/carte', roles: STAFF },
   { label: 'Incidents', icon: 'pi-exclamation-circle', route: '/incidents', roles: [...STAFF, 'expediteur'] },
   { label: 'Alertes', icon: 'pi-bell', route: '/alertes', roles: STAFF },
+  { label: 'Notifications', icon: 'pi-inbox', route: '/notifications', roles: ALL },
   { label: 'Utilisateurs', icon: 'pi-users', route: '/utilisateurs', roles: ADMIN },
   { label: 'Livreurs', icon: 'pi-id-card', route: '/livreurs', roles: ADMIN_GEST },
   { label: 'Véhicules', icon: 'pi-car', route: '/vehicules', roles: ADMIN_GEST },

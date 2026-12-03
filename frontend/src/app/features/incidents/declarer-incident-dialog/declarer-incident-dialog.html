@@ -1,0 +1,26 @@
+<p-dialog [(visible)]="visible" [modal]="true" [draggable]="false" header="Déclarer un incident" [style]="{ width: '30rem' }" (onHide)="reinitialiser()">
+  <form [formGroup]="form" (ngSubmit)="envoyer()" class="flex flex-col gap-4">
+    <p class="text-sm text-gray-500">Livraison {{ numeroSuivi() }}. Le gestionnaire en sera informé.</p>
+
+    @if (erreur()) {
+      <div class="rounded-xl bg-red-50 text-red-700 text-sm p-3">{{ erreur() }}</div>
+    }
+
+    <div class="flex flex-col gap-1">
+      <label class="text-sm font-medium text-gray-700">Type d'incident</label>
+      <p-select [options]="types" optionLabel="label" optionValue="value" placeholder="Choisir un type" formControlName="type_incident" fluid />
+      @if (err('type_incident'); as m) { <small class="text-red-600">{{ m }}</small> }
+    </div>
+
+    <div class="flex flex-col gap-1">
+      <label class="text-sm font-medium text-gray-700">Description</label>
+      <textarea pTextarea formControlName="description" rows="4" class="w-full" placeholder="Décrivez le problème rencontré"></textarea>
+      @if (err('description'); as m) { <small class="text-red-600">{{ m }}</small> }
+    </div>
+
+    <div class="flex justify-end gap-2 pt-2">
+      <p-button type="button" label="Annuler" severity="secondary" [text]="true" (onClick)="visible.set(false)" />
+      <p-button type="submit" label="Déclarer" icon="pi pi-send" [loading]="saving()" />
+    </div>
+  </form>
+</p-dialog>
