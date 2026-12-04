@@ -10,6 +10,7 @@ export interface PageMeta {
   total: number;
   totalPages: number;
   non_lues?: number;
+  total_valide?: number;
 }
 
 export interface ApiListResponse<T> extends ApiResponse<T[]> {

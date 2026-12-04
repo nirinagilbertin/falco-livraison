@@ -97,6 +97,21 @@ export const routes: Routes = [
         path: 'notifications',
         loadComponent: () => import('./features/notifications/notifications/notifications').then((m) => m.Notifications),
       },
+            {
+        path: 'statistiques',
+        canActivate: [roleGuard('administrateur', 'superviseur')],
+        loadComponent: () => import('./features/statistiques/statistiques/statistiques').then((m) => m.Statistiques),
+      },
+      {
+        path: 'paiements',
+        canActivate: [roleGuard('administrateur')],
+        loadComponent: () => import('./features/paiements/paiements/paiements').then((m) => m.Paiements),
+      },
+      {
+        path: 'audit',
+        canActivate: [roleGuard('administrateur')],
+        loadComponent: () => import('./features/audit/audit/audit').then((m) => m.Audit),
+      },
     ],
   },
   { path: '**', redirectTo: '' },

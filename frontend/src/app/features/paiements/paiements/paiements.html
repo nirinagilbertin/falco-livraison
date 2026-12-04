@@ -1,0 +1,53 @@
+<div class="flex flex-col gap-6">
+  <div class="flex flex-wrap items-center justify-between gap-4">
+    <div>
+      <h1 class="text-2xl font-semibold tracking-tight">Paiements</h1>
+      <p class="text-sm text-gray-500">Paiements simulés de toutes les demandes.</p>
+    </div>
+    <app-stat-card libelle="Total validé" [valeur]="totalValide() | ar" icone="pi-wallet" class="w-full sm:w-64" />
+  </div>
+
+  <div class="flex flex-wrap items-center gap-3">
+    <input pInputText [formControl]="recherche" placeholder="N° de suivi, expéditeur, référence…" class="w-full sm:w-72" />
+    <p-select [options]="statuts" optionLabel="label" optionValue="value" placeholder="Tous les statuts" [showClear]="true" [formControl]="filtreStatut" class="w-full sm:w-48" />
+    <p-select [options]="modes" optionLabel="label" optionValue="value" placeholder="Tous les modes" [showClear]="true" [formControl]="filtreMode" class="w-full sm:w-48" />
+    <app-filtre-periode [(periode)]="periode" (periodeChange)="table().reset()" [autoriserVide]="true" [jours]="0" />
+  </div>
+
+  <div class="bg-white border border-gray-100 rounded-2xl overflow-hidden">
+    <p-table
+      [value]="items()"
+      [lazy]="true"
+      (onLazyLoad)="charger($event)"
+      [paginator]="true"
+      [rows]="20"
+      [rowsPerPageOptions]="[10, 20, 50]"
+      [totalRecords]="total()"
+      [loading]="loading()"
+      [scrollable]="true"
+    >
+      <ng-template #header>
+        <tr>
+          <th>Date</th><th>Demande</th><th>Expéditeur</th><th>Montant</th><th>Moyen de paiement</th><th>Statut</th><th>Détail</th>
+        </tr>
+      </ng-template>
+      <ng-template #body let-p>
+        <tr>
+          <td class="text-sm whitespace-nowrap">{{ p.date_creation | date: 'dd/MM/yyyy HH:mm' }}</td>
+          <td><a [routerLink]="['/demandes', p.id_demande]" class="font-medium text-blue-600 hover:underline">{{ p.numero_suivi }}</a></td>
+          <td class="text-sm">{{ p.expediteur }}</td>
+          <td class="whitespace-nowrap">{{ p.montant | ar }}</td>
+          <td class="text-sm">{{ libelleMode(p) }}</td>
+          <td><p-tag [value]="labelStatut(p.statut)" [severity]="severite(p.statut)" /></td>
+          <td class="text-sm text-gray-500">
+            @if (p.statut === 'valide') { Reçu {{ p.numero_recu }} } @else { {{ p.motif_echec ?? '—' }} }
+            <div class="text-xs text-gray-400">{{ p.reference_paiement }}</div>
+          </td>
+        </tr>
+      </ng-template>
+      <ng-template #emptymessage>
+        <tr><td colspan="7" class="text-center py-8 text-gray-400">Aucun paiement</td></tr>
+      </ng-template>
+    </p-table>
+  </div>
+</div>

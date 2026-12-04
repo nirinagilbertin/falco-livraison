@@ -1,0 +1,70 @@
+@if (stats(); as s) {
+  <div class="flex flex-col gap-6">
+    <p class="text-xs text-gray-400">
+      Période : {{ dateFr(s.periode.du) }} → {{ dateFr(s.periode.au) }} ·
+      <a routerLink="/statistiques" class="text-blue-600 hover:underline">Statistiques détaillées</a>
+    </p>
+
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <app-stat-card libelle="Demandes" [valeur]="s.demandes.total" icone="pi-box" lien="/demandes" />
+      <app-stat-card libelle="Livraisons" [valeur]="s.livraisons.total" [detail]="(s.livraisons.taux_terminees_pct ?? 0) + ' % terminées'" icone="pi-send" lien="/livraisons" />
+      <app-stat-card
+        libelle="Revenus"
+        [valeur]="s.paiements.valides.montant_total | ar"
+        [detail]="s.paiements.valides.nombre + ' paiement(s) validé(s)'"
+        icone="pi-wallet"
+        [lien]="estAdmin ? '/paiements' : null"
+      />
+      <app-stat-card libelle="Paiements échoués" [valeur]="s.paiements.echoues" icone="pi-times-circle" />
+    </div>
+
+    <div>
+      <h2 class="text-lg font-semibold tracking-tight mb-3">État actuel</h2>
+      <div class="grid grid-cols-2 lg:grid-cols-5 gap-4">
+        <app-stat-card libelle="Livreurs" [valeur]="somme(s.etat_actuel.livreurs)" [detail]="resume(s.etat_actuel.livreurs)" icone="pi-users" lien="/carte" />
+        <app-stat-card
+          libelle="Véhicules"
+          [valeur]="somme(s.etat_actuel.vehicules)"
+          [detail]="resume(s.etat_actuel.vehicules)"
+          icone="pi-car"
+          [lien]="peutGerer ? '/vehicules' : null"
+        />
+        <app-stat-card
+          libelle="Alertes ouvertes"
+          [valeur]="somme(s.etat_actuel.alertes_ouvertes)"
+          [detail]="resume(s.etat_actuel.alertes_ouvertes, priorites)"
+          [ton]="(s.etat_actuel.alertes_ouvertes['eleve'] ?? 0) > 0 ? 'alerte' : 'ok'"
+          icone="pi-bell"
+          lien="/alertes"
+        />
+        <app-stat-card
+          libelle="Incidents ouverts"
+          [valeur]="somme(s.etat_actuel.incidents_ouverts)"
+          [detail]="resume(s.etat_actuel.incidents_ouverts)"
+          [ton]="somme(s.etat_actuel.incidents_ouverts) > 0 ? 'alerte' : 'ok'"
+          icone="pi-exclamation-circle"
+          lien="/incidents"
+        />
+        <app-stat-card
+          libelle="Comptes actifs"
+          [valeur]="somme(s.etat_actuel.comptes_actifs)"
+          [detail]="resume(s.etat_actuel.comptes_actifs)"
+          icone="pi-id-card"
+          [lien]="estAdmin ? '/utilisateurs' : null"
+        />
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+      <div class="lg:col-span-2">
+        <app-doughnut-statuts titre="Livraisons par statut" [donnees]="s.livraisons.par_statut" />
+      </div>
+      <div class="grid grid-cols-1 gap-4 content-start">
+        <app-stat-card libelle="Délai moyen d'affectation" [valeur]="minutes(s.delais.affectation_moyenne_min)" icone="pi-clock" />
+        <app-stat-card libelle="Délai moyen de livraison" [valeur]="minutes(s.delais.livraison_moyenne_min)" icone="pi-stopwatch" />
+      </div>
+    </div>
+  </div>
+} @else {
+  <p class="text-sm text-gray-400">Chargement…</p>
+}

@@ -42,3 +42,9 @@ export interface PaiementResultat {
   paiement: Paiement;
   recu: Recu;
 }
+
+export interface PaiementAdmin extends Paiement {
+  numero_suivi: string;
+  id_expediteur: number;
+  expediteur: string;
+}

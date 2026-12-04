@@ -1,0 +1,46 @@
+<div class="flex flex-col gap-6">
+  <div class="flex flex-wrap items-center justify-between gap-4">
+    @if (stats(); as s) {
+      <p class="text-xs text-gray-400">Période : {{ dateFr(s.periode.du) }} → {{ dateFr(s.periode.au) }}</p>
+    } @else {
+      <span></span>
+    }
+    <p-button label="Nouvelle demande" icon="pi pi-plus" routerLink="/demandes/nouvelle" />
+  </div>
+
+  @if (stats(); as s) {
+    <div class="grid grid-cols-2 lg:grid-cols-5 gap-4">
+      <app-stat-card libelle="Demandes" [valeur]="s.demandes.total" icone="pi-box" lien="/demandes" />
+      <app-stat-card libelle="En cours" [valeur]="s.livraisons['en_cours'] ?? 0" detail="livraisons" icone="pi-send" lien="/demandes" />
+      <app-stat-card libelle="Livrées" [valeur]="s.livraisons['terminee'] ?? 0" icone="pi-check-circle" />
+      <app-stat-card libelle="Dépenses" [valeur]="s.depense.montant_total | ar" [detail]="s.depense.paiements_valides + ' paiement(s)'" icone="pi-wallet" />
+      <app-stat-card libelle="Incidents déclarés" [valeur]="s.incidents_declares" icone="pi-exclamation-circle" lien="/incidents" />
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+      <app-doughnut-statuts titre="Mes demandes par statut" [donnees]="s.demandes.par_statut" />
+
+      <section class="lg:col-span-2 bg-white border border-gray-100 rounded-2xl overflow-hidden">
+        <p class="text-xs font-semibold uppercase tracking-widest text-gray-400 p-6 pb-2">Dernières demandes</p>
+        <p-table [value]="recentes()" [scrollable]="true">
+          <ng-template #header>
+            <tr><th>N° de suivi</th><th>Statut</th><th>Frais</th><th>Créée le</th></tr>
+          </ng-template>
+          <ng-template #body let-d>
+            <tr>
+              <td><a [routerLink]="['/demandes', d.id_demande]" class="font-medium text-blue-600 hover:underline">{{ d.numero_suivi }}</a></td>
+              <td><p-tag [value]="labelStatut(d.statut)" [severity]="severite(d.statut)" /></td>
+              <td>{{ d.frais_definitifs ?? d.frais_estimes | ar }}</td>
+              <td class="text-sm text-gray-500 whitespace-nowrap">{{ d.date_creation | date: 'dd/MM/yyyy HH:mm' }}</td>
+            </tr>
+          </ng-template>
+          <ng-template #emptymessage>
+            <tr><td colspan="4" class="text-center py-6 text-gray-400">Aucune demande</td></tr>
+          </ng-template>
+        </p-table>
+      </section>
+    </div>
+  } @else {
+    <p class="text-sm text-gray-400">Chargement…</p>
+  }
+</div>

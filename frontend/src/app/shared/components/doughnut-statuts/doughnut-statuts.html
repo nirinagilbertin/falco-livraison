@@ -1,0 +1,10 @@
+<section class="bg-white border border-gray-100 rounded-2xl p-6 h-full">
+  <p class="text-xs font-semibold uppercase tracking-widest text-gray-400 mb-4">{{ titre() }}</p>
+  @if (total() === 0) {
+    <p class="text-sm text-gray-400 py-12 text-center">Aucune donnée sur la période</p>
+  } @else {
+    <div class="h-64">
+      <canvas baseChart [data]="data()" [options]="options" type="doughnut"></canvas>
+    </div>
+  }
+</section>

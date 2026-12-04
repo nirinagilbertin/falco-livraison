@@ -1,0 +1,15 @@
+<div class="flex flex-col gap-6">
+  <p class="text-sm text-gray-500">À traiter aujourd'hui, mis à jour toutes les 30 secondes.</p>
+
+  @if (c(); as c) {
+    <div class="grid grid-cols-2 lg:grid-cols-5 gap-4">
+      <app-stat-card libelle="À affecter" [valeur]="c.sansLivreur" detail="livraisons sans livreur" [ton]="c.sansLivreur > 0 ? 'alerte' : 'ok'" icone="pi-user-plus" lien="/livraisons" />
+      <app-stat-card libelle="Inachevées" [valeur]="c.inachevees" detail="colis à confirmer au dépôt" [ton]="c.inachevees > 0 ? 'alerte' : 'ok'" icone="pi-replay" lien="/livraisons" />
+      <app-stat-card libelle="En cours" [valeur]="c.enCours" detail="livraisons" icone="pi-send" lien="/carte" />
+      <app-stat-card libelle="Alertes nouvelles" [valeur]="c.alertes" [ton]="c.alertes > 0 ? 'alerte' : 'ok'" icone="pi-bell" lien="/alertes" />
+      <app-stat-card libelle="Incidents nouveaux" [valeur]="c.incidents" [ton]="c.incidents > 0 ? 'alerte' : 'ok'" icone="pi-exclamation-circle" lien="/incidents" />
+    </div>
+  } @else {
+    <p class="text-sm text-gray-400">Chargement…</p>
+  }
+</div>

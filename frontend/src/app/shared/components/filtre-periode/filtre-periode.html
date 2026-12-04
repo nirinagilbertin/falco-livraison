@@ -1,0 +1,12 @@
+<div class="flex flex-wrap items-center gap-3">
+  <p-selectbutton [options]="options()" optionLabel="label" optionValue="value" [ngModel]="preset()" (ngModelChange)="choisir($event)" [allowEmpty]="false" />
+  <p-datepicker
+    [ngModel]="plage"
+    (ngModelChange)="surPlage($event)"
+    selectionMode="range"
+    dateFormat="dd/mm/yy"
+    placeholder="Période personnalisée"
+    [readonlyInput]="true"
+    [showIcon]="true"
+  />
+</div>

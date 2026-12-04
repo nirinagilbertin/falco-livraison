@@ -36,7 +36,7 @@ export const MENU: NavItem[] = [
   { label: 'Zones', icon: 'pi-map-marker', route: '/zones', roles: ADMIN_GEST },
   { label: 'Dépôts', icon: 'pi-building', route: '/depots', roles: ADMIN_GEST },
   { label: 'Paiements', icon: 'pi-wallet', route: '/paiements', roles: ADMIN },
-  { label: 'Statistiques', icon: 'pi-chart-bar', route: '/statistiques', roles: [...STAFF, 'expediteur'] },
+  { label: 'Statistiques', icon: 'pi-chart-bar', route: '/statistiques', roles: ['administrateur', 'superviseur'] },
   { label: 'Configuration', icon: 'pi-cog', route: '/configuration', roles: ADMIN_GEST },
   { label: "Journal d'audit", icon: 'pi-history', route: '/audit', roles: ADMIN },
 ];

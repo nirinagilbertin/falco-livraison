@@ -1,0 +1,43 @@
+<div class="flex flex-col gap-6">
+  <div>
+    <h1 class="text-2xl font-semibold tracking-tight">Journal d'audit</h1>
+    <p class="text-sm text-gray-500">Qui a fait quoi, et quand.</p>
+  </div>
+
+  <div class="bg-white border border-gray-100 rounded-2xl overflow-hidden">
+    <p-table
+      [value]="items()"
+      [lazy]="true"
+      (onLazyLoad)="charger($event)"
+      [paginator]="true"
+      [rows]="20"
+      [rowsPerPageOptions]="[10, 20, 50]"
+      [totalRecords]="total()"
+      [loading]="loading()"
+      [scrollable]="true"
+    >
+      <ng-template #header>
+        <tr><th>Date</th><th>Compte</th><th>Action</th><th>Objet</th><th>Détails</th></tr>
+      </ng-template>
+      <ng-template #body let-j>
+        <tr>
+          <td class="text-sm whitespace-nowrap">{{ j.date_action | date: 'dd/MM/yyyy HH:mm:ss' }}</td>
+          <td>
+            @if (j.id_compte) {
+              <div class="text-sm font-medium">{{ j.nom_utilisateur }}</div>
+              <div class="text-xs text-gray-400">{{ j.email }}</div>
+            } @else {
+              <span class="text-sm text-gray-500">Système</span>
+            }
+          </td>
+          <td><p-tag [value]="libelle(j.action)" severity="secondary" /></td>
+          <td class="text-sm">{{ libelle(j.type_objet) }}{{ j.id_objet !== null ? ' n° ' + j.id_objet : '' }}</td>
+          <td class="text-sm text-gray-500">{{ j.details ?? '—' }}</td>
+        </tr>
+      </ng-template>
+      <ng-template #emptymessage>
+        <tr><td colspan="5" class="text-center py-8 text-gray-400">Aucune entrée</td></tr>
+      </ng-template>
+    </p-table>
+  </div>
+</div>
