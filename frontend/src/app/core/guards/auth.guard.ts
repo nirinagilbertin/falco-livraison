@@ -30,5 +30,5 @@ export const roleGuard =
     (...roles: Role[]): CanActivateFn =>
         () => {
             const role = inject(AuthService).role();
-            return role && roles.includes(role) ? true : inject(Router).createUrlTree(['/']);
+            return role && roles.includes(role) ? true : inject(Router).createUrlTree(['/acces-refuse']);
         };
