@@ -60,12 +60,12 @@
       <dl class="flex flex-col gap-3 text-sm">
         <div class="flex justify-between">
           <dt class="text-gray-500">Frais estimés</dt>
-          <dd class="font-medium">{{ d.frais_estimes | number: '1.0-2' }}</dd>
+          <dd class="font-medium">{{ d.frais_estimes | ar }}</dd>
         </div>
         <div class="flex justify-between">
           <dt class="text-gray-500">Frais définitifs</dt>
           <dd class="font-medium">
-            {{ d.frais_definitifs != null ? (d.frais_definitifs | number: '1.0-2') : 'après vérification du colis' }}
+            {{ d.frais_definitifs != null ? (d.frais_definitifs | ar ) : 'après vérification du colis' }}
           </dd>
         </div>
         @if (d.poids_total_estime != null) {

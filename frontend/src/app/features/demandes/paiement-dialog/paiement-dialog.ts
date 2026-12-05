@@ -12,12 +12,13 @@ import { PaiementResultat } from '../../../core/models/paiement.model';
 import { PaiementService } from '../../../core/services/paiement.service';
 import { applyServerErrors, clearServerErrors, fieldError, messagesServeur } from '../../../shared/utils/form-errors';
 import { nbChiffres } from '../../../shared/utils/validators';
+import { ArPipe } from '../../../shared/pipes/ar-pipe';
 
 type Mode = 'carte' | 'mobile_money';
 
 @Component({
   selector: 'app-paiement-dialog',
-  imports: [DecimalPipe, ReactiveFormsModule, DialogModule, ButtonModule, InputTextModule, SelectModule, SelectButtonModule],
+  imports: [DecimalPipe, ReactiveFormsModule, DialogModule, ButtonModule, InputTextModule, SelectModule, SelectButtonModule, ArPipe],
   templateUrl: './paiement-dialog.html',
   styleUrl: './paiement-dialog.css',
 })

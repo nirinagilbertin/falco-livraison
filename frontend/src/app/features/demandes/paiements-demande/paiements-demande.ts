@@ -11,12 +11,13 @@ import { NotifyService } from '../../../core/services/notify.service';
 import { PaiementService } from '../../../core/services/paiement.service';
 import { severiteStatut } from '../../../shared/utils/statut';
 import { PaiementDialog } from '../paiement-dialog/paiement-dialog';
+import { ArPipe } from '../../../shared/pipes/ar-pipe';
 
 const LIBELLES: Record<string, string> = { valide: 'Validé', echoue: 'Échoué', annule: 'Annulé', en_cours: 'En cours' };
 
 @Component({
   selector: 'app-paiements-demande',
-  imports: [DatePipe, DecimalPipe, TableModule, TagModule, ButtonModule, DialogModule, PaiementDialog],
+  imports: [DatePipe, DecimalPipe, TableModule, TagModule, ButtonModule, DialogModule, PaiementDialog, ArPipe],
   templateUrl: './paiements-demande.html',
   styleUrl: './paiements-demande.css',
 })

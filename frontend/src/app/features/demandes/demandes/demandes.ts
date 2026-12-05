@@ -14,10 +14,11 @@ import { AuthService } from '../../../core/services/auth.service';
 import { DemandeService } from '../../../core/services/demande.service';
 import { toPageParams } from '../../../shared/utils/pagination';
 import { labelStatut, severiteStatut } from '../../../shared/utils/statut';
+import { ArPipe } from '../../../shared/pipes/ar-pipe';
 
 @Component({
   selector: 'app-demandes',
-  imports: [DatePipe, DecimalPipe, ReactiveFormsModule, RouterLink, TableModule, TagModule, ButtonModule, InputTextModule, SelectModule],
+  imports: [DatePipe, DecimalPipe, ReactiveFormsModule, RouterLink, TableModule, TagModule, ButtonModule, InputTextModule, SelectModule, ArPipe],
   templateUrl: './demandes.html',
   styleUrl: './demandes.css',
 })

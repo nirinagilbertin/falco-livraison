@@ -67,7 +67,7 @@
           </td>
           <td>{{ d.nb_colis }}</td>
           <td class="whitespace-nowrap">
-            {{ (d.frais_definitifs ?? d.frais_estimes) | number: '1.0-2' }}
+            {{ (d.frais_definitifs ?? d.frais_estimes) | ar }}
             <div class="text-xs text-gray-400">{{ d.frais_definitifs != null ? 'définitifs' : 'estimés' }}</div>
           </td>
           <td><p-tag [value]="labelStatut(d.statut)" [severity]="severite(d.statut)" /></td>

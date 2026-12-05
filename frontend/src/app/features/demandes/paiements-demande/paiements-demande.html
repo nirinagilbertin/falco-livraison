@@ -10,7 +10,7 @@
         <div class="rounded-xl bg-blue-50 p-4 flex flex-wrap items-center justify-between gap-4">
           <div>
             <div class="text-sm text-blue-900">Le colis a été vérifié. Frais définitifs à payer :</div>
-            <div class="text-2xl font-semibold text-blue-900">{{ r.frais_definitifs | number: '1.0-2' }}</div>
+            <div class="text-2xl font-semibold text-blue-900">{{ r.frais_definitifs | ar }}</div>
             @if (delai(); as d) {
               <div class="text-xs mt-1" [class]="d.depasse ? 'text-red-600' : 'text-blue-700'">{{ d.texte }}</div>
             }
@@ -32,7 +32,7 @@
             <tr>
               <td class="text-sm whitespace-nowrap">{{ p.date_creation | date: 'dd/MM/yyyy HH:mm' }}</td>
               <td class="text-sm">{{ libelleMode(p) }}</td>
-              <td>{{ p.montant | number: '1.0-2' }}</td>
+              <td>{{ p.montant | ar }}</td>
               <td><p-tag [value]="libelleStatut(p.statut)" [severity]="severite(p.statut)" /></td>
               <td class="text-sm text-gray-500">
                 @if (p.statut === 'valide') { Reçu {{ p.numero_recu }} } @else { {{ p.motif_echec ?? '—' }} }
@@ -71,7 +71,7 @@
       <div class="flex justify-between"><dt class="text-gray-500">Mode</dt><dd>{{ c.mode_paiement === 'carte' ? 'Carte bancaire' : 'Mobile money' }}</dd></div>
       <div class="flex justify-between"><dt class="text-gray-500">Date</dt><dd>{{ c.date_paiement | date: 'dd/MM/yyyy HH:mm' }}</dd></div>
       <div class="flex justify-between pt-3 border-t border-gray-100 text-base font-semibold">
-        <dt>Montant payé</dt><dd>{{ c.montant | number: '1.0-2' }}</dd>
+        <dt>Montant payé</dt><dd>{{ c.montant | ar }}</dd>
       </div>
     </dl>
   }

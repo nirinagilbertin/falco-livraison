@@ -15,10 +15,11 @@ import { TarifService } from '../../../core/services/configuration.service';
 import { NotifyService } from '../../../core/services/notify.service';
 import { applyServerErrors, fieldError } from '../../../shared/utils/form-errors';
 import { toPageParams } from '../../../shared/utils/pagination';
+import { ArPipe } from '../../../shared/pipes/ar-pipe';
 
 @Component({
   selector: 'app-tarifs',
-  imports: [DecimalPipe, DatePipe, FormsModule, ReactiveFormsModule, TableModule, TagModule, ButtonModule, DialogModule, InputNumberModule, CheckboxModule],
+  imports: [DecimalPipe, DatePipe, FormsModule, ReactiveFormsModule, TableModule, TagModule, ButtonModule, DialogModule, InputNumberModule, CheckboxModule, ArPipe],
   templateUrl: './tarifs.html',
   styleUrl: './tarifs.css',
 })

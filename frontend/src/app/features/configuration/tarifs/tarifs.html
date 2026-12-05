@@ -13,15 +13,15 @@
         <div class="grid grid-cols-3 gap-4">
           <div>
             <div class="text-xs text-gray-400">Frais de base</div>
-            <div class="text-xl font-semibold">{{ t.frais_base | number: '1.0-2' }}</div>
+            <div class="text-xl font-semibold">{{ t.frais_base | ar }}</div>
           </div>
           <div>
             <div class="text-xs text-gray-400">Prix par km</div>
-            <div class="text-xl font-semibold">{{ t.prix_par_km | number: '1.0-2' }}</div>
+            <div class="text-xl font-semibold">{{ t.prix_par_km | ar }}</div>
           </div>
           <div>
             <div class="text-xs text-gray-400">Prix par kg</div>
-            <div class="text-xl font-semibold">{{ t.prix_par_kg | number: '1.0-2' }}</div>
+            <div class="text-xl font-semibold">{{ t.prix_par_kg | ar }}</div>
           </div>
         </div>
         <p class="text-xs text-gray-400 mt-4">Frais = base + prix par km × distance + prix par kg × poids.</p>
@@ -47,11 +47,11 @@
 
       @if (simulation(); as s) {
         <dl class="mt-4 text-sm flex flex-col gap-1">
-          <div class="flex justify-between"><dt class="text-gray-500">Frais de base</dt><dd>{{ s.base | number: '1.0-2' }}</dd></div>
-          <div class="flex justify-between"><dt class="text-gray-500">Distance</dt><dd>{{ s.km | number: '1.0-2' }}</dd></div>
-          <div class="flex justify-between"><dt class="text-gray-500">Poids</dt><dd>{{ s.kg | number: '1.0-2' }}</dd></div>
+          <div class="flex justify-between"><dt class="text-gray-500">Frais de base</dt><dd>{{ s.base | ar }}</dd></div>
+          <div class="flex justify-between"><dt class="text-gray-500">Distance</dt><dd>{{ s.km | ar }}</dd></div>
+          <div class="flex justify-between"><dt class="text-gray-500">Poids</dt><dd>{{ s.kg | ar }}</dd></div>
           <div class="flex justify-between pt-2 mt-1 border-t border-gray-100 font-semibold">
-            <dt>Total estimé</dt><dd>{{ s.total | number: '1.0-2' }}</dd>
+            <dt>Total estimé</dt><dd>{{ s.total | ar }}</dd>
           </div>
         </dl>
       }
@@ -84,9 +84,9 @@
         <ng-template #body let-t>
           <tr>
             <td class="text-sm">{{ t.date_creation | date: 'dd/MM/yyyy HH:mm' }}</td>
-            <td>{{ t.frais_base | number: '1.0-2' }}</td>
-            <td>{{ t.prix_par_km | number: '1.0-2' }}</td>
-            <td>{{ t.prix_par_kg | number: '1.0-2' }}</td>
+            <td>{{ t.frais_base | ar }}</td>
+            <td>{{ t.prix_par_km | ar }}</td>
+            <td>{{ t.prix_par_kg | ar }}</td>
             <td><p-tag [value]="t.actif ? 'Actif' : 'Inactif'" [severity]="t.actif ? 'success' : 'secondary'" /></td>
             <td>
               @if (!t.actif) {

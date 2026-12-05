@@ -16,10 +16,11 @@ import { labelStatut, severiteStatut } from '../../../shared/utils/statut';
 import { PaiementsDemande } from '../paiements-demande/paiements-demande';
 import { SuiviExpediteur } from '../suivi-expediteur/suivi-expediteur';
 import { DeclarerIncidentDialog } from '../../incidents/declarer-incident-dialog/declarer-incident-dialog';
+import { ArPipe } from '../../../shared/pipes/ar-pipe';
 
 @Component({
   selector: 'app-demande-detail',
-  imports: [DatePipe, DecimalPipe, ReactiveFormsModule, RouterLink, TableModule, TagModule, ButtonModule, DialogModule, TextareaModule, PaiementsDemande, SuiviExpediteur, DeclarerIncidentDialog],
+  imports: [DatePipe, DecimalPipe, ReactiveFormsModule, RouterLink, TableModule, TagModule, ButtonModule, DialogModule, TextareaModule, PaiementsDemande, SuiviExpediteur, DeclarerIncidentDialog, ArPipe],
   templateUrl: './demande-detail.html',
   styleUrl: './demande-detail.css',
 })

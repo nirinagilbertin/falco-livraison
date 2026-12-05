@@ -2,7 +2,7 @@
   <form [formGroup]="form" (ngSubmit)="envoyer()" class="flex flex-col gap-4">
     <div class="rounded-xl bg-gray-50 p-4 flex items-center justify-between">
       <span class="text-sm text-gray-500">Montant à payer</span>
-      <span class="text-xl font-semibold">{{ montant() | number: '1.0-2' }}</span>
+      <span class="text-xl font-semibold">{{ montant() | ar }}</span>
     </div>
 
     @if (erreur()) {
