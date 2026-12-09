@@ -1,4 +1,4 @@
-import { DatePipe, DecimalPipe } from '@angular/common';
+import { DatePipe } from '@angular/common';
 import { Component, inject, signal, viewChild } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
@@ -18,7 +18,7 @@ import { ArPipe } from '../../../shared/pipes/ar-pipe';
 
 @Component({
   selector: 'app-demandes',
-  imports: [DatePipe, DecimalPipe, ReactiveFormsModule, RouterLink, TableModule, TagModule, ButtonModule, InputTextModule, SelectModule, ArPipe],
+  imports: [DatePipe, ReactiveFormsModule, RouterLink, TableModule, TagModule, ButtonModule, InputTextModule, SelectModule, ArPipe],
   templateUrl: './demandes.html',
   styleUrl: './demandes.css',
 })

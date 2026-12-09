@@ -10,7 +10,7 @@
   @if (stats(); as s) {
     <div class="grid grid-cols-2 lg:grid-cols-3 gap-4">
       <app-stat-card libelle="Demandes" [valeur]="s.demandes.total" icone="pi-box" />
-      <app-stat-card libelle="Livraisons terminées" [valeur]="s.livraisons.par_statut['terminee'] ?? 0" [detail]="(s.livraisons.taux_terminees_pct ?? 0) + ' % des livraisons'" icone="pi-check-circle" />
+      <app-stat-card libelle="Livraisons terminées" [valeur]="s.livraisons.par_statut['terminee']" [detail]="(s.livraisons.taux_terminees_pct ?? 0) + ' % des livraisons'" icone="pi-check-circle" />
       <app-stat-card libelle="Revenus" [valeur]="s.paiements.valides.montant_total | ar" [detail]="s.paiements.valides.nombre + ' paiement(s) validé(s)'" icone="pi-wallet" />
       <app-stat-card libelle="Paiements échoués" [valeur]="s.paiements.echoues" icone="pi-times-circle" />
       <app-stat-card libelle="Délai moyen d'affectation" [valeur]="minutes(s.delais.affectation_moyenne_min)" icone="pi-clock" />

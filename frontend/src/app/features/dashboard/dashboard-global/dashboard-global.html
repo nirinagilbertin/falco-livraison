@@ -33,7 +33,7 @@
           libelle="Alertes ouvertes"
           [valeur]="somme(s.etat_actuel.alertes_ouvertes)"
           [detail]="resume(s.etat_actuel.alertes_ouvertes, priorites)"
-          [ton]="(s.etat_actuel.alertes_ouvertes['eleve'] ?? 0) > 0 ? 'alerte' : 'ok'"
+          [ton]="(s.etat_actuel.alertes_ouvertes['eleve']) > 0 ? 'alerte' : 'ok'"
           icone="pi-bell"
           lien="/alertes"
         />

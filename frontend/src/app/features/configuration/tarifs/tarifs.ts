@@ -1,4 +1,4 @@
-import { DatePipe, DecimalPipe } from '@angular/common';
+import { DatePipe } from '@angular/common';
 import { Component, computed, inject, signal } from '@angular/core';
 import { FormsModule, NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ConfirmationService } from 'primeng/api';
@@ -19,7 +19,7 @@ import { ArPipe } from '../../../shared/pipes/ar-pipe';
 
 @Component({
   selector: 'app-tarifs',
-  imports: [DecimalPipe, DatePipe, FormsModule, ReactiveFormsModule, TableModule, TagModule, ButtonModule, DialogModule, InputNumberModule, CheckboxModule, ArPipe],
+  imports: [DatePipe, FormsModule, ReactiveFormsModule, TableModule, TagModule, ButtonModule, DialogModule, InputNumberModule, CheckboxModule, ArPipe],
   templateUrl: './tarifs.html',
   styleUrl: './tarifs.css',
 })

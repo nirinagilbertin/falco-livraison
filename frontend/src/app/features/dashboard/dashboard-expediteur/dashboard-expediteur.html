@@ -11,8 +11,8 @@
   @if (stats(); as s) {
     <div class="grid grid-cols-2 lg:grid-cols-5 gap-4">
       <app-stat-card libelle="Demandes" [valeur]="s.demandes.total" icone="pi-box" lien="/demandes" />
-      <app-stat-card libelle="En cours" [valeur]="s.livraisons['en_cours'] ?? 0" detail="livraisons" icone="pi-send" lien="/demandes" />
-      <app-stat-card libelle="Livrées" [valeur]="s.livraisons['terminee'] ?? 0" icone="pi-check-circle" />
+      <app-stat-card libelle="En cours" [valeur]="s.livraisons['en_cours']" detail="livraisons" icone="pi-send" lien="/demandes" />
+      <app-stat-card libelle="Livrées" [valeur]="s.livraisons['terminee']" icone="pi-check-circle" />
       <app-stat-card libelle="Dépenses" [valeur]="s.depense.montant_total | ar" [detail]="s.depense.paiements_valides + ' paiement(s)'" icone="pi-wallet" />
       <app-stat-card libelle="Incidents déclarés" [valeur]="s.incidents_declares" icone="pi-exclamation-circle" lien="/incidents" />
     </div>

@@ -1,4 +1,3 @@
-import { DecimalPipe } from '@angular/common';
 import { Component, effect, inject, input, model, output, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
@@ -18,7 +17,7 @@ type Mode = 'carte' | 'mobile_money';
 
 @Component({
   selector: 'app-paiement-dialog',
-  imports: [DecimalPipe, ReactiveFormsModule, DialogModule, ButtonModule, InputTextModule, SelectModule, SelectButtonModule, ArPipe],
+  imports: [ReactiveFormsModule, DialogModule, ButtonModule, InputTextModule, SelectModule, SelectButtonModule, ArPipe],
   templateUrl: './paiement-dialog.html',
   styleUrl: './paiement-dialog.css',
 })

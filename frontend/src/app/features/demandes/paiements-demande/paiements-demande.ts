@@ -1,4 +1,4 @@
-import { DatePipe, DecimalPipe } from '@angular/common';
+import { DatePipe } from '@angular/common';
 import { Component, computed, effect, inject, input, output, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ButtonModule } from 'primeng/button';
@@ -9,15 +9,13 @@ import { timer } from 'rxjs';
 import { Paiement, PaiementResultat, RecapPaiements, Recu } from '../../../core/models/paiement.model';
 import { NotifyService } from '../../../core/services/notify.service';
 import { PaiementService } from '../../../core/services/paiement.service';
-import { severiteStatut } from '../../../shared/utils/statut';
+import { severiteStatut, labelStatut } from '../../../shared/utils/statut';
 import { PaiementDialog } from '../paiement-dialog/paiement-dialog';
 import { ArPipe } from '../../../shared/pipes/ar-pipe';
 
-const LIBELLES: Record<string, string> = { valide: 'Validé', echoue: 'Échoué', annule: 'Annulé', en_cours: 'En cours' };
-
 @Component({
   selector: 'app-paiements-demande',
-  imports: [DatePipe, DecimalPipe, TableModule, TagModule, ButtonModule, DialogModule, PaiementDialog, ArPipe],
+  imports: [DatePipe, TableModule, TagModule, ButtonModule, DialogModule, PaiementDialog, ArPipe],
   templateUrl: './paiements-demande.html',
   styleUrl: './paiements-demande.css',
 })
@@ -31,7 +29,7 @@ export class PaiementsDemande {
   modifie = output<void>();
 
   severite = severiteStatut;
-  libelleStatut = (s: string) => LIBELLES[s] ?? s;
+  libelleStatut = labelStatut;
 
   recap = signal<RecapPaiements | null>(null);
   dialogOuvert = signal(false);
