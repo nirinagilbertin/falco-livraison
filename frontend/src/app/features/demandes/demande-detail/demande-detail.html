@@ -1,210 +1,405 @@
-<div class="max-w-5xl flex flex-col gap-6">
-  <a routerLink="/demandes" class="text-sm text-gray-500 hover:underline"><i class="pi pi-arrow-left text-xs"></i>
-    Retour aux demandes</a>
+
+<div class="flex w-full max-w-6xl flex-col gap-5">
+
+  <!-- Retour -->
+  <a
+    routerLink="/demandes"
+    class="inline-flex w-fit items-center gap-2 text-sm font-medium text-[#64748B] transition-colors hover:text-[#1A64DD]"
+  >
+    <i class="pi pi-arrow-left text-xs"></i>
+    Retour aux demandes
+  </a>
 
   @if (erreur()) {
-  <div class="rounded-2xl bg-white border border-gray-100 p-8 text-center text-gray-500">{{ erreur() }}</div>
+    <div class="rounded-xl border border-[#E2E8F0] bg-white p-6 text-center text-sm text-[#64748B]">
+      {{ erreur() }}
+    </div>
   } @else if (demande(); as d) {
-  <div class="flex flex-wrap items-start justify-between gap-4">
-    <div>
-      <h1 class="text-2xl font-semibold tracking-tight">{{ d.numero_suivi }}</h1>
-      <p class="text-sm text-gray-500">Créée le {{ d.date_creation | date: 'dd/MM/yyyy HH:mm' }}</p>
-    </div>
-    <div class="flex items-center gap-3">
-      <p-tag [value]="labelStatut(d.statut)" [severity]="severite(d.statut)" />
-      @if (estExpediteur() && d.livraison && d.livraison.statut !== 'annulee') {
-      <p-button label="Déclarer un incident" icon="pi pi-exclamation-triangle" severity="secondary" [outlined]="true"
-        (onClick)="incidentOuvert.set(true)" />
-      }
-      @if (peutAnnuler()) {
-      <p-button label="Annuler la demande" icon="pi pi-times" severity="danger" [outlined]="true"
-        (onClick)="ouvrirAnnulation()" />
-      }
-    </div>
-  </div>
 
-  @if (d.statut === 'annulee') {
-  <div class="rounded-xl bg-red-50 text-red-700 text-sm p-3">
-    Demande annulée le {{ d.date_annulation | date: 'dd/MM/yyyy HH:mm' }}{{ d.motif_annulation ? ' : ' +
-    d.motif_annulation : '' }}.
-  </div>
-  }
+    <!-- En-tête de la demande -->
+    <section class="relative overflow-hidden rounded-xl bg-gradient-to-r from-[#1552B5] to-[#1A64DD] px-5 py-4 sm:px-6">
+      <div class="pointer-events-none absolute -right-10 -top-20 h-48 w-48 rounded-full border border-white/10"></div>
+      <div class="pointer-events-none absolute -right-2 -top-14 h-32 w-32 rounded-full border border-white/10"></div>
 
-  <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-    <section class="bg-white border border-gray-100 rounded-2xl p-6">
-      <p class="text-xs font-semibold uppercase tracking-widest text-gray-400 mb-4">Trajet</p>
-      <dl class="flex flex-col gap-3 text-sm">
-        <div>
-          <dt class="text-gray-400">Récupération</dt>
-          <dd class="font-medium">{{ d.adresse_recuperation }}</dd>
+      <div class="relative flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div class="min-w-0">
+          <p class="text-[10px] font-semibold uppercase tracking-wider text-blue-100">
+            Détail de l'expédition
+          </p>
+          <h1 class="mt-1 text-lg font-bold tracking-tight text-white sm:text-xl">
+            {{ d.numero_suivi }}
+          </h1>
+          <p class="mt-1 text-xs text-blue-100 sm:text-sm">
+            Créée le {{ d.date_creation | date: 'dd/MM/yyyy HH:mm' }}
+          </p>
         </div>
-        <div>
-          <dt class="text-gray-400">Livraison</dt>
-          <dd class="font-medium">{{ d.adresse_livraison }}</dd>
+
+        <div class="relative flex flex-wrap items-center gap-2">
+          <p-tag [value]="labelStatut(d.statut)" [severity]="severite(d.statut)" />
+
+          @if (estExpediteur() && d.livraison && d.livraison.statut !== 'annulee') {
+            <p-button
+              label="Déclarer un incident"
+              icon="pi pi-exclamation-triangle"
+              severity="secondary"
+              [outlined]="true"
+              (onClick)="incidentOuvert.set(true)"
+            />
+          }
+
+          @if (peutAnnuler()) {
+            <p-button
+              label="Annuler la demande"
+              icon="pi pi-times"
+              severity="danger"
+              [outlined]="true"
+              (onClick)="ouvrirAnnulation()"
+            />
+          }
         </div>
-        <div class="grid grid-cols-2 gap-3">
-          <div>
-            <dt class="text-gray-400">Distance estimée</dt>
-            <dd class="font-medium">{{ d.distance_estimee | number: '1.0-2' }} km</dd>
-          </div>
-          <div>
-            <dt class="text-gray-400">Zone</dt>
-            <dd class="font-medium">{{ nomZone() }}</dd>
-          </div>
-        </div>
-      </dl>
+      </div>
     </section>
 
-    <section class="bg-white border border-gray-100 rounded-2xl p-6">
-      <p class="text-xs font-semibold uppercase tracking-widest text-gray-400 mb-4">Frais</p>
-      <dl class="flex flex-col gap-3 text-sm">
-        <div class="flex justify-between">
-          <dt class="text-gray-500">Frais estimés</dt>
-          <dd class="font-medium">{{ d.frais_estimes | ar }}</dd>
-        </div>
-        <div class="flex justify-between">
-          <dt class="text-gray-500">Frais définitifs</dt>
-          <dd class="font-medium">
-            {{ d.frais_definitifs != null ? (d.frais_definitifs | ar ) : 'après vérification du colis' }}
-          </dd>
-        </div>
-        @if (d.poids_total_estime != null) {
-        <div class="flex justify-between">
-          <dt class="text-gray-500">Poids total estimé</dt>
-          <dd class="font-medium">{{ d.poids_total_estime | number: '1.0-2' }} kg</dd>
-        </div>
-        }
-        @if (d.date_verification) {
-        <div class="flex justify-between">
-          <dt class="text-gray-500">Vérifiée le</dt>
-          <dd>{{ d.date_verification | date: 'dd/MM/yyyy HH:mm' }}</dd>
-        </div>
-        }
-        @if (d.date_validation) {
-        <div class="flex justify-between">
-          <dt class="text-gray-500">Validée le</dt>
-          <dd>{{ d.date_validation | date: 'dd/MM/yyyy HH:mm' }}</dd>
-        </div>
-        }
-      </dl>
-    </section>
-  </div>
+    <!-- Demande annulée -->
+    @if (d.statut === 'annulee') {
+      <div class="flex items-start gap-3 rounded-xl border border-red-100 bg-red-50 px-4 py-3 text-sm text-red-700">
+        <i class="pi pi-info-circle mt-0.5"></i>
+        <p>
+          Demande annulée le {{ d.date_annulation | date: 'dd/MM/yyyy HH:mm' }}{{ d.motif_annulation ? ' : ' + d.motif_annulation : '' }}.
+        </p>
+      </div>
+    }
 
-  @if (paiementsVisibles()) {
-  <app-paiements-demande [idDemande]="d.id_demande" [statutDemande]="d.statut" [peutPayer]="estExpediteur()"
-    (modifie)="recharger()" />
-  }
+    <!-- Informations principales -->
+    <div class="grid grid-cols-1 gap-4 lg:grid-cols-2">
 
-  @if (!estExpediteur() && d.expediteur) {
-  <section class="bg-white border border-gray-100 rounded-2xl p-6 text-sm">
-    <p class="text-xs font-semibold uppercase tracking-widest text-gray-400 mb-3">Expéditeur</p>
-    <div class="font-medium">{{ d.expediteur.nom_complet ?? d.expediteur.nom_utilisateur }}</div>
-    <div class="text-gray-500">{{ d.expediteur.type_expediteur }} · {{ d.expediteur.telephone }}</div>
-  </section>
-  }
-
-  <section class="bg-white border border-gray-100 rounded-2xl overflow-hidden">
-    <p class="text-xs font-semibold uppercase tracking-widest text-gray-400 p-6 pb-2">Colis</p>
-    <p-table [value]="d.colis" [scrollable]="true">
-      <ng-template #header>
-        <tr>
-          <th>Nature</th>
-          <th>Poids estimé</th>
-          <th>Poids réel</th>
-          <th>Dimensions (cm)</th>
-          <th>Instructions</th>
-          <th>Statut</th>
-        </tr>
-      </ng-template>
-      <ng-template #body let-c>
-        <tr>
-          <td class="font-medium">{{ c.libelle }}</td>
-          <td>{{ c.poids_estime | number: '1.0-2' }} kg</td>
-          <td>{{ c.poids_reel != null ? (c.poids_reel | number: '1.0-2') + ' kg' : '—' }}</td>
-          <td>{{ dimensions(c) }}</td>
-          <td>{{ c.instructions || '—' }}</td>
-          <td><p-tag [value]="labelStatut(c.statut)" severity="secondary" /></td>
-        </tr>
-      </ng-template>
-    </p-table>
-  </section>
-
-  <section class="bg-white border border-gray-100 rounded-2xl p-6">
-    <p class="text-xs font-semibold uppercase tracking-widest text-gray-400 mb-4">Personnes de vérification</p>
-    <ul class="flex flex-col gap-2 text-sm">
-      @for (p of d.destinataires; track p.id_destinataire) {
-      <li class="flex flex-wrap items-center gap-2">
-        <span class="font-medium">{{ p.prenom }} {{ p.nom }}</span>
-        <span class="text-gray-500">{{ p.telephone }}</span>
-        @if (p.est_principal) { <p-tag value="Principale" severity="info" /> }
-      </li>
-      }
-    </ul>
-  </section>
-
-  @if (d.livraison) {
-  <section class="bg-white border border-gray-100 rounded-2xl p-6 text-sm">
-    <p class="text-xs font-semibold uppercase tracking-widest text-gray-400 mb-3">Livraison</p>
-    <div class="flex items-center gap-2">
-      <p-tag [value]="labelStatut(d.livraison.statut)" [severity]="severite(d.livraison.statut)" />
-      @if (!estExpediteur()) {
-      <a [routerLink]="['/livraisons', d.livraison.id_livraison]" class="text-sm text-blue-600 hover:underline">Voir la
-        livraison</a>
-      }
-      @if (d.livraison.motif_inachevement) { <span class="text-gray-500">{{ d.livraison.motif_inachevement }}</span> }
-    </div>
-  </section>
-  }
-
-  @if (estExpediteur() && d.livraison?.statut === 'en_cours') {
-  <app-suivi-expediteur [idLivraison]="d.livraison!.id_livraison" />
-  }
-
-  @if (d.historique?.length) {
-  <section class="bg-white border border-gray-100 rounded-2xl p-6">
-    <p class="text-xs font-semibold uppercase tracking-widest text-gray-400 mb-4">Historique</p>
-    <ol class="flex flex-col gap-3 text-sm">
-      @for (h of d.historique; track $index) {
-      <li class="flex gap-3">
-        <span class="mt-1.5 w-2 h-2 rounded-full bg-blue-500 shrink-0"></span>
-        <div>
+      <!-- Trajet -->
+      <section class="rounded-xl border border-[#E2E8F0] bg-white p-4 sm:p-5">
+        <div class="mb-4 flex items-center gap-3">
+          <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#EAF1FF]">
+            <i class="pi pi-map-marker text-sm text-[#1A64DD]"></i>
+          </div>
           <div>
-            @if (h.ancien_statut) { {{ labelStatut(h.ancien_statut) }} → }
-            <span class="font-medium">{{ labelStatut(h.nouveau_statut) }}</span>
-          </div>
-          <div class="text-xs text-gray-400">
-            {{ h.date_changement | date: 'dd/MM/yyyy HH:mm' }}{{ h.motif ? ' · ' + h.motif : '' }}
+            <h2 class="text-sm font-semibold text-[#1F2937]">Trajet</h2>
+            <p class="text-xs text-[#94A3B8]">Informations sur le parcours</p>
           </div>
         </div>
-      </li>
-      }
-    </ol>
-  </section>
-  }
-  @if (d.livraison) {
-  <app-declarer-incident-dialog [(visible)]="incidentOuvert" [idLivraison]="d.livraison.id_livraison"
-    [numeroSuivi]="d.numero_suivi" (declare)="recharger()" />
-  }
+
+        <dl class="flex flex-col gap-4 text-sm">
+          <div class="relative border-l-2 border-[#C9DCFB] pl-4">
+            <span class="absolute -left-[5px] top-1 h-2 w-2 rounded-full bg-[#1A64DD]"></span>
+            <dt class="text-xs text-[#64748B]">Récupération</dt>
+            <dd class="mt-1 font-medium leading-relaxed text-[#1F2937]">
+              {{ d.adresse_recuperation }}
+            </dd>
+          </div>
+
+          <div class="relative border-l-2 border-[#C9DCFB] pl-4">
+            <span class="absolute -left-[5px] top-1 h-2 w-2 rounded-full border-2 border-[#1A64DD] bg-white"></span>
+            <dt class="text-xs text-[#64748B]">Livraison</dt>
+            <dd class="mt-1 font-medium leading-relaxed text-[#1F2937]">
+              {{ d.adresse_livraison }}
+            </dd>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 border-t border-[#F1F5F9] pt-3">
+            <div>
+              <dt class="text-xs text-[#64748B]">Distance estimée</dt>
+              <dd class="mt-1 font-semibold text-[#334155]">
+                {{ d.distance_estimee | number: '1.0-2' }} km
+              </dd>
+            </div>
+            <div>
+              <dt class="text-xs text-[#64748B]">Zone</dt>
+              <dd class="mt-1 font-semibold text-[#334155]">
+                {{ nomZone() }}
+              </dd>
+            </div>
+          </div>
+        </dl>
+      </section>
+
+      <!-- Colonne de droite -->
+      <div class="flex flex-col gap-4">
+      
+        <!-- Frais -->
+        <section class="rounded-xl border border-[#E2E8F0] bg-white p-4 sm:p-5">
+          <div class="mb-4 flex items-center gap-3">
+            <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#EAF1FF]">
+              <i class="pi pi-wallet text-sm text-[#1A64DD]"></i>
+            </div>
+            <div>
+              <h2 class="text-sm font-semibold text-[#1F2937]">Frais</h2>
+              <p class="text-xs text-[#94A3B8]">Récapitulatif financier</p>
+            </div>
+          </div>
+      
+          <dl class="flex flex-col gap-3 text-sm">
+            <div class="flex items-center justify-between gap-3">
+              <dt class="text-[#64748B]">Frais estimés</dt>
+              <dd class="font-medium text-[#334155]">{{ d.frais_estimes | ar }}</dd>
+            </div>
+      
+            <div class="flex items-center justify-between gap-3">
+              <dt class="text-[#64748B]">Frais définitifs</dt>
+              <dd class="text-right font-semibold text-[#1F2937]">
+                {{ d.frais_definitifs != null ? (d.frais_definitifs | ar ) : 'après vérification du colis' }}
+              </dd>
+            </div>
+      
+            @if (d.poids_total_estime != null) {
+            <div class="flex items-center justify-between gap-3">
+              <dt class="text-[#64748B]">Poids total estimé</dt>
+              <dd class="font-medium text-[#334155]">
+                {{ d.poids_total_estime | number: '1.0-2' }} kg
+              </dd>
+            </div>
+            }
+      
+            @if (d.date_verification) {
+            <div class="flex items-center justify-between gap-3">
+              <dt class="text-[#64748B]">Vérifiée le</dt>
+              <dd class="text-right text-[#334155]">
+                {{ d.date_verification | date: 'dd/MM/yyyy HH:mm' }}
+              </dd>
+            </div>
+            }
+      
+            @if (d.date_validation) {
+            <div class="flex items-center justify-between gap-3">
+              <dt class="text-[#64748B]">Validée le</dt>
+              <dd class="text-right text-[#334155]">
+                {{ d.date_validation | date: 'dd/MM/yyyy HH:mm' }}
+              </dd>
+            </div>
+            }
+          </dl>
+        </section>
+      
+        <!-- Expéditeur -->
+        @if (!estExpediteur() && d.expediteur) {
+        <section class="rounded-xl border border-[#E2E8F0] bg-white p-4 sm:p-5">
+          <div class="mb-3 flex items-center gap-3">
+            <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#EAF1FF]">
+              <i class="pi pi-user text-sm text-[#1A64DD]"></i>
+            </div>
+            <h2 class="text-sm font-semibold text-[#1F2937]">Expéditeur</h2>
+          </div>
+      
+          <div class="text-sm font-semibold text-[#334155]">
+            {{ d.expediteur.nom_complet ?? d.expediteur.nom_utilisateur }}
+          </div>
+          <div class="mt-1 text-xs text-[#64748B]">
+            {{ d.expediteur.type_expediteur }} · {{ d.expediteur.telephone }}
+          </div>
+        </section>
+        }
+      </div>
+      </div>
+
+    <!-- Paiements -->
+    @if (paiementsVisibles()) {
+      <app-paiements-demande
+        [idDemande]="d.id_demande"
+        [statutDemande]="d.statut"
+        [peutPayer]="estExpediteur()"
+        (modifie)="recharger()"
+      />
+    }
+
+    <!-- Colis -->
+    <section class="overflow-hidden rounded-xl border border-[#E2E8F0] bg-white">
+      <div class="flex items-center gap-3 border-b border-[#E2E8F0] px-4 py-3.5 sm:px-5">
+        <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#EAF1FF]">
+          <i class="pi pi-box text-sm text-[#1A64DD]"></i>
+        </div>
+        <div>
+          <h2 class="text-sm font-semibold text-[#1F2937]">Colis</h2>
+          <p class="text-xs text-[#94A3B8]">Détails des colis de cette demande</p>
+        </div>
+      </div>
+
+      <p-table [value]="d.colis" [scrollable]="true">
+        <ng-template #header>
+          <tr>
+            <th>Nature</th>
+            <th>Poids estimé</th>
+            <th>Poids réel</th>
+            <th>Dimensions (cm)</th>
+            <th>Instructions</th>
+            <th>Statut</th>
+          </tr>
+        </ng-template>
+
+        <ng-template #body let-c>
+          <tr>
+            <td class="font-medium text-[#334155]">{{ c.libelle }}</td>
+            <td class="text-[#475569]">{{ c.poids_estime | number: '1.0-2' }} kg</td>
+            <td class="text-[#475569]">
+              {{ c.poids_reel != null ? (c.poids_reel | number: '1.0-2') + ' kg' : '—' }}
+            </td>
+            <td class="text-[#475569]">{{ dimensions(c) }}</td>
+            <td class="text-[#64748B]">{{ c.instructions || '—' }}</td>
+            <td>
+              <p-tag [value]="labelStatut(c.statut)" severity="secondary" />
+            </td>
+          </tr>
+        </ng-template>
+      </p-table>
+    </section>
+
+    <!-- Destinataires -->
+    <section class="rounded-xl border border-[#E2E8F0] bg-white p-4 sm:p-5">
+      <div class="mb-4 flex items-center gap-3">
+        <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#EAF1FF]">
+          <i class="pi pi-users text-sm text-[#1A64DD]"></i>
+        </div>
+        <div>
+          <h2 class="text-sm font-semibold text-[#1F2937]">Personnes de vérification</h2>
+          <p class="text-xs text-[#94A3B8]">Contacts associés à la demande</p>
+        </div>
+      </div>
+
+      <ul class="flex flex-col divide-y divide-[#F1F5F9] text-sm">
+        @for (p of d.destinataires; track p.id_destinataire) {
+          <li class="flex flex-wrap items-center gap-2 py-3 first:pt-0 last:pb-0">
+            <span class="font-medium text-[#334155]">{{ p.prenom }} {{ p.nom }}</span>
+            <span class="text-[#64748B]">{{ p.telephone }}</span>
+            @if (p.est_principal) {
+              <p-tag value="Principale" severity="info" />
+            }
+          </li>
+        }
+      </ul>
+    </section>
+
+    <!-- Livraison -->
+    @if (d.livraison) {
+      <section class="rounded-xl border border-[#E2E8F0] bg-white p-4 sm:p-5">
+        <div class="mb-3 flex items-center gap-3">
+          <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#EAF1FF]">
+            <i class="pi pi-truck text-sm text-[#1A64DD]"></i>
+          </div>
+          <h2 class="text-sm font-semibold text-[#1F2937]">Livraison</h2>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3 text-sm">
+          <p-tag [value]="labelStatut(d.livraison.statut)" [severity]="severite(d.livraison.statut)" />
+
+          @if (!estExpediteur()) {
+            <a
+              [routerLink]="['/livraisons', d.livraison.id_livraison]"
+              class="font-medium text-[#1A64DD] transition-colors hover:text-[#1552B5]"
+            >
+              Voir la livraison
+            </a>
+          }
+
+          @if (d.livraison.motif_inachevement) {
+            <span class="text-[#64748B]">{{ d.livraison.motif_inachevement }}</span>
+          }
+        </div>
+      </section>
+    }
+
+    <!-- Suivi expéditeur -->
+    @if (estExpediteur() && d.livraison?.statut === 'en_cours') {
+      <app-suivi-expediteur [idLivraison]="d.livraison!.id_livraison" />
+    }
+
+    <!-- Historique -->
+    @if (d.historique?.length) {
+      <section class="rounded-xl border border-[#E2E8F0] bg-white p-4 sm:p-5">
+        <div class="mb-4 flex items-center gap-3">
+          <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#EAF1FF]">
+            <i class="pi pi-history text-sm text-[#1A64DD]"></i>
+          </div>
+          <div>
+            <h2 class="text-sm font-semibold text-[#1F2937]">Historique</h2>
+            <p class="text-xs text-[#94A3B8]">Évolution du statut de la demande</p>
+          </div>
+        </div>
+
+        <ol class="flex flex-col gap-4 text-sm">
+          @for (h of d.historique; track $index) {
+            <li class="flex gap-3">
+              <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-[#1A64DD]"></span>
+              <div class="min-w-0">
+                <div class="text-[#334155]">
+                  @if (h.ancien_statut) {
+                    {{ labelStatut(h.ancien_statut) }} →
+                  }
+                  <span class="font-semibold">{{ labelStatut(h.nouveau_statut) }}</span>
+                </div>
+                <div class="mt-1 text-xs text-[#94A3B8]">
+                  {{ h.date_changement | date: 'dd/MM/yyyy HH:mm' }}{{ h.motif ? ' · ' + h.motif : '' }}
+                </div>
+              </div>
+            </li>
+          }
+        </ol>
+      </section>
+    }
+
+    <!-- Dialogue incident -->
+    @if (d.livraison) {
+      <app-declarer-incident-dialog
+        [(visible)]="incidentOuvert"
+        [idLivraison]="d.livraison.id_livraison"
+        [numeroSuivi]="d.numero_suivi"
+        (declare)="recharger()"
+      />
+    }
+
   } @else {
-  <div class="text-gray-400 text-sm">Chargement…</div>
+    <div class="rounded-xl border border-[#E2E8F0] bg-white px-4 py-8 text-center text-sm text-[#64748B]">
+      <i class="pi pi-spin pi-spinner mb-2 text-lg text-[#1A64DD]"></i>
+      <p>Chargement…</p>
+    </div>
   }
 </div>
 
-<p-dialog [(visible)]="annulerOuvert" [modal]="true" [draggable]="false" header="Annuler la demande"
-  [style]="{ width: '28rem' }">
+<!-- Dialogue annulation -->
+<p-dialog
+  [(visible)]="annulerOuvert"
+  [modal]="true"
+  [draggable]="false"
+  header="Annuler la demande"
+  [style]="{ width: '28rem' }"
+>
   <div class="flex flex-col gap-4">
-    <p class="text-sm text-gray-600">
+    <p class="text-sm leading-relaxed text-[#64748B]">
       L'annulation est définitive. Si un livreur était affecté, il sera libéré.
     </p>
-    <div class="flex flex-col gap-1">
-      <label class="text-sm font-medium text-gray-700">Motif (facultatif)</label>
-      <textarea pTextarea [formControl]="motif" rows="3" class="w-full"></textarea>
-      @if (motif.invalid) { <small class="text-red-600">255 caractères maximum</small> }
+
+    <div class="flex flex-col gap-1.5">
+      <label class="text-sm font-medium text-[#334155]">Motif (facultatif)</label>
+      <textarea
+        pTextarea
+        [formControl]="motif"
+        rows="3"
+        class="w-full"
+      ></textarea>
+      @if (motif.invalid) {
+        <small class="text-xs text-red-600">255 caractères maximum</small>
+      }
     </div>
-    <div class="flex justify-end gap-2">
-      <p-button type="button" label="Retour" severity="secondary" [text]="true" (onClick)="annulerOuvert.set(false)" />
-      <p-button label="Confirmer l'annulation" severity="danger" [loading]="saving()" [disabled]="motif.invalid"
-        (onClick)="annuler()" />
+
+    <div class="flex justify-end gap-2 border-t border-[#E2E8F0] pt-3">
+      <p-button
+        type="button"
+        label="Retour"
+        severity="secondary"
+        [text]="true"
+        (onClick)="annulerOuvert.set(false)"
+      />
+      <p-button
+        label="Confirmer l'annulation"
+        severity="danger"
+        [loading]="saving()"
+        [disabled]="motif.invalid"
+        (onClick)="annuler()"
+      />
     </div>
   </div>
 </p-dialog>

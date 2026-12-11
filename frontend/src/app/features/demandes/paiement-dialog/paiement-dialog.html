@@ -1,61 +1,193 @@
-<p-dialog [(visible)]="visible" [modal]="true" [draggable]="false" header="Payer la livraison" [style]="{ width: '30rem' }" (onHide)="reinitialiser()">
+
+<p-dialog
+  [(visible)]="visible"
+  [modal]="true"
+  [draggable]="false"
+  header="Payer la livraison"
+  [style]="{ width: '30rem' }"
+  (onHide)="reinitialiser()"
+>
   <form [formGroup]="form" (ngSubmit)="envoyer()" class="flex flex-col gap-4">
-    <div class="rounded-xl bg-gray-50 p-4 flex items-center justify-between">
-      <span class="text-sm text-gray-500">Montant à payer</span>
-      <span class="text-xl font-semibold">{{ montant() | ar }}</span>
+
+    <!-- Montant -->
+    <div class="flex items-center justify-between gap-3 rounded-xl border border-[#C9DCFB] bg-[#F3F7FF] p-4">
+      <div>
+        <p class="text-xs font-medium text-[#64748B]">Montant à payer</p>
+        <p class="mt-1 text-2xl font-bold tracking-tight text-[#1552B5]">
+          {{ montant() | ar }}
+        </p>
+      </div>
+      <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-white">
+        <i class="pi pi-wallet text-lg text-[#1A64DD]"></i>
+      </div>
     </div>
 
+    <!-- Erreur -->
     @if (erreur()) {
-      <div class="rounded-xl bg-red-50 text-red-700 text-sm p-3">{{ erreur() }}</div>
+      <div class="flex items-start gap-2 rounded-lg border border-red-100 bg-red-50 px-3 py-2.5 text-sm text-red-700">
+        <i class="pi pi-exclamation-circle mt-0.5"></i>
+        <span>{{ erreur() }}</span>
+      </div>
     }
 
-    <p-selectbutton [options]="modes" optionLabel="label" optionValue="value" formControlName="mode_paiement" [allowEmpty]="false" fluid />
+    <!-- Moyen de paiement -->
+    <div class="flex flex-col gap-2">
+      <label class="text-sm font-semibold text-[#334155]">
+        Moyen de paiement
+      </label>
 
+      <p-selectbutton
+        [options]="modes"
+        optionLabel="label"
+        optionValue="value"
+        formControlName="mode_paiement"
+        [allowEmpty]="false"
+        fluid
+      />
+    </div>
+
+    <!-- Paiement par carte -->
     @if (form.controls.mode_paiement.value === 'carte') {
-      <div class="flex flex-col gap-1">
-        <label class="text-sm font-medium text-gray-700">Numéro de carte</label>
-        <input pInputText formControlName="numero_carte" inputmode="numeric" autocomplete="cc-number" placeholder="1234 5678 9012 3456" (input)="formaterCarte()" class="w-full" />
-        @if (err('numero_carte'); as m) { <small class="text-red-600">{{ m }}</small> }
-      </div>
+      <div class="flex flex-col gap-3">
 
-      <div class="flex flex-col gap-1">
-        <label class="text-sm font-medium text-gray-700">Titulaire</label>
-        <input pInputText formControlName="titulaire" autocomplete="cc-name" class="w-full" />
-        @if (err('titulaire'); as m) { <small class="text-red-600">{{ m }}</small> }
-      </div>
-
-      <div class="grid grid-cols-2 gap-4">
-        <div class="flex flex-col gap-1">
-          <label class="text-sm font-medium text-gray-700">Expiration</label>
-          <input pInputText formControlName="expiration" inputmode="numeric" autocomplete="cc-exp" placeholder="MM/AAAA" (input)="formaterExpiration()" class="w-full" />
-          @if (err('expiration'); as m) { <small class="text-red-600">{{ m }}</small> }
+        <div class="flex items-center gap-2 border-b border-[#E2E8F0] pb-2">
+          <i class="pi pi-credit-card text-sm text-[#1A64DD]"></i>
+          <h3 class="text-sm font-semibold text-[#334155]">Informations de la carte</h3>
         </div>
-        <div class="flex flex-col gap-1">
-          <label class="text-sm font-medium text-gray-700">Cryptogramme</label>
-          <input pInputText type="password" formControlName="cryptogramme" inputmode="numeric" autocomplete="cc-csc" maxlength="4" class="w-full" />
-          @if (err('cryptogramme'); as m) { <small class="text-red-600">{{ m }}</small> }
+
+        <!-- Numéro de carte -->
+        <div class="flex flex-col gap-1.5">
+          <label class="text-xs font-medium text-[#475569]">Numéro de carte</label>
+          <input
+            pInputText
+            formControlName="numero_carte"
+            inputmode="numeric"
+            autocomplete="cc-number"
+            placeholder="1234 5678 9012 3456"
+            (input)="formaterCarte()"
+            class="w-full"
+          />
+          @if (err('numero_carte'); as m) {
+            <small class="text-xs text-red-600">{{ m }}</small>
+          }
+        </div>
+
+        <!-- Titulaire -->
+        <div class="flex flex-col gap-1.5">
+          <label class="text-xs font-medium text-[#475569]">Titulaire</label>
+          <input
+            pInputText
+            formControlName="titulaire"
+            autocomplete="cc-name"
+            placeholder="Nom du titulaire"
+            class="w-full"
+          />
+          @if (err('titulaire'); as m) {
+            <small class="text-xs text-red-600">{{ m }}</small>
+          }
+        </div>
+
+        <!-- Expiration et cryptogramme -->
+        <div class="grid grid-cols-2 gap-3">
+          <div class="flex flex-col gap-1.5">
+            <label class="text-xs font-medium text-[#475569]">Expiration</label>
+            <input
+              pInputText
+              formControlName="expiration"
+              inputmode="numeric"
+              autocomplete="cc-exp"
+              placeholder="MM/AAAA"
+              (input)="formaterExpiration()"
+              class="w-full"
+            />
+            @if (err('expiration'); as m) {
+              <small class="text-xs text-red-600">{{ m }}</small>
+            }
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <label class="text-xs font-medium text-[#475569]">Cryptogramme</label>
+            <input
+              pInputText
+              type="password"
+              formControlName="cryptogramme"
+              inputmode="numeric"
+              autocomplete="cc-csc"
+              maxlength="4"
+              placeholder="CVV"
+              class="w-full"
+            />
+            @if (err('cryptogramme'); as m) {
+              <small class="text-xs text-red-600">{{ m }}</small>
+            }
+          </div>
         </div>
       </div>
     } @else {
-      <div class="flex flex-col gap-1">
-        <label class="text-sm font-medium text-gray-700">Opérateur</label>
-        <p-select [options]="operateurs" optionLabel="label" optionValue="value" formControlName="operateur" fluid />
-        @if (err('operateur'); as m) { <small class="text-red-600">{{ m }}</small> }
-      </div>
-      <div class="flex flex-col gap-1">
-        <label class="text-sm font-medium text-gray-700">Numéro de téléphone</label>
-        <input pInputText formControlName="numero" inputmode="tel" autocomplete="tel" placeholder="034 12 345 67" class="w-full" />
-        @if (err('numero'); as m) { <small class="text-red-600">{{ m }}</small> }
+      <!-- Paiement mobile money -->
+      <div class="flex flex-col gap-3">
+
+        <div class="flex items-center gap-2 border-b border-[#E2E8F0] pb-2">
+          <i class="pi pi-mobile text-sm text-[#1A64DD]"></i>
+          <h3 class="text-sm font-semibold text-[#334155]">Informations Mobile Money</h3>
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <label class="text-xs font-medium text-[#475569]">Opérateur</label>
+          <p-select
+            [options]="operateurs"
+            optionLabel="label"
+            optionValue="value"
+            formControlName="operateur"
+            fluid
+          />
+          @if (err('operateur'); as m) {
+            <small class="text-xs text-red-600">{{ m }}</small>
+          }
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <label class="text-xs font-medium text-[#475569]">Numéro de téléphone</label>
+          <input
+            pInputText
+            formControlName="numero"
+            inputmode="tel"
+            autocomplete="tel"
+            placeholder="034 12 345 67"
+            class="w-full"
+          />
+          @if (err('numero'); as m) {
+            <small class="text-xs text-red-600">{{ m }}</small>
+          }
+        </div>
       </div>
     }
 
-    <small class="text-gray-400">
-      Paiement simulé : aucune transaction réelle. Carte de test : 4111 1111 1111 1111 (succès), finissant par 0002 (refusée) ou 9995 (fonds insuffisants).
-    </small>
-
-    <div class="flex justify-end gap-2 pt-2">
-      <p-button type="button" label="Annuler" severity="secondary" [text]="true" (onClick)="visible.set(false)" />
-      <p-button type="submit" label="Payer" icon="pi pi-lock" [loading]="saving()" />
+    <!-- Information sur la simulation -->
+    <div class="flex items-start gap-2 rounded-lg bg-[#F8FAFC] p-3">
+      <i class="pi pi-info-circle mt-0.5 text-xs text-[#64748B]"></i>
+      <small class="text-xs leading-relaxed text-[#64748B]">
+        Paiement simulé : aucune transaction réelle.
+        Carte de test : 4111 1111 1111 1111 (succès), finissant par 0002 (refusée) ou 9995 (fonds insuffisants).
+      </small>
     </div>
+
+    <!-- Actions -->
+    <div class="flex justify-end gap-2 border-t border-[#E2E8F0] pt-3">
+      <p-button
+        type="button"
+        label="Annuler"
+        severity="secondary"
+        [text]="true"
+        (onClick)="visible.set(false)"
+      />
+      <p-button
+        type="submit"
+        label="Payer"
+        icon="pi pi-lock"
+        [loading]="saving()"
+      />
+    </div>
+
   </form>
 </p-dialog>

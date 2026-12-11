@@ -4,6 +4,7 @@ import { Router, RouterLink } from '@angular/router';
 import { ButtonModule } from 'primeng/button';
 import { InputNumberModule } from 'primeng/inputnumber';
 import { InputTextModule } from 'primeng/inputtext';
+import { Tag } from 'primeng/tag';
 import { AppError } from '../../../core/models/api.model';
 import { DemandeService } from '../../../core/services/demande.service';
 import { NotifyService } from '../../../core/services/notify.service';
@@ -13,7 +14,7 @@ import { compact } from '../../../shared/utils/payload';
 
 @Component({
   selector: 'app-demande-form',
-  imports: [ReactiveFormsModule, RouterLink, ButtonModule, InputTextModule, InputNumberModule, AddressPicker],
+  imports: [ReactiveFormsModule, RouterLink, ButtonModule, InputTextModule, InputNumberModule, AddressPicker, Tag],
   templateUrl: './demande-form.html',
   styleUrl: './demande-form.css',
 })

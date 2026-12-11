@@ -1,56 +1,165 @@
+
 @if (afficher()) {
   @if (recap(); as r) {
-    <section class="bg-white border border-gray-100 rounded-2xl p-6 flex flex-col gap-4">
-      <div class="flex items-center justify-between">
-        <p class="text-xs font-semibold uppercase tracking-widest text-gray-400">Paiement</p>
-        <p-button icon="pi pi-refresh" [text]="true" [rounded]="true" severity="secondary" size="small" (onClick)="actualiser()" />
+    <section class="overflow-hidden rounded-xl border border-[#E2E8F0] bg-white">
+
+      <!-- En-tête -->
+      <div class="flex items-center justify-between border-b border-[#E2E8F0] px-4 py-3.5 sm:px-5">
+        <div class="flex items-center gap-3">
+          <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#EAF1FF]">
+            <i class="pi pi-wallet text-sm text-[#1A64DD]"></i>
+          </div>
+          <div>
+            <h2 class="text-sm font-semibold text-[#1F2937]">Paiement</h2>
+            <p class="text-xs text-[#94A3B8]">Suivi des transactions et des reçus</p>
+          </div>
+        </div>
+
+        <p-button
+          icon="pi pi-refresh"
+          [text]="true"
+          [rounded]="true"
+          severity="secondary"
+          size="small"
+          (onClick)="actualiser()"
+        />
       </div>
 
-      @if (r.statut === 'verifiee') {
-        <div class="rounded-xl bg-blue-50 p-4 flex flex-wrap items-center justify-between gap-4">
-          <div>
-            <div class="text-sm text-blue-900">Le colis a été vérifié. Frais définitifs à payer :</div>
-            <div class="text-2xl font-semibold text-blue-900">{{ r.frais_definitifs | ar }}</div>
-            @if (delai(); as d) {
-              <div class="text-xs mt-1" [class]="d.depasse ? 'text-red-600' : 'text-blue-700'">{{ d.texte }}</div>
+      <div class="flex flex-col gap-4 p-4 sm:p-5">
+
+        <!-- Paiement à effectuer -->
+        @if (r.statut === 'verifiee') {
+          <div class="flex flex-col gap-4 rounded-xl border border-[#C9DCFB] bg-[#F3F7FF] p-4 sm:flex-row sm:items-center sm:justify-between">
+            <div class="min-w-0">
+              <div class="flex items-center gap-2 text-xs font-semibold text-[#1552B5]">
+                <i class="pi pi-info-circle"></i>
+                Paiement requis
+              </div>
+
+              <p class="mt-2 text-sm text-[#475569]">
+                Le colis a été vérifié. Voici le montant définitif à payer.
+              </p>
+
+              <p class="mt-1.5 text-2xl font-bold tracking-tight text-[#1552B5]">
+                {{ r.frais_definitifs | ar }}
+              </p>
+
+              @if (delai(); as d) {
+                <p
+                  class="mt-2 flex items-center gap-1.5 text-xs font-medium"
+                  [class]="d.depasse ? 'text-red-600' : 'text-[#64748B]'"
+                >
+                  <i [class]="d.depasse ? 'pi pi-exclamation-circle' : 'pi pi-clock'"></i>
+                  {{ d.texte }}
+                </p>
+              }
+            </div>
+
+            @if (peutPayerMaintenant()) {
+              <div class="shrink-0">
+                <p-button
+                  label="Payer maintenant"
+                  icon="pi pi-credit-card"
+                  (onClick)="dialogOuvert.set(true)"
+                />
+              </div>
             }
           </div>
-          @if (peutPayerMaintenant()) {
-            <p-button label="Payer maintenant" icon="pi pi-credit-card" (onClick)="dialogOuvert.set(true)" />
-          }
-        </div>
-      } @else if (r.statut === 'validee') {
-        <div class="rounded-xl bg-green-50 text-green-800 text-sm p-3">Paiement validé. Le livreur peut récupérer le colis.</div>
-      }
+        } @else if (r.statut === 'validee') {
+          <div class="flex items-center gap-3 rounded-xl border border-green-100 bg-green-50 px-4 py-3">
+            <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white">
+              <i class="pi pi-check-circle text-green-600"></i>
+            </div>
+            <div>
+              <p class="text-sm font-semibold text-green-800">Paiement validé</p>
+              <p class="mt-0.5 text-xs text-green-700">
+                Le livreur peut récupérer le colis.
+              </p>
+            </div>
+          </div>
+        }
 
-      @if (tentatives().length) {
-        <p-table [value]="tentatives()" [scrollable]="true">
-          <ng-template #header>
-            <tr><th>Date</th><th>Moyen de paiement</th><th>Montant</th><th>Statut</th><th>Détail</th><th></th></tr>
-          </ng-template>
-          <ng-template #body let-p>
-            <tr>
-              <td class="text-sm whitespace-nowrap">{{ p.date_creation | date: 'dd/MM/yyyy HH:mm' }}</td>
-              <td class="text-sm">{{ libelleMode(p) }}</td>
-              <td>{{ p.montant | ar }}</td>
-              <td><p-tag [value]="libelleStatut(p.statut)" [severity]="severite(p.statut)" /></td>
-              <td class="text-sm text-gray-500">
-                @if (p.statut === 'valide') { Reçu {{ p.numero_recu }} } @else { {{ p.motif_echec ?? '—' }} }
-                <div class="text-xs text-gray-400">{{ p.reference_paiement }}</div>
-              </td>
-              <td>
-                @if (p.statut === 'valide') {
-                  <p-button label="Reçu" icon="pi pi-file" size="small" severity="secondary" [text]="true" (onClick)="ouvrirRecu(p)" />
-                }
-              </td>
-            </tr>
-          </ng-template>
-        </p-table>
-      }
+        <!-- Historique des paiements -->
+        @if (tentatives().length) {
+          <div class="overflow-hidden rounded-lg border border-[#E2E8F0]">
+            <div class="border-b border-[#E2E8F0] bg-[#F8FAFC] px-4 py-3">
+              <h3 class="text-xs font-semibold text-[#334155]">
+                Historique des paiements
+              </h3>
+            </div>
+
+            <p-table [value]="tentatives()" [scrollable]="true">
+              <ng-template #header>
+                <tr>
+                  <th>Date</th>
+                  <th>Moyen de paiement</th>
+                  <th>Montant</th>
+                  <th>Statut</th>
+                  <th>Détail</th>
+                  <th></th>
+                </tr>
+              </ng-template>
+
+              <ng-template #body let-p>
+                <tr>
+                  <td class="whitespace-nowrap text-sm text-[#475569]">
+                    {{ p.date_creation | date: 'dd/MM/yyyy HH:mm' }}
+                  </td>
+
+                  <td class="text-sm text-[#475569]">
+                    {{ libelleMode(p) }}
+                  </td>
+
+                  <td class="whitespace-nowrap text-sm font-semibold text-[#334155]">
+                    {{ p.montant | ar }}
+                  </td>
+
+                  <td>
+                    <p-tag
+                      [value]="libelleStatut(p.statut)"
+                      [severity]="severite(p.statut)"
+                    />
+                  </td>
+
+                  <td class="text-sm">
+                    @if (p.statut === 'valide') {
+                      <span class="font-medium text-[#334155]">
+                        Reçu {{ p.numero_recu }}
+                      </span>
+                    } @else {
+                      <span class="text-[#64748B]">
+                        {{ p.motif_echec ?? '—' }}
+                      </span>
+                    }
+
+                    <div class="mt-1 text-xs text-[#94A3B8]">
+                      {{ p.reference_paiement }}
+                    </div>
+                  </td>
+
+                  <td>
+                    @if (p.statut === 'valide') {
+                      <p-button
+                        label="Reçu"
+                        icon="pi pi-file"
+                        size="small"
+                        severity="secondary"
+                        [text]="true"
+                        (onClick)="ouvrirRecu(p)"
+                      />
+                    }
+                  </td>
+                </tr>
+              </ng-template>
+            </p-table>
+          </div>
+        }
+      </div>
     </section>
   }
 }
 
+<!-- Dialogue de paiement -->
 <app-paiement-dialog
   [(visible)]="dialogOuvert"
   [idDemande]="idDemande()"
@@ -59,23 +168,79 @@
   (echec)="actualiser()"
 />
 
-<p-dialog [(visible)]="recuOuvert" [modal]="true" [draggable]="false" header="Reçu de paiement" [style]="{ width: '26rem' }">
+<!-- Dialogue du reçu -->
+<p-dialog
+  [(visible)]="recuOuvert"
+  [modal]="true"
+  [draggable]="false"
+  header="Reçu de paiement"
+  [style]="{ width: '26rem' }"
+>
   @if (recu(); as c) {
+    <div class="mb-4 flex items-center gap-3 rounded-xl border border-[#C9DCFB] bg-[#F3F7FF] p-3">
+      <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-white">
+        <i class="pi pi-file-check text-lg text-[#1A64DD]"></i>
+      </div>
+      <div class="min-w-0">
+        <p class="text-xs text-[#64748B]">Reçu de paiement</p>
+        <p class="truncate text-sm font-semibold text-[#1F2937]">
+          {{ c.numero_recu }}
+        </p>
+      </div>
+    </div>
+
     <dl class="flex flex-col gap-3 text-sm">
-      <div class="flex justify-between"><dt class="text-gray-500">N° de reçu</dt><dd class="font-medium">{{ c.numero_recu }}</dd></div>
-      <div class="flex justify-between"><dt class="text-gray-500">Référence</dt><dd class="font-mono text-xs">{{ c.reference_paiement }}</dd></div>
-      <div class="flex justify-between"><dt class="text-gray-500">Demande</dt><dd>{{ c.numero_suivi }}</dd></div>
+      <div class="flex items-start justify-between gap-4">
+        <dt class="text-[#64748B]">N° de reçu</dt>
+        <dd class="text-right font-medium text-[#334155]">{{ c.numero_recu }}</dd>
+      </div>
+
+      <div class="flex items-start justify-between gap-4">
+        <dt class="text-[#64748B]">Référence</dt>
+        <dd class="break-all text-right font-mono text-xs text-[#334155]">
+          {{ c.reference_paiement }}
+        </dd>
+      </div>
+
+      <div class="flex items-start justify-between gap-4">
+        <dt class="text-[#64748B]">Demande</dt>
+        <dd class="text-right font-medium text-[#334155]">{{ c.numero_suivi }}</dd>
+      </div>
+
       @if (c.expediteur) {
-        <div class="flex justify-between"><dt class="text-gray-500">Expéditeur</dt><dd>{{ c.expediteur }}</dd></div>
+        <div class="flex items-start justify-between gap-4">
+          <dt class="text-[#64748B]">Expéditeur</dt>
+          <dd class="text-right font-medium text-[#334155]">{{ c.expediteur }}</dd>
+        </div>
       }
-      <div class="flex justify-between"><dt class="text-gray-500">Mode</dt><dd>{{ c.mode_paiement === 'carte' ? 'Carte bancaire' : 'Mobile money' }}</dd></div>
-      <div class="flex justify-between"><dt class="text-gray-500">Date</dt><dd>{{ c.date_paiement | date: 'dd/MM/yyyy HH:mm' }}</dd></div>
-      <div class="flex justify-between pt-3 border-t border-gray-100 text-base font-semibold">
-        <dt>Montant payé</dt><dd>{{ c.montant | ar }}</dd>
+
+      <div class="flex items-start justify-between gap-4">
+        <dt class="text-[#64748B]">Mode</dt>
+        <dd class="text-right font-medium text-[#334155]">
+          {{ c.mode_paiement === 'carte' ? 'Carte bancaire' : 'Mobile money' }}
+        </dd>
+      </div>
+
+      <div class="flex items-start justify-between gap-4">
+        <dt class="text-[#64748B]">Date</dt>
+        <dd class="text-right font-medium text-[#334155]">
+          {{ c.date_paiement | date: 'dd/MM/yyyy HH:mm' }}
+        </dd>
+      </div>
+
+      <div class="mt-1 flex items-center justify-between gap-3 border-t border-[#E2E8F0] pt-4">
+        <dt class="font-semibold text-[#334155]">Montant payé</dt>
+        <dd class="text-lg font-bold text-[#1552B5]">{{ c.montant | ar }}</dd>
       </div>
     </dl>
   }
-  <div class="flex justify-end mt-5">
-    <p-button label="Fermer" (onClick)="recuOuvert.set(false)" />
+
+  <div class="mt-5 flex justify-end border-t border-[#E2E8F0] pt-3">
+    <p-button
+      label="Fermer"
+      severity="secondary"
+      [outlined]="true"
+      (onClick)="recuOuvert.set(false)"
+    />
   </div>
 </p-dialog>
