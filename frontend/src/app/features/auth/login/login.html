@@ -1,26 +1,205 @@
-<app-auth-card titre="Connexion" sousTitre="Accédez à votre espace de gestion.">
-  <form [formGroup]="form" (ngSubmit)="submit()" class="flex flex-col gap-4">
-    @if (erreur()) {
-      <div class="rounded-xl bg-red-50 text-red-700 text-sm p-3">{{ erreur() }}</div>
-    }
 
-    <div class="flex flex-col gap-1">
-      <label for="email" class="text-sm font-medium text-gray-700">Adresse e-mail</label>
-      <input id="email" type="email" pInputText formControlName="email" autocomplete="username" class="w-full" />
-      @if (err('email'); as m) { <small class="text-red-600">{{ m }}</small> }
-    </div>
+<div class="min-h-screen bg-[#F7F9FC] flex items-center justify-center p-4 sm:p-8">
 
-    <div class="flex flex-col gap-1">
-      <label for="mdp" class="text-sm font-medium text-gray-700">Mot de passe</label>
-      <p-password inputId="mdp" formControlName="mot_de_passe" [feedback]="false" [toggleMask]="true" fluid autocomplete="current-password" />
-      @if (err('mot_de_passe'); as m) { <small class="text-red-600">{{ m }}</small> }
-    </div>
+  <div class="w-full max-w-5xl min-h-[620px] grid grid-cols-1 lg:grid-cols-[1.05fr_0.95fr] bg-white rounded-3xl overflow-hidden border border-[#E2E8F0] shadow-[0_24px_80px_-24px_rgba(31,41,55,0.16)]">
 
-    <p-button type="submit" label="Se connecter" [loading]="loading()" styleClass="w-full" />
+    <!-- Panneau de marque -->
+    <section class="auth-brand-panel relative hidden lg:flex flex-col justify-between overflow-hidden p-12 text-white">
 
-    <p class="text-sm text-center text-gray-500">
-      Partenaire commercial ?
-      <a routerLink="/inscription" class="text-blue-600 hover:underline">Créer un compte</a>
-    </p>
-  </form>
-</app-auth-card>
+      <!-- Décoration -->
+      <div class="auth-orb auth-orb-one"></div>
+      <div class="auth-orb auth-orb-two"></div>
+      <div class="auth-grid-pattern"></div>
+
+      <!-- Identité -->
+      <div class="relative z-10">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-xl bg-white/15 border border-white/20 flex items-center justify-center backdrop-blur-sm">
+            <i class="pi pi-send text-xl"></i>
+          </div>
+          <div>
+            <p class="text-xl font-bold tracking-tight">Falco Livraison</p>
+            <p class="text-[11px] text-blue-100/80 tracking-[0.18em] uppercase font-medium">Gestion logistique</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Message principal -->
+      <div class="relative z-10 max-w-md">
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs text-blue-50 mb-7 backdrop-blur-sm">
+          <span class="w-1.5 h-1.5 rounded-full bg-blue-300"></span>
+          Votre espace professionnel
+        </div>
+
+        <h1 class="text-4xl xl:text-5xl font-bold leading-[1.15] tracking-tight mb-6">
+          La logistique,
+          <span class="block text-blue-200">en toute maîtrise.</span>
+        </h1>
+
+        <p class="text-[15px] leading-7 text-blue-100/80 max-w-sm">
+          Retrouvez vos opérations, suivez vos livraisons et pilotez votre activité depuis un espace centralisé.
+        </p>
+
+        <!-- Illustration abstraite -->
+        <div class="relative mt-12 h-32">
+          <div class="absolute left-0 top-5 w-16 h-16 rounded-2xl border border-white/20 bg-white/10 backdrop-blur-sm flex items-center justify-center">
+            <i class="pi pi-box text-2xl text-white"></i>
+          </div>
+
+          <div class="absolute left-16 top-[52px] w-28 border-t border-dashed border-blue-200/60"></div>
+
+          <div class="absolute left-40 top-5 w-16 h-16 rounded-2xl border border-white/20 bg-white/10 backdrop-blur-sm flex items-center justify-center">
+            <i class="pi pi-map-marker text-2xl text-white"></i>
+          </div>
+
+          <div class="absolute left-56 top-[52px] w-24 border-t border-dashed border-blue-200/60"></div>
+
+          <div class="absolute left-80 top-5 w-16 h-16 rounded-2xl border border-white/20 bg-white/10 backdrop-blur-sm flex items-center justify-center">
+            <i class="pi pi-check-circle text-2xl text-white"></i>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bas de panneau -->
+      <div class="relative z-10 flex items-center justify-between border-t border-white/15 pt-6">
+        <p class="text-xs text-blue-100/70">Plateforme de gestion des livraisons</p>
+        <span class="text-xs text-blue-100/70">Falco ©</span>
+      </div>
+    </section>
+
+    <!-- Zone de connexion -->
+    <section class="flex flex-col justify-center px-6 py-12 sm:px-12 lg:px-14">
+
+      <!-- Identité mobile -->
+      <div class="flex lg:hidden items-center gap-3 mb-12">
+        <div class="w-10 h-10 rounded-xl bg-[#1A64DD] flex items-center justify-center text-white">
+          <i class="pi pi-send text-lg"></i>
+        </div>
+        <div>
+          <p class="text-lg font-bold text-[#1F2937]">Falco Livraison</p>
+          <p class="text-[11px] text-[#475569]">Gestion logistique</p>
+        </div>
+      </div>
+
+      <div class="w-full max-w-[390px] mx-auto">
+
+        <!-- En-tête -->
+        <div class="mb-9">
+          <div class="w-12 h-1 rounded-full bg-[#1A64DD] mb-6"></div>
+
+          <p class="text-xs font-semibold uppercase tracking-[0.16em] text-[#1A64DD] mb-3">
+            Bienvenue
+          </p>
+
+          <h2 class="text-[30px] sm:text-[34px] font-bold tracking-tight leading-tight text-[#1F2937] mb-3">
+            Connexion
+          </h2>
+
+          <p class="text-sm leading-6 text-[#475569]">
+            Accédez à votre espace de gestion et retrouvez vos activités.
+          </p>
+        </div>
+
+        <form [formGroup]="form" (ngSubmit)="submit()" class="flex flex-col gap-5">
+
+          <!-- Erreur globale -->
+          @if (erreur()) {
+            <div class="flex items-start gap-3 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-[#B91C1C]">
+              <i class="pi pi-exclamation-circle mt-0.5"></i>
+              <span>{{ erreur() }}</span>
+            </div>
+          }
+
+          <!-- Email -->
+          <div class="flex flex-col gap-2">
+            <label for="email" class="text-sm font-semibold text-[#1F2937]">
+              Adresse e-mail
+            </label>
+
+            <div class="auth-input-wrapper">
+              <i class="pi pi-envelope"></i>
+              <input
+                id="email"
+                type="email"
+                pInputText
+                formControlName="email"
+                autocomplete="username"
+                placeholder="nom@exemple.com"
+                class="w-full"
+              />
+            </div>
+
+            @if (err('email'); as m) {
+              <small class="text-[#B91C1C] text-xs flex items-center gap-1">
+                <i class="pi pi-info-circle"></i>
+                {{ m }}
+              </small>
+            }
+          </div>
+
+          <!-- Mot de passe -->
+          <div class="flex flex-col gap-2">
+            <label for="mdp" class="text-sm font-semibold text-[#1F2937]">
+              Mot de passe
+            </label>
+
+            <div class="auth-input-wrapper auth-password-wrapper">
+              <i class="pi pi-lock"></i>
+              <p-password
+                inputId="mdp"
+                formControlName="mot_de_passe"
+                [feedback]="false"
+                [toggleMask]="true"
+                fluid
+                autocomplete="current-password"
+                placeholder="Saisissez votre mot de passe"
+              />
+            </div>
+
+            @if (err('mot_de_passe'); as m) {
+              <small class="text-[#B91C1C] text-xs flex items-center gap-1">
+                <i class="pi pi-info-circle"></i>
+                {{ m }}
+              </small>
+            }
+          </div>
+
+          <!-- Bouton de connexion -->
+          <div class="pt-2">
+            <p-button
+              type="submit"
+              label="Se connecter"
+              icon="pi pi-arrow-right"
+              iconPos="right"
+              [loading]="loading()"
+              styleClass="auth-submit-button w-full"
+            />
+          </div>
+
+          <!-- Inscription -->
+          <div class="pt-5 border-t border-[#E2E8F0]">
+            <p class="text-sm text-center text-[#475569]">
+              Partenaire commercial ?
+              <a
+                routerLink="/inscription"
+                class="font-semibold text-[#1A64DD] hover:text-[#1552B5] transition-colors ml-1"
+              >
+                Créer un compte
+              </a>
+            </p>
+          </div>
+
+        </form>
+
+        <!-- Footer -->
+        <div class="mt-10 text-center">
+          <p class="text-xs text-[#94A3B8]">
+            Accès sécurisé à votre espace Falco Livraison
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+  </div>
+</div>

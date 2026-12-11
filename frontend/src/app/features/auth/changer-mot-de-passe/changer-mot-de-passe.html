@@ -1,33 +1,112 @@
+
 <app-auth-card
   titre="Changer le mot de passe"
-  [sousTitre]="auth.compte()?.mot_de_passe_temporaire ? 'Votre mot de passe est temporaire : choisissez-en un nouveau pour continuer.' : ''"
+  [sousTitre]="auth.compte()?.mot_de_passe_temporaire
+    ? 'Votre mot de passe est temporaire : choisissez-en un nouveau pour continuer.'
+    : ''"
 >
   <form [formGroup]="form" (ngSubmit)="submit()" class="flex flex-col gap-4">
+
     @if (erreur()) {
-      <div class="rounded-xl bg-red-50 text-red-700 text-sm p-3">{{ erreur() }}</div>
+      <div class="rounded-xl bg-red-50 text-red-700 text-sm p-3">
+        {{ erreur() }}
+      </div>
     }
 
-    <div class="flex flex-col gap-1">
-      <label for="ancien" class="text-sm font-medium text-gray-700">Ancien mot de passe</label>
-      <p-password inputId="ancien" formControlName="ancien_mot_de_passe" [feedback]="false" [toggleMask]="true" fluid />
-      @if (err('ancien_mot_de_passe'); as m) { <small class="text-red-600">{{ m }}</small> }
-    </div>
+    <!-- Ancien mot de passe -->
+    <div class="flex flex-col gap-1.5">
+      <label for="ancien" class="text-sm font-semibold text-[#1F2937]">
+        Ancien mot de passe
+      </label>
 
-    <div class="flex flex-col gap-1">
-      <label for="nouveau" class="text-sm font-medium text-gray-700">Nouveau mot de passe</label>
-      <p-password inputId="nouveau" formControlName="nouveau_mot_de_passe" [feedback]="false" [toggleMask]="true" fluid />
-      @if (err('nouveau_mot_de_passe'); as m) { <small class="text-red-600">{{ m }}</small> }
-    </div>
+      <div class="auth-input-wrapper auth-password-wrapper">
+        <i class="pi pi-lock"></i>
+        <p-password
+          inputId="ancien"
+          formControlName="ancien_mot_de_passe"
+          [feedback]="false"
+          [toggleMask]="true"
+          fluid
+          autocomplete="current-password"
+          placeholder="Saisissez votre ancien mot de passe"
+        />
+      </div>
 
-    <div class="flex flex-col gap-1">
-      <label for="conf" class="text-sm font-medium text-gray-700">Confirmation</label>
-      <p-password inputId="conf" formControlName="confirmation" [feedback]="false" [toggleMask]="true" fluid />
-      @if (form.hasError('mismatch') && form.controls.confirmation.touched) {
-        <small class="text-red-600">Les mots de passe ne correspondent pas</small>
+      @if (err('ancien_mot_de_passe'); as m) {
+        <small class="auth-error">{{ m }}</small>
       }
     </div>
 
-    <p-button type="submit" label="Enregistrer" [loading]="loading()" styleClass="w-full" />
-    <p-button type="button" label="Se déconnecter" severity="secondary" [text]="true" styleClass="w-full" (onClick)="auth.logout()" />
+    <!-- Nouveau mot de passe -->
+    <div class="flex flex-col gap-1.5">
+      <label for="nouveau" class="text-sm font-semibold text-[#1F2937]">
+        Nouveau mot de passe
+      </label>
+
+      <div class="auth-input-wrapper auth-password-wrapper">
+        <i class="pi pi-shield"></i>
+        <p-password
+          inputId="nouveau"
+          formControlName="nouveau_mot_de_passe"
+          [feedback]="false"
+          [toggleMask]="true"
+          fluid
+          autocomplete="new-password"
+          placeholder="Choisissez un nouveau mot de passe"
+        />
+      </div>
+
+      @if (err('nouveau_mot_de_passe'); as m) {
+        <small class="auth-error">{{ m }}</small>
+      }
+    </div>
+
+    <!-- Confirmation -->
+    <div class="flex flex-col gap-1.5">
+      <label for="conf" class="text-sm font-semibold text-[#1F2937]">
+        Confirmation
+      </label>
+
+      <div class="auth-input-wrapper auth-password-wrapper">
+        <i class="pi pi-shield"></i>
+        <p-password
+          inputId="conf"
+          formControlName="confirmation"
+          [feedback]="false"
+          [toggleMask]="true"
+          fluid
+          autocomplete="new-password"
+          placeholder="Confirmez le nouveau mot de passe"
+        />
+      </div>
+
+      @if (form.hasError('mismatch') && form.controls.confirmation.touched) {
+        <small class="auth-error">
+          Les mots de passe ne correspondent pas.
+        </small>
+      }
+    </div>
+
+    <!-- Actions -->
+    <div class="flex flex-col gap-2 pt-2">
+      <p-button
+        type="submit"
+        label="Enregistrer le nouveau mot de passe"
+        icon="pi pi-check"
+        [loading]="loading()"
+        styleClass="auth-submit-button w-full"
+      />
+
+      <p-button
+        type="button"
+        label="Se déconnecter"
+        icon="pi pi-sign-out"
+        severity="secondary"
+        [text]="true"
+        styleClass="w-full"
+        (onClick)="auth.logout()"
+      />
+    </div>
+
   </form>
 </app-auth-card>

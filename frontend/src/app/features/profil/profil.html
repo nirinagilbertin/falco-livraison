@@ -1,57 +1,178 @@
-<div class="max-w-3xl flex flex-col gap-6">
-  <h1 class="text-2xl font-semibold tracking-tight">Mon profil</h1>
 
-  <section class="bg-white border border-gray-100 rounded-2xl p-6">
-    <h2 class="text-sm font-semibold text-gray-400 uppercase tracking-widest mb-4">Compte</h2>
-    <dl class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
-      <div><dt class="text-gray-400">Adresse e-mail</dt><dd class="font-medium">{{ compte()?.email }}</dd></div>
-      <div><dt class="text-gray-400">Nom d'utilisateur</dt><dd class="font-medium">{{ compte()?.nom_utilisateur }}</dd></div>
-      <div><dt class="text-gray-400">Rôle</dt><dd class="font-medium">{{ roleLabel() }}</dd></div>
-      <div>
-        <dt class="text-gray-400">Dernière connexion</dt>
-        <dd class="font-medium">{{ compte()?.derniere_connexion ? (compte()?.derniere_connexion | date: 'dd/MM/yyyy HH:mm') : '—' }}</dd>
+<div class="mx-auto flex max-w-4xl flex-col gap-6">
+
+  <!-- En-tête -->
+  <div class="flex flex-col gap-1">
+    <h1 class="text-xl font-bold tracking-tight text-[#1F2937]">
+      Mon profil
+    </h1>
+    <p class="text-sm text-[#64748B]">
+      Consultez et gérez les informations associées à votre compte.
+    </p>
+  </div>
+
+  <!-- Informations du compte -->
+  <section class="overflow-hidden rounded-xl border border-[#E2E8F0] bg-white">
+
+    <div class="flex items-center justify-between border-b border-[#E2E8F0] px-5 py-4">
+      <div class="flex items-center gap-3">
+        <div class="flex h-9 w-9 items-center justify-center rounded-lg bg-[#EAF1FF]">
+          <i class="pi pi-user text-[#1A64DD]"></i>
+        </div>
+        <div>
+          <h2 class="text-sm font-semibold text-[#1F2937]">Compte</h2>
+          <p class="text-xs text-[#64748B]">Informations de connexion et sécurité</p>
+        </div>
       </div>
-    </dl>
-    <div class="mt-5">
-      <p-button label="Changer le mot de passe" icon="pi pi-lock" severity="secondary" [outlined]="true" routerLink="/changer-mot-de-passe" />
     </div>
+
+    <div class="grid grid-cols-1 gap-x-8 gap-y-5 p-5 sm:grid-cols-2">
+
+      <div class="min-w-0">
+        <dt class="mb-1 text-xs font-medium text-[#64748B]">Adresse e-mail</dt>
+        <dd class="break-all text-sm font-medium text-[#1F2937]">
+          {{ compte()?.email || '—' }}
+        </dd>
+      </div>
+
+      <div class="min-w-0">
+        <dt class="mb-1 text-xs font-medium text-[#64748B]">Nom d'utilisateur</dt>
+        <dd class="text-sm font-medium text-[#1F2937]">
+          {{ compte()?.nom_utilisateur || '—' }}
+        </dd>
+      </div>
+
+      <div>
+        <dt class="mb-1 text-xs font-medium text-[#64748B]">Rôle</dt>
+        <dd>
+          <span class="inline-flex items-center rounded-md bg-[#EAF1FF] px-2.5 py-1 text-xs font-semibold text-[#1A64DD]">
+            {{ roleLabel() }}
+          </span>
+        </dd>
+      </div>
+
+      <div>
+        <dt class="mb-1 text-xs font-medium text-[#64748B]">Dernière connexion</dt>
+        <dd class="text-sm font-medium text-[#1F2937]">
+          {{ compte()?.derniere_connexion ? (compte()?.derniere_connexion | date: 'dd/MM/yyyy HH:mm') : '—' }}
+        </dd>
+      </div>
+
+    </div>
+
+    <div class="border-t border-[#E2E8F0] bg-[#F7F9FC] px-5 py-3">
+      <p-button
+        label="Changer le mot de passe"
+        icon="pi pi-lock"
+        severity="secondary"
+        [outlined]="true"
+        size="small"
+        routerLink="/changer-mot-de-passe"
+      />
+    </div>
+
   </section>
 
-  <section class="bg-white border border-gray-100 rounded-2xl p-6">
-    <h2 class="text-sm font-semibold text-gray-400 uppercase tracking-widest mb-4">Informations personnelles</h2>
-    <form [formGroup]="form" (ngSubmit)="submit()" class="flex flex-col gap-4">
-      @if (estExpediteur) {
-        <div class="flex flex-col gap-1">
-          <label for="nom" class="text-sm font-medium text-gray-700">Raison sociale</label>
-          <input id="nom" pInputText formControlName="nom_complet" class="w-full" />
-          @if (err('nom_complet'); as m) { <small class="text-red-600">{{ m }}</small> }
-        </div>
-      }
+  <!-- Informations personnelles -->
+  <section class="overflow-hidden rounded-xl border border-[#E2E8F0] bg-white">
 
-      <div class="flex flex-col gap-1">
-        <label for="tel" class="text-sm font-medium text-gray-700">Téléphone</label>
-        <input id="tel" pInputText formControlName="telephone" class="w-full" />
-        @if (err('telephone'); as m) { <small class="text-red-600">{{ m }}</small> }
+    <div class="flex items-center gap-3 border-b border-[#E2E8F0] px-5 py-4">
+      <div class="flex h-9 w-9 items-center justify-center rounded-lg bg-[#EAF1FF]">
+        <i class="pi pi-id-card text-[#1A64DD]"></i>
       </div>
+      <div>
+        <h2 class="text-sm font-semibold text-[#1F2937]">
+          Informations personnelles
+        </h2>
+        <p class="text-xs text-[#64748B]">
+          Modifiez vos coordonnées et informations personnelles.
+        </p>
+      </div>
+    </div>
 
-      @if (estExpediteur) {
-        <div class="flex flex-col gap-1">
-          <label for="adresse" class="text-sm font-medium text-gray-700">Adresse</label>
-          <input id="adresse" pInputText formControlName="adresse" class="w-full" />
-        </div>
+    <form [formGroup]="form" (ngSubmit)="submit()" class="flex flex-col gap-5 p-5">
 
-        @if (afficheSecteur) {
-          <div class="flex flex-col gap-1">
-            <label for="secteur" class="text-sm font-medium text-gray-700">Secteur d'activité</label>
-            <input id="secteur" pInputText formControlName="secteur" class="w-full" />
-            @if (err('secteur'); as m) { <small class="text-red-600">{{ m }}</small> }
+      <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+
+        @if (estExpediteur) {
+          <div class="flex flex-col gap-1.5 sm:col-span-2">
+            <label for="nom" class="text-sm font-medium text-[#334155]">
+              Raison sociale
+            </label>
+            <input
+              id="nom"
+              pInputText
+              formControlName="nom_complet"
+              class="w-full"
+              placeholder="Nom de votre entreprise"
+            />
+            @if (err('nom_complet'); as m) {
+              <small class="text-red-600">{{ m }}</small>
+            }
           </div>
         }
-      }
 
-      <div>
-        <p-button type="submit" label="Enregistrer" [loading]="loading()" />
+        <div class="flex flex-col gap-1.5">
+          <label for="tel" class="text-sm font-medium text-[#334155]">
+            Téléphone
+          </label>
+          <input
+            id="tel"
+            pInputText
+            formControlName="telephone"
+            class="w-full"
+            placeholder="Votre numéro de téléphone"
+          />
+          @if (err('telephone'); as m) {
+            <small class="text-red-600">{{ m }}</small>
+          }
+        </div>
+
+        @if (estExpediteur) {
+          <div class="flex flex-col gap-1.5">
+            <label for="adresse" class="text-sm font-medium text-[#334155]">
+              Adresse
+            </label>
+            <input
+              id="adresse"
+              pInputText
+              formControlName="adresse"
+              class="w-full"
+              placeholder="Adresse de votre entreprise"
+            />
+          </div>
+
+          @if (afficheSecteur) {
+            <div class="flex flex-col gap-1.5 sm:col-span-2">
+              <label for="secteur" class="text-sm font-medium text-[#334155]">
+                Secteur d'activité
+              </label>
+              <input
+                id="secteur"
+                pInputText
+                formControlName="secteur"
+                class="w-full"
+                placeholder="Votre secteur d'activité"
+              />
+              @if (err('secteur'); as m) {
+                <small class="text-red-600">{{ m }}</small>
+              }
+            </div>
+          }
+        }
+
       </div>
+
+      <div class="flex justify-end border-t border-[#E2E8F0] pt-4">
+        <p-button
+          type="submit"
+          label="Enregistrer les modifications"
+          icon="pi pi-check"
+          [loading]="loading()"
+        />
+      </div>
+
     </form>
   </section>
+
 </div>

@@ -1,69 +1,374 @@
-<app-auth-card titre="Créer un compte partenaire" sousTitre="Entreprise, fournisseur ou commerçant.">
-  <form [formGroup]="form" (ngSubmit)="submit()" class="flex flex-col gap-4">
-    @if (erreur()) {
-      <div class="rounded-xl bg-red-50 text-red-700 text-sm p-3">{{ erreur() }}</div>
-    }
+<div class="min-h-screen bg-[#F7F9FC] flex items-center justify-center p-3 sm:p-5 lg:p-6">
 
-    <div class="flex flex-col gap-1">
-      <label class="text-sm font-medium text-gray-700">Type de partenaire</label>
-      <p-select [options]="types" optionLabel="label" optionValue="value" formControlName="type_expediteur" fluid />
-      @if (err('type_expediteur'); as m) { <small class="text-red-600">{{ m }}</small> }
-    </div>
+  <div class="w-full max-w-6xl min-h-[620px] lg:h-[min(720px,calc(100dvh-48px))] grid grid-cols-1 lg:grid-cols-[0.85fr_1.15fr] bg-white rounded-3xl overflow-hidden border border-[#E2E8F0] shadow-[0_24px_80px_-24px_rgba(31,41,55,0.16)]">
 
-    <div class="flex flex-col gap-1">
-      <label for="nom" class="text-sm font-medium text-gray-700">Raison sociale</label>
-      <input id="nom" pInputText formControlName="nom_complet" class="w-full" />
-      @if (err('nom_complet'); as m) { <small class="text-red-600">{{ m }}</small> }
-    </div>
+    <!-- PANNEAU DE MARQUE -->
+    <section class="auth-brand-panel relative hidden lg:flex flex-col justify-between overflow-hidden p-10 xl:p-12 text-white">
 
-    <div class="flex flex-col gap-1">
-      <label for="secteur" class="text-sm font-medium text-gray-700">Secteur d'activité</label>
-      <input id="secteur" pInputText formControlName="secteur" class="w-full" />
-      @if (err('secteur'); as m) { <small class="text-red-600">{{ m }}</small> }
-    </div>
+      <div class="auth-orb auth-orb-one"></div>
+      <div class="auth-orb auth-orb-two"></div>
+      <div class="auth-grid-pattern"></div>
 
-    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-      <div class="flex flex-col gap-1">
-        <label for="tel" class="text-sm font-medium text-gray-700">Téléphone</label>
-        <input id="tel" pInputText formControlName="telephone" class="w-full" />
-        @if (err('telephone'); as m) { <small class="text-red-600">{{ m }}</small> }
+      <div class="relative z-10 flex items-center gap-3">
+        <div class="w-11 h-11 rounded-xl bg-white/15 border border-white/20 flex items-center justify-center">
+          <i class="pi pi-send text-xl"></i>
+        </div>
+
+        <div>
+          <p class="text-xl font-bold tracking-tight">Falco Livraison</p>
+          <p class="text-[11px] text-blue-100/80 tracking-[0.18em] uppercase">Gestion logistique</p>
+        </div>
       </div>
-      <div class="flex flex-col gap-1">
-        <label for="user" class="text-sm font-medium text-gray-700">Nom d'utilisateur</label>
-        <input id="user" pInputText formControlName="nom_utilisateur" class="w-full" />
-        @if (err('nom_utilisateur'); as m) { <small class="text-red-600">{{ m }}</small> }
+
+      <div class="relative z-10 max-w-md">
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs mb-6">
+          <span class="w-1.5 h-1.5 rounded-full bg-blue-300"></span>
+          Espace partenaire
+        </div>
+
+        <h1 class="text-4xl xl:text-5xl font-bold leading-[1.15] tracking-tight mb-5">
+          Développez votre activité,
+          <span class="block text-blue-200">simplifiez vos livraisons.</span>
+        </h1>
+
+        <p class="text-sm xl:text-[15px] leading-7 text-blue-100/80 max-w-sm">
+          Rejoignez Falco Livraison et gérez vos opérations logistiques depuis un espace professionnel centralisé.
+        </p>
+
+        <div class="relative mt-10 h-24">
+          <div class="absolute left-0 top-3 w-14 h-14 rounded-2xl border border-white/20 bg-white/10 flex items-center justify-center">
+            <i class="pi pi-building text-xl"></i>
+          </div>
+
+          <div class="absolute left-14 top-[40px] w-20 border-t border-dashed border-blue-200/60"></div>
+
+          <div class="absolute left-32 top-3 w-14 h-14 rounded-2xl border border-white/20 bg-white/10 flex items-center justify-center">
+            <i class="pi pi-box text-xl"></i>
+          </div>
+
+          <div class="absolute left-[11.5rem] top-[40px] w-20 border-t border-dashed border-blue-200/60"></div>
+
+          <div class="absolute left-64 top-3 w-14 h-14 rounded-2xl border border-white/20 bg-white/10 flex items-center justify-center">
+            <i class="pi pi-chart-line text-xl"></i>
+          </div>
+        </div>
       </div>
-    </div>
 
-    <div class="flex flex-col gap-1">
-      <label for="adresse" class="text-sm font-medium text-gray-700">Adresse (facultative)</label>
-      <input id="adresse" pInputText formControlName="adresse" class="w-full" />
-    </div>
+      <div class="relative z-10 border-t border-white/15 pt-5 flex justify-between">
+        <p class="text-xs text-blue-100/70">Votre activité, mieux organisée.</p>
+        <span class="text-xs text-blue-100/70">Falco ©</span>
+      </div>
+    </section>
 
-    <div class="flex flex-col gap-1">
-      <label for="email" class="text-sm font-medium text-gray-700">Adresse e-mail</label>
-      <input id="email" type="email" pInputText formControlName="email" class="w-full" />
-      @if (err('email'); as m) { <small class="text-red-600">{{ m }}</small> }
-    </div>
+    <!-- FORMULAIRE -->
+    <section class="flex flex-col justify-center px-5 py-6 sm:px-8 lg:px-8 xl:px-10">
 
-    <div class="flex flex-col gap-1">
-      <label for="mdp" class="text-sm font-medium text-gray-700">Mot de passe</label>
-      <p-password inputId="mdp" formControlName="mot_de_passe" [feedback]="false" [toggleMask]="true" fluid />
-      @if (err('mot_de_passe'); as m) { <small class="text-red-600">{{ m }}</small> }
-    </div>
+      <div class="w-full max-w-[650px] mx-auto">
 
-    <div class="flex flex-col gap-1">
-      <label for="conf" class="text-sm font-medium text-gray-700">Confirmation</label>
-      <p-password inputId="conf" formControlName="confirmation" [feedback]="false" [toggleMask]="true" fluid />
-      @if (form.hasError('mismatch') && form.controls.confirmation.touched) {
-        <small class="text-red-600">Les mots de passe ne correspondent pas</small>
-      }
-    </div>
+        <!-- EN-TÊTE -->
+        <div class="flex items-start justify-between gap-3 mb-5">
+          <div>
+            <div class="w-10 h-1 rounded-full bg-[#1A64DD] mb-3"></div>
 
-    <p-button type="submit" label="Créer mon compte" [loading]="loading()" styleClass="w-full" />
+            <p class="text-[10px] font-bold uppercase tracking-[0.16em] text-[#1A64DD] mb-1">
+              Rejoignez-nous
+            </p>
 
-    <p class="text-sm text-center text-gray-500">
-      Déjà un compte ? <a routerLink="/login" class="text-blue-600 hover:underline">Se connecter</a>
-    </p>
-  </form>
-</app-auth-card>
+            <h2 class="text-2xl sm:text-[27px] font-bold tracking-tight text-[#1F2937]">
+              Créer un compte partenaire
+            </h2>
+          </div>
+
+          <div class="hidden sm:flex w-10 h-10 rounded-xl bg-[#EAF1FF] items-center justify-center text-[#1A64DD]">
+            <i class="pi pi-user-plus text-lg"></i>
+          </div>
+        </div>
+
+        <form [formGroup]="form" (ngSubmit)="submit()" class="flex flex-col gap-3">
+
+          @if (erreur()) {
+            <div class="flex items-center gap-2 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-xs text-[#B91C1C]">
+              <i class="pi pi-exclamation-circle"></i>
+              {{ erreur() }}
+            </div>
+          }
+
+          <!-- DEUX COLONNES PRINCIPALES -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-4">
+
+            <!-- COLONNE GAUCHE -->
+            <div class="flex flex-col gap-3">
+
+              <!-- INFORMATIONS PROFESSIONNELLES -->
+              <div class="auth-section-heading">
+                <span class="auth-section-number">01</span>
+                <div>
+                  <h3>Informations professionnelles</h3>
+                  <p>Présentez votre activité.</p>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-1.5">
+                <label for="type-partenaire" class="text-xs font-semibold text-[#1F2937]">
+                  Type de partenaire
+                </label>
+
+                <p-select
+                  inputId="type-partenaire"
+                  [options]="types"
+                  optionLabel="label"
+                  optionValue="value"
+                  formControlName="type_expediteur"
+                  fluid
+                  placeholder="Sélectionnez votre profil"
+                />
+
+                @if (err('type_expediteur'); as m) {
+                  <small class="auth-error">{{ m }}</small>
+                }
+              </div>
+
+              <div class="flex flex-col gap-1.5">
+                <label for="nom" class="text-xs font-semibold text-[#1F2937]">
+                  Raison sociale
+                </label>
+
+                <div class="auth-input-wrapper">
+                  <i class="pi pi-building"></i>
+                  <input
+                    id="nom"
+                    pInputText
+                    formControlName="nom_complet"
+                    placeholder="Nom de l'entreprise"
+                    class="w-full"
+                  />
+                </div>
+
+                @if (err('nom_complet'); as m) {
+                  <small class="auth-error">{{ m }}</small>
+                }
+              </div>
+
+              <div class="flex flex-col gap-1.5">
+                <label for="secteur" class="text-xs font-semibold text-[#1F2937]">
+                  Secteur d'activité
+                </label>
+
+                <div class="auth-input-wrapper">
+                  <i class="pi pi-briefcase"></i>
+                  <input
+                    id="secteur"
+                    pInputText
+                    formControlName="secteur"
+                    placeholder="Ex. : Commerce"
+                    class="w-full"
+                  />
+                </div>
+
+                @if (err('secteur'); as m) {
+                  <small class="auth-error">{{ m }}</small>
+                }
+              </div>
+
+              <!-- SECTION SÉCURITÉ -->
+              <div class="auth-section-heading mt-2">
+                <span class="auth-section-number">03</span>
+                <div>
+                  <h3>Sécurité du compte</h3>
+                  <p>Protégez votre accès.</p>
+                </div>
+              </div>
+
+              <!-- LES DEUX CHAMPS DE SÉCURITÉ CÔTE À CÔTE -->
+              <div class="grid grid-cols-2 gap-3">
+
+                <!-- MOT DE PASSE -->
+                <div class="flex flex-col gap-1.5 min-w-0">
+                  <label for="mdp" class="text-xs font-semibold text-[#1F2937]">
+                    Mot de passe
+                  </label>
+
+                  <div class="auth-input-wrapper auth-password-wrapper">
+                    <i class="pi pi-lock"></i>
+
+                    <p-password
+                      inputId="mdp"
+                      formControlName="mot_de_passe"
+                      [feedback]="false"
+                      [toggleMask]="true"
+                      fluid
+                      autocomplete="new-password"
+                      placeholder="Mot de passe"
+                    />
+                  </div>
+
+                  @if (err('mot_de_passe'); as m) {
+                    <small class="auth-error">{{ m }}</small>
+                  }
+                </div>
+
+                <!-- CONFIRMATION -->
+                <div class="flex flex-col gap-1.5 min-w-0">
+                  <label for="conf" class="text-xs font-semibold text-[#1F2937]">
+                    Confirmation
+                  </label>
+
+                  <div class="auth-input-wrapper auth-password-wrapper">
+                    <i class="pi pi-shield"></i>
+
+                    <p-password
+                      inputId="conf"
+                      formControlName="confirmation"
+                      [feedback]="false"
+                      [toggleMask]="true"
+                      fluid
+                      autocomplete="new-password"
+                      placeholder="Confirmer"
+                    />
+                  </div>
+
+                  @if (form.hasError('mismatch') && form.controls.confirmation.touched) {
+                    <small class="auth-error">
+                      Les mots de passe ne correspondent pas.
+                    </small>
+                  }
+                </div>
+
+              </div>
+            </div>
+
+            <!-- COLONNE DROITE -->
+            <div class="flex flex-col gap-3">
+
+              <!-- COORDONNÉES -->
+              <div class="auth-section-heading">
+                <span class="auth-section-number">02</span>
+                <div>
+                  <h3>Coordonnées</h3>
+                  <p>Vos informations de contact.</p>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-1.5">
+                <label for="tel" class="text-xs font-semibold text-[#1F2937]">
+                  Téléphone
+                </label>
+
+                <div class="auth-input-wrapper">
+                  <i class="pi pi-phone"></i>
+                  <input
+                    id="tel"
+                    type="tel"
+                    pInputText
+                    formControlName="telephone"
+                    placeholder="034 12 345 67"
+                    class="w-full"
+                  />
+                </div>
+
+                @if (err('telephone'); as m) {
+                  <small class="auth-error">{{ m }}</small>
+                }
+              </div>
+
+              <div class="flex flex-col gap-1.5">
+                <label for="user" class="text-xs font-semibold text-[#1F2937]">
+                  Nom d'utilisateur
+                </label>
+
+                <div class="auth-input-wrapper">
+                  <i class="pi pi-user"></i>
+                  <input
+                    id="user"
+                    pInputText
+                    formControlName="nom_utilisateur"
+                    placeholder="Votre identifiant"
+                    class="w-full"
+                  />
+                </div>
+
+                @if (err('nom_utilisateur'); as m) {
+                  <small class="auth-error">{{ m }}</small>
+                }
+              </div>
+
+              <div class="flex flex-col gap-1.5">
+                <label for="adresse" class="text-xs font-semibold text-[#1F2937]">
+                  Adresse <span class="text-[#94A3B8] font-normal">(facultative)</span>
+                </label>
+
+                <div class="auth-input-wrapper">
+                  <i class="pi pi-map-marker"></i>
+                  <input
+                    id="adresse"
+                    pInputText
+                    formControlName="adresse"
+                    placeholder="Adresse de l'établissement"
+                    class="w-full"
+                  />
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-1.5">
+                <label for="email" class="text-xs font-semibold text-[#1F2937]">
+                  Adresse e-mail
+                </label>
+
+                <div class="auth-input-wrapper">
+                  <i class="pi pi-envelope"></i>
+                  <input
+                    id="email"
+                    type="email"
+                    pInputText
+                    formControlName="email"
+                    autocomplete="email"
+                    placeholder="nom@exemple.com"
+                    class="w-full"
+                  />
+                </div>
+
+                @if (err('email'); as m) {
+                  <small class="auth-error">{{ m }}</small>
+                }
+              </div>
+
+              <!-- RAPPEL -->
+              <div class="mt-auto rounded-xl bg-[#F7F9FC] border border-[#E2E8F0] p-3">
+                <div class="flex items-start gap-2">
+                  <i class="pi pi-info-circle text-[#1A64DD] mt-0.5"></i>
+                  <p class="text-[11px] leading-5 text-[#475569]">
+                    Vos informations permettront de configurer votre espace partenaire.
+                  </p>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- ACTION -->
+          <div class="pt-3 border-t border-[#E2E8F0]">
+            <p-button
+              type="submit"
+              label="Créer mon compte"
+              icon="pi pi-arrow-right"
+              iconPos="right"
+              [loading]="loading()"
+              styleClass="auth-submit-button w-full"
+            />
+          </div>
+
+          <p class="text-xs text-center text-[#475569]">
+            Déjà un compte ?
+            <a
+              routerLink="/login"
+              class="font-semibold text-[#1A64DD] hover:text-[#1552B5] transition-colors ml-1"
+            >
+              Se connecter
+            </a>
+          </p>
+
+        </form>
+      </div>
+    </section>
+  </div>
+</div>

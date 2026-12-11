@@ -1,22 +1,49 @@
-<header class="h-16 sticky top-0 z-20 bg-white border-b border-gray-100 flex items-center justify-between px-4 md:px-6">
-  <button type="button" class="lg:hidden p-2 rounded-xl hover:bg-gray-50" (click)="ouvrirMenu.emit()" aria-label="Ouvrir le menu">
-    <i class="pi pi-bars"></i>
-  </button>
-  <div class="flex-1"></div>
 
-  <div class="flex items-center gap-2">
+<header class="top-0 z-20 flex h-16 items-center justify-between border-b border-[#E2E8F0] bg-white px-4 md:px-6">
+
+  <!-- Zone gauche -->
+  <div class="flex min-w-0 items-center gap-3">
+    <button
+      type="button"
+      class="flex h-9 w-9 items-center justify-center rounded-lg text-[#475569] transition-colors hover:bg-[#F1F5F9] hover:text-[#1A64DD] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A64DD] lg:hidden"
+      (click)="ouvrirMenu.emit()"
+      aria-label="Ouvrir le menu"
+    >
+      <i class="pi pi-bars text-lg"></i>
+    </button>
+  </div>
+
+  <!-- Zone droite -->
+  <div class="flex items-center gap-3">
+
     <app-notification-bell />
 
-    <button type="button" class="flex items-center gap-3 pl-3 pr-2 py-1.5 rounded-xl hover:bg-gray-50" (click)="menu.toggle($event)">
-      <span class="w-8 h-8 rounded-full bg-blue-600 text-white text-sm font-semibold flex items-center justify-center">
+    <div class="h-8 w-px bg-[#E2E8F0]"></div>
+
+    <button
+      type="button"
+      class="flex items-center gap-2.5 rounded-lg py-1.5 pl-1.5 pr-2 transition-colors hover:bg-[#F7F9FC] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A64DD]"
+      (click)="menu.toggle($event)"
+      aria-label="Ouvrir le menu du compte"
+      aria-haspopup="true"
+    >
+      <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#EAF1FF] text-sm font-semibold text-[#1A64DD]">
         {{ initiale() }}
       </span>
-      <span class="hidden sm:flex flex-col items-start leading-tight">
-        <span class="text-sm font-medium">{{ auth.compte()?.nom_utilisateur }}</span>
-        <span class="text-xs text-gray-400">{{ roleLabel() }}</span>
+
+      <span class="hidden min-w-0 flex-col items-start leading-tight sm:flex">
+        <span class="max-w-40 truncate text-sm font-semibold text-[#1F2937]">
+          {{ auth.compte()?.nom_utilisateur }}
+        </span>
+        <span class="mt-0.5 text-xs text-[#64748B]">
+          {{ roleLabel() }}
+        </span>
       </span>
-      <i class="pi pi-angle-down text-gray-400 text-xs"></i>
+
+      <i class="pi pi-chevron-down ml-1 text-[10px] text-[#94A3B8]"></i>
     </button>
+
     <p-menu #menu [model]="items" [popup]="true" appendTo="body" />
+
   </div>
 </header>

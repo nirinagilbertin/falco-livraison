@@ -6,12 +6,11 @@ import { InputTextModule } from 'primeng/inputtext';
 import { PasswordModule } from 'primeng/password';
 import { AppError } from '../../../core/models/api.model';
 import { AuthService } from '../../../core/services/auth.service';
-import { AuthCard } from '../../../shared/components/auth-card/auth-card';
 import { applyServerErrors, fieldError } from '../../../shared/utils/form-errors';
 
 @Component({
   selector: 'app-login',
-  imports: [ReactiveFormsModule, RouterLink, InputTextModule, PasswordModule, ButtonModule, AuthCard],
+  imports: [ReactiveFormsModule, RouterLink, InputTextModule, PasswordModule, ButtonModule],
   templateUrl: './login.html',
   styleUrl: './login.css',
 })

@@ -1,46 +1,246 @@
+
 <div class="flex flex-col gap-6">
-  <div class="flex flex-wrap items-center justify-between gap-4">
-    @if (stats(); as s) {
-      <p class="text-xs text-gray-400">Période : {{ dateFr(s.periode.du) }} → {{ dateFr(s.periode.au) }}</p>
-    } @else {
-      <span></span>
-    }
-    <p-button label="Nouvelle demande" icon="pi pi-plus" routerLink="/demandes/nouvelle" />
-  </div>
 
   @if (stats(); as s) {
-    <div class="grid grid-cols-2 lg:grid-cols-5 gap-4">
-      <app-stat-card libelle="Demandes" [valeur]="s.demandes.total" icone="pi-box" lien="/demandes" />
-      <app-stat-card libelle="En cours" [valeur]="s.livraisons['en_cours']" detail="livraisons" icone="pi-send" lien="/demandes" />
-      <app-stat-card libelle="Livrées" [valeur]="s.livraisons['terminee']" icone="pi-check-circle" />
-      <app-stat-card libelle="Dépenses" [valeur]="s.depense.montant_total | ar" [detail]="s.depense.paiements_valides + ' paiement(s)'" icone="pi-wallet" />
-      <app-stat-card libelle="Incidents déclarés" [valeur]="s.incidents_declares" icone="pi-exclamation-circle" lien="/incidents" />
-    </div>
+    <!-- EN-TÊTE -->
+    <header class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#1552B5] to-[#1A64DD] px-5 py-5 sm:px-6 sm:py-6">
+      <div class="relative z-10 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <div class="mb-2 flex items-center gap-2">
+            <span class="h-1.5 w-1.5 rounded-full bg-blue-200"></span>
+            <span class="text-xs font-medium uppercase tracking-wider text-blue-100">
+              Espace expéditeur
+            </span>
+          </div>
 
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
-      <app-doughnut-statuts titre="Mes demandes par statut" [donnees]="s.demandes.par_statut" />
+          <h1 class="text-xl font-bold tracking-tight text-white sm:text-2xl">
+            Tableau de bord
+          </h1>
 
-      <section class="lg:col-span-2 bg-white border border-gray-100 rounded-2xl overflow-hidden">
-        <p class="text-xs font-semibold uppercase tracking-widest text-gray-400 p-6 pb-2">Dernières demandes</p>
-        <p-table [value]="recentes()" [scrollable]="true">
-          <ng-template #header>
-            <tr><th>N° de suivi</th><th>Statut</th><th>Frais</th><th>Créée le</th></tr>
-          </ng-template>
-          <ng-template #body let-d>
-            <tr>
-              <td><a [routerLink]="['/demandes', d.id_demande]" class="font-medium text-blue-600 hover:underline">{{ d.numero_suivi }}</a></td>
-              <td><p-tag [value]="labelStatut(d.statut)" [severity]="severite(d.statut)" /></td>
-              <td>{{ d.frais_definitifs ?? d.frais_estimes | ar }}</td>
-              <td class="text-sm text-gray-500 whitespace-nowrap">{{ d.date_creation | date: 'dd/MM/yyyy HH:mm' }}</td>
-            </tr>
-          </ng-template>
-          <ng-template #emptymessage>
-            <tr><td colspan="4" class="text-center py-6 text-gray-400">Aucune demande</td></tr>
-          </ng-template>
-        </p-table>
+          <p class="mt-1.5 text-sm text-blue-100">
+            Suivez vos demandes, vos livraisons et vos dépenses.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <div class="flex items-center gap-2 rounded-lg border border-white/20 bg-white/10 px-3 py-2">
+            <i class="pi pi-calendar text-sm text-blue-100"></i>
+            <div>
+              <p class="text-[10px] font-medium uppercase tracking-wide text-blue-100">
+                Période
+              </p>
+              <p class="text-xs font-semibold text-white">
+                {{ dateFr(s.periode.du) }} — {{ dateFr(s.periode.au) }}
+              </p>
+            </div>
+          </div>
+
+          <p-button
+            label="Nouvelle demande"
+            icon="pi pi-plus"
+            routerLink="/demandes/nouvelle"
+            severity="secondary"
+          />
+        </div>
+      </div>
+
+      <div class="pointer-events-none absolute -right-12 -top-24 h-64 w-64 rounded-full border border-white/10"></div>
+      <div class="pointer-events-none absolute -right-2 -top-16 h-48 w-48 rounded-full border border-white/10"></div>
+    </header>
+
+    <!-- INDICATEURS -->
+    <section>
+      <div class="mb-3 flex items-center justify-between">
+        <div>
+          <h2 class="text-sm font-semibold text-[#1F2937]">
+            Vue d'ensemble
+          </h2>
+          <p class="mt-0.5 text-xs text-[#94A3B8]">
+            Résumé de votre activité sur la période
+          </p>
+        </div>
+
+        <span class="hidden items-center gap-1.5 text-xs text-[#64748B] sm:inline-flex">
+          <i class="pi pi-chart-line text-[#1A64DD]"></i>
+          Indicateurs d'activité
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 gap-3 min-[520px]:grid-cols-2 xl:grid-cols-5">
+        <app-stat-card
+          libelle="Demandes"
+          [valeur]="s.demandes.total"
+          icone="pi-box"
+          lien="/demandes"
+        />
+
+        <app-stat-card
+          libelle="En cours"
+          [valeur]="s.livraisons['en_cours']"
+          detail="livraisons"
+          icone="pi-send"
+          lien="/demandes"
+        />
+
+        <app-stat-card
+          libelle="Livrées"
+          [valeur]="s.livraisons['terminee']"
+          icone="pi-check-circle"
+        />
+
+        <app-stat-card
+          libelle="Dépenses"
+          [valeur]="s.depense.montant_total | ar"
+          [detail]="s.depense.paiements_valides + ' paiement(s)'"
+          icone="pi-wallet"
+        />
+
+        <app-stat-card
+          libelle="Incidents déclarés"
+          [valeur]="s.incidents_declares"
+          icone="pi-exclamation-circle"
+          lien="/incidents"
+        />
+      </div>
+    </section>
+
+    <!-- ANALYSE ET DERNIÈRES DEMANDES -->
+    <section>
+      <div class="mb-3">
+        <h2 class="text-sm font-semibold text-[#1F2937]">
+          Suivi de mes demandes
+        </h2>
+        <p class="mt-0.5 text-xs text-[#94A3B8]">
+          Consultez la répartition de vos demandes et leur activité récente.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 gap-3 xl:grid-cols-3">
+
+        <!-- RÉPARTITION -->
+        <div class="min-w-0 overflow-hidden rounded-xl border border-[#E2E8F0] bg-white p-4">
+          <div class="mb-3 flex items-center justify-between gap-3">
+            <div>
+              <h3 class="text-sm font-semibold text-[#1F2937]">
+                Mes demandes par statut
+              </h3>
+              <p class="mt-0.5 text-xs text-[#94A3B8]">
+                Répartition selon leur état
+              </p>
+            </div>
+
+            <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#EAF1FF]">
+              <i class="pi pi-chart-pie text-sm text-[#1A64DD]"></i>
+            </div>
+          </div>
+
+          <app-doughnut-statuts
+            titre="Mes demandes par statut"
+            [donnees]="s.demandes.par_statut"
+          />
+        </div>
+
+        <!-- DERNIÈRES DEMANDES -->
+        <section class="min-w-0 overflow-hidden rounded-xl border border-[#E2E8F0] bg-white xl:col-span-2">
+          <div class="flex items-center justify-between gap-3 border-b border-[#E2E8F0] px-4 py-3.5">
+            <div class="flex items-center gap-3">
+              <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#EAF1FF]">
+                <i class="pi pi-history text-sm text-[#1A64DD]"></i>
+              </div>
+              <div>
+                <h3 class="text-sm font-semibold text-[#1F2937]">
+                  Dernières demandes
+                </h3>
+                <p class="mt-0.5 text-xs text-[#94A3B8]">
+                  Vos demandes les plus récentes
+                </p>
+              </div>
+            </div>
+
+            <a
+              routerLink="/demandes"
+              class="inline-flex shrink-0 items-center gap-1 text-xs font-medium text-[#1A64DD] transition-colors hover:text-[#1552B5]"
+            >
+              Tout voir
+              <i class="pi pi-arrow-right text-[10px]"></i>
+            </a>
+          </div>
+
+          <p-table [value]="recentes()" [scrollable]="true">
+            <ng-template #header>
+              <tr>
+                <th>N° de suivi</th>
+                <th>Statut</th>
+                <th>Frais</th>
+                <th>Créée le</th>
+              </tr>
+            </ng-template>
+
+            <ng-template #body let-d>
+              <tr>
+                <td>
+                  <a
+                    [routerLink]="['/demandes', d.id_demande]"
+                    class="font-medium text-[#1A64DD] hover:underline"
+                  >
+                    {{ d.numero_suivi }}
+                  </a>
+                </td>
+                <td>
+                  <p-tag
+                    [value]="labelStatut(d.statut)"
+                    [severity]="severite(d.statut)"
+                  />
+                </td>
+                <td class="whitespace-nowrap text-sm font-medium text-[#1F2937]">
+                  {{ d.frais_definitifs ?? d.frais_estimes | ar }}
+                </td>
+                <td class="whitespace-nowrap text-sm text-[#64748B]">
+                  {{ d.date_creation | date: 'dd/MM/yyyy HH:mm' }}
+                </td>
+              </tr>
+            </ng-template>
+
+            <ng-template #emptymessage>
+              <tr>
+                <td colspan="4" class="py-8 text-center">
+                  <div class="flex flex-col items-center gap-2">
+                    <i class="pi pi-inbox text-2xl text-[#CBD5E1]"></i>
+                    <span class="text-sm text-[#94A3B8]">
+                      Aucune demande pour le moment.
+                    </span>
+                  </div>
+                </td>
+              </tr>
+            </ng-template>
+          </p-table>
+        </section>
+
+      </div>
+    </section>
+
+  } @else {
+    <!-- CHARGEMENT -->
+    <div class="flex animate-pulse flex-col gap-6">
+      <div class="h-32 rounded-2xl bg-[#E2E8F0]"></div>
+
+      <section class="flex flex-col gap-3">
+        <div class="h-4 w-40 rounded bg-[#E2E8F0]"></div>
+        <div class="grid grid-cols-1 gap-3 min-[520px]:grid-cols-2 xl:grid-cols-5">
+          @for (item of [1, 2, 3, 4, 5]; track item) {
+            <div class="h-24 rounded-xl border border-[#E2E8F0] bg-white"></div>
+          }
+        </div>
+      </section>
+
+      <section class="flex flex-col gap-3">
+        <div class="h-4 w-40 rounded bg-[#E2E8F0]"></div>
+        <div class="grid grid-cols-1 gap-3 xl:grid-cols-3">
+          <div class="h-64 rounded-xl border border-[#E2E8F0] bg-white"></div>
+          <div class="h-64 rounded-xl border border-[#E2E8F0] bg-white xl:col-span-2"></div>
+        </div>
       </section>
     </div>
-  } @else {
-    <p class="text-sm text-gray-400">Chargement…</p>
   }
+
 </div>

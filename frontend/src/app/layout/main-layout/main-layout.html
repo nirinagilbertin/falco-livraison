@@ -1,14 +1,19 @@
-<div class="min-h-screen bg-gray-50">
+<div class="h-screen overflow-hidden bg-[#F7F9FC]">
   <app-sidebar [ouvert]="menuOuvert()" (fermer)="menuOuvert.set(false)" />
 
   @if (menuOuvert()) {
-    <div class="fixed inset-0 z-30 bg-black/30 lg:hidden" (click)="menuOuvert.set(false)"></div>
+  <div class="fixed inset-0 z-30 bg-black/30 lg:hidden" (click)="menuOuvert.set(false)"></div>
   }
 
-  <div class="lg:pl-64 flex flex-col min-h-screen">
-    <app-topbar (ouvrirMenu)="menuOuvert.set(true)" />
-    <main class="flex-1 p-4 md:p-6">
+  <div class="flex h-full min-h-0 flex-col lg:pl-64">
+
+    <!-- Top bar fixe -->
+    <app-topbar class="relative z-20 shrink-0" (ouvrirMenu)="menuOuvert.set(true)" />
+
+    <!-- Zone défilante -->
+    <main class="min-h-0 flex-1 overflow-y-auto p-4 md:p-6">
       <router-outlet />
     </main>
+
   </div>
 </div>

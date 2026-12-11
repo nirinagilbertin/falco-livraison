@@ -9,13 +9,12 @@ import { AppError } from '../../../core/models/api.model';
 import { RegisterPayload } from '../../../core/models/auth.model';
 import { AuthService } from '../../../core/services/auth.service';
 import { NotifyService } from '../../../core/services/notify.service';
-import { AuthCard } from '../../../shared/components/auth-card/auth-card';
 import { applyServerErrors, fieldError } from '../../../shared/utils/form-errors';
 import { sameAs } from '../../../shared/utils/validators';
 
 @Component({
   selector: 'app-inscription',
-  imports: [ReactiveFormsModule, RouterLink, InputTextModule, PasswordModule, SelectModule, ButtonModule, AuthCard],
+  imports: [ReactiveFormsModule, RouterLink, InputTextModule, PasswordModule, SelectModule, ButtonModule],
   templateUrl: './inscription.html',
   styleUrl: './inscription.css',
 })

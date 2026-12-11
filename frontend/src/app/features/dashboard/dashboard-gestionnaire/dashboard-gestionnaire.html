@@ -1,15 +1,129 @@
+
 <div class="flex flex-col gap-6">
-  <p class="text-sm text-gray-500">À traiter aujourd'hui, mis à jour toutes les 30 secondes.</p>
 
   @if (c(); as c) {
-    <div class="grid grid-cols-2 lg:grid-cols-5 gap-4">
-      <app-stat-card libelle="À affecter" [valeur]="c.sansLivreur" detail="livraisons sans livreur" [ton]="c.sansLivreur > 0 ? 'alerte' : 'ok'" icone="pi-user-plus" lien="/livraisons" />
-      <app-stat-card libelle="Inachevées" [valeur]="c.inachevees" detail="colis à confirmer au dépôt" [ton]="c.inachevees > 0 ? 'alerte' : 'ok'" icone="pi-replay" lien="/livraisons" />
-      <app-stat-card libelle="En cours" [valeur]="c.enCours" detail="livraisons" icone="pi-send" lien="/carte" />
-      <app-stat-card libelle="Alertes nouvelles" [valeur]="c.alertes" [ton]="c.alertes > 0 ? 'alerte' : 'ok'" icone="pi-bell" lien="/alertes" />
-      <app-stat-card libelle="Incidents nouveaux" [valeur]="c.incidents" [ton]="c.incidents > 0 ? 'alerte' : 'ok'" icone="pi-exclamation-circle" lien="/incidents" />
-    </div>
+
+    <!-- EN-TÊTE -->
+    <header class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#1552B5] to-[#1A64DD] px-5 py-5 sm:px-6 sm:py-6">
+      <div class="relative z-10 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+
+        <div>
+          <div class="mb-2 flex items-center gap-2">
+            <span class="h-1.5 w-1.5 rounded-full bg-blue-200"></span>
+            <span class="text-xs font-medium uppercase tracking-wider text-blue-100">
+              Supervision opérationnelle
+            </span>
+          </div>
+
+          <h1 class="text-xl font-bold tracking-tight text-white sm:text-2xl">
+            Vue opérationnelle
+          </h1>
+
+          <p class="mt-1.5 text-sm text-blue-100">
+            Suivez les opérations et identifiez rapidement les actions à traiter.
+          </p>
+        </div>
+
+        <div class="flex items-center gap-2 self-start rounded-lg border border-white/20 bg-white/10 px-3 py-2 sm:self-auto">
+          <i class="pi pi-sync text-sm text-blue-100"></i>
+          <div>
+            <p class="text-[10px] font-medium uppercase tracking-wide text-blue-100">
+              Actualisation
+            </p>
+            <p class="text-xs font-semibold text-white">
+              Toutes les 30 secondes
+            </p>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="pointer-events-none absolute -right-12 -top-24 h-64 w-64 rounded-full border border-white/10"></div>
+      <div class="pointer-events-none absolute -right-2 -top-16 h-48 w-48 rounded-full border border-white/10"></div>
+    </header>
+
+    <!-- INDICATEURS OPÉRATIONNELS -->
+    <section>
+      <div class="mb-3 flex items-center justify-between">
+        <div>
+          <h2 class="text-sm font-semibold text-[#1F2937]">
+            Situation opérationnelle
+          </h2>
+          <p class="mt-0.5 text-xs text-[#94A3B8]">
+            Activités nécessitant un suivi ou une intervention
+          </p>
+        </div>
+
+        <span class="hidden items-center gap-1.5 text-xs text-[#64748B] sm:inline-flex">
+          <i class="pi pi-chart-bar text-[#1A64DD]"></i>
+          Indicateurs en direct
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 gap-3 min-[520px]:grid-cols-2 xl:grid-cols-5">
+
+        <app-stat-card
+          libelle="À affecter"
+          [valeur]="c.sansLivreur"
+          detail="livraisons sans livreur"
+          [ton]="c.sansLivreur > 0 ? 'alerte' : 'ok'"
+          icone="pi-user-plus"
+          lien="/livraisons"
+        />
+
+        <app-stat-card
+          libelle="Inachevées"
+          [valeur]="c.inachevees"
+          detail="colis à confirmer au dépôt"
+          [ton]="c.inachevees > 0 ? 'alerte' : 'ok'"
+          icone="pi-replay"
+          lien="/livraisons"
+        />
+
+        <app-stat-card
+          libelle="En cours"
+          [valeur]="c.enCours"
+          detail="livraisons"
+          icone="pi-send"
+          lien="/carte"
+        />
+
+        <app-stat-card
+          libelle="Alertes nouvelles"
+          [valeur]="c.alertes"
+          [ton]="c.alertes > 0 ? 'alerte' : 'ok'"
+          icone="pi-bell"
+          lien="/alertes"
+        />
+
+        <app-stat-card
+          libelle="Incidents nouveaux"
+          [valeur]="c.incidents"
+          [ton]="c.incidents > 0 ? 'alerte' : 'ok'"
+          icone="pi-exclamation-circle"
+          lien="/incidents"
+        />
+
+      </div>
+    </section>
+
   } @else {
-    <p class="text-sm text-gray-400">Chargement…</p>
+
+    <!-- CHARGEMENT -->
+    <div class="flex animate-pulse flex-col gap-6">
+      <div class="h-32 rounded-2xl bg-[#E2E8F0]"></div>
+
+      <section class="flex flex-col gap-3">
+        <div class="h-4 w-40 rounded bg-[#E2E8F0]"></div>
+
+        <div class="grid grid-cols-1 gap-3 min-[520px]:grid-cols-2 xl:grid-cols-5">
+          @for (item of [1, 2, 3, 4, 5]; track item) {
+            <div class="h-24 rounded-xl border border-[#E2E8F0] bg-white"></div>
+          }
+        </div>
+      </section>
+    </div>
+
   }
+
 </div>
