@@ -37,309 +37,485 @@
 
   <form [formGroup]="form" (ngSubmit)="envoyer()" class="flex flex-col gap-4">
 
-    <!-- Adresses -->
-    <section class="overflow-hidden rounded-xl border border-[#E2E8F0] bg-white">
+    <!-- Stepper -->
+    <section class="rounded-xl border border-[#E2E8F0] bg-white px-4 py-5 sm:px-6">
+      <div class="mx-auto flex max-w-3xl items-center">
 
-      <div class="flex items-center gap-3 border-b border-[#E2E8F0] px-4 py-3.5 sm:px-5">
-        <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#EAF1FF]">
-          <i class="pi pi-map-marker text-sm text-[#1A64DD]"></i>
+        <!-- Étape 1 -->
+        <div class="flex min-w-0 flex-1 flex-col items-center gap-2">
+          <div
+            class="flex h-9 w-9 items-center justify-center rounded-full text-sm font-semibold transition-colors"
+            [style.backgroundColor]="etapeActive() >= 1 ? '#1A64DD' : '#F1F5F9'"
+            [style.color]="etapeActive() >= 1 ? '#FFFFFF' : '#64748B'"
+          >
+            @if (etapeActive() > 1) {
+              <i class="pi pi-check text-xs"></i>
+            } @else {
+              1
+            }
+          </div>
+          <span
+            class="text-center text-[11px] sm:text-xs"
+            [class.font-semibold]="etapeActive() === 1"
+            [style.color]="etapeActive() === 1 ? '#1A64DD' : '#64748B'"
+          >
+            Adresses
+          </span>
         </div>
-        <div>
-          <h2 class="text-sm font-semibold text-[#1F2937]">Adresses</h2>
-          <p class="text-xs text-[#94A3B8]">Définissez le trajet de votre livraison</p>
+
+        <!-- Liaison 1 -->
+        <div class="mb-5 h-0.5 flex-1 rounded-full bg-[#E2E8F0]">
+          <div
+            class="h-full rounded-full bg-[#1A64DD] transition-all duration-300"
+            [style.width]="etapeActive() >= 2 ? '100%' : '0%'"
+          ></div>
         </div>
-      </div>
 
-      <div class="grid grid-cols-1 gap-5 p-4 sm:p-5 lg:grid-cols-2 lg:gap-6">
-        <app-address-picker
-          [form]="form"
-          suffixe="recuperation"
-          titre="Adresse de récupération"
-        />
+        <!-- Étape 2 -->
+        <div class="flex min-w-0 flex-1 flex-col items-center gap-2">
+          <div
+            class="flex h-9 w-9 items-center justify-center rounded-full text-sm font-semibold transition-colors"
+            [style.backgroundColor]="etapeActive() >= 2 ? '#1A64DD' : '#F1F5F9'"
+            [style.color]="etapeActive() >= 2 ? '#FFFFFF' : '#64748B'"
+          >
+            @if (etapeActive() > 2) {
+              <i class="pi pi-check text-xs"></i>
+            } @else {
+              2
+            }
+          </div>
+          <span
+            class="text-center text-[11px] sm:text-xs"
+            [class.font-semibold]="etapeActive() === 2"
+            [style.color]="etapeActive() === 2 ? '#1A64DD' : '#64748B'"
+          >
+            Colis
+          </span>
+        </div>
 
-        <app-address-picker
-          [form]="form"
-          suffixe="livraison"
-          titre="Adresse de livraison"
-        />
+        <!-- Liaison 2 -->
+        <div class="mb-5 h-0.5 flex-1 rounded-full bg-[#E2E8F0]">
+          <div
+            class="h-full rounded-full bg-[#1A64DD] transition-all duration-300"
+            [style.width]="etapeActive() >= 3 ? '100%' : '0%'"
+          ></div>
+        </div>
+
+        <!-- Étape 3 -->
+        <div class="flex min-w-0 flex-1 flex-col items-center gap-2">
+          <div
+            class="flex h-9 w-9 items-center justify-center rounded-full text-sm font-semibold transition-colors"
+            [style.backgroundColor]="etapeActive() >= 3 ? '#1A64DD' : '#F1F5F9'"
+            [style.color]="etapeActive() >= 3 ? '#FFFFFF' : '#64748B'"
+          >
+            3
+          </div>
+          <span
+            class="text-center text-[11px] sm:text-xs"
+            [class.font-semibold]="etapeActive() === 3"
+            [style.color]="etapeActive() === 3 ? '#1A64DD' : '#64748B'"
+          >
+            Vérification
+          </span>
+        </div>
+
       </div>
     </section>
 
-    <!-- Colis -->
-    <section class="overflow-hidden rounded-xl border border-[#E2E8F0] bg-white">
+    <!-- ÉTAPE 1 : ADRESSES -->
+    @if (etapeActive() === 1) {
+      <section class="overflow-hidden rounded-xl border border-[#E2E8F0] bg-white">
 
-      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#E2E8F0] px-4 py-3.5 sm:px-5">
-        <div class="flex items-center gap-3">
+        <div class="flex items-center gap-3 border-b border-[#E2E8F0] px-4 py-3.5 sm:px-5">
           <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#EAF1FF]">
-            <i class="pi pi-box text-sm text-[#1A64DD]"></i>
+            <i class="pi pi-map-marker text-sm text-[#1A64DD]"></i>
           </div>
           <div>
-            <h2 class="text-sm font-semibold text-[#1F2937]">Colis</h2>
-            <p class="text-xs text-[#94A3B8]">
-              Décrivez les colis à transporter · {{ colis.length }}/20
-            </p>
+            <h2 class="text-sm font-semibold text-[#1F2937]">Adresses de livraison</h2>
+            <p class="text-xs text-[#94A3B8]">Définissez le point de départ et la destination</p>
           </div>
         </div>
 
-        <p-button
-          type="button"
-          label="Ajouter un colis"
-          icon="pi pi-plus"
-          size="small"
-          severity="secondary"
-          [outlined]="true"
-          [disabled]="colis.length >= 20"
-          (onClick)="ajouterColis()"
-        />
-      </div>
+        <div class="grid grid-cols-1 gap-5 p-4 sm:p-5 lg:grid-cols-2 lg:gap-6">
+          <app-address-picker
+            [form]="form"
+            suffixe="recuperation"
+            titre="Adresse de récupération"
+          />
 
-      <div formArrayName="colis" class="flex flex-col gap-3 p-4 sm:p-5">
-        @for (c of colis.controls; track c; let i = $index) {
-          <div
-            [formGroupName]="i"
-            class="flex flex-col gap-4 rounded-xl border border-[#E2E8F0] bg-[#FCFDFF] p-4"
-          >
+          <app-address-picker
+            [form]="form"
+            suffixe="livraison"
+            titre="Adresse de livraison"
+          />
+        </div>
+      </section>
+    }
 
-            <!-- En-tête du colis -->
-            <div class="flex items-center justify-between gap-3">
-              <div class="flex items-center gap-2.5">
-                <div class="flex h-7 w-7 items-center justify-center rounded-lg bg-[#EAF1FF] text-xs font-semibold text-[#1A64DD]">
-                  {{ i + 1 }}
-                </div>
-                <span class="text-sm font-semibold text-[#334155]">
-                  Colis {{ i + 1 }}
-                </span>
-              </div>
+    <!-- ÉTAPE 2 : COLIS -->
+    @if (etapeActive() === 2) {
+      <section class="overflow-hidden rounded-xl border border-[#E2E8F0] bg-white">
 
-              @if (colis.length > 1) {
-                <p-button
-                  type="button"
-                  icon="pi pi-trash"
-                  [text]="true"
-                  [rounded]="true"
-                  severity="danger"
-                  size="small"
-                  (onClick)="retirerColis(i)"
-                />
-              }
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#E2E8F0] px-4 py-3.5 sm:px-5">
+          <div class="flex items-center gap-3">
+            <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#EAF1FF]">
+              <i class="pi pi-box text-sm text-[#1A64DD]"></i>
             </div>
-
-            <!-- Nature et poids -->
-            <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
-              <div class="flex flex-col gap-1.5 sm:col-span-2">
-                <label class="text-xs font-medium text-[#475569]">Nature du colis</label>
-                <input
-                  pInputText
-                  formControlName="libelle"
-                  class="w-full"
-                  placeholder="Ex. : Documents, vêtements..."
-                />
-                @if (errColis(i, 'libelle'); as m) {
-                  <small class="text-xs text-red-600">{{ m }}</small>
-                }
-              </div>
-
-              <div class="flex flex-col gap-1.5">
-                <label class="text-xs font-medium text-[#475569]">Poids estimé (kg)</label>
-                <p-inputnumber
-                  formControlName="poids_estime"
-                  [min]="0"
-                  [maxFractionDigits]="2"
-                  fluid
-                />
-                @if (errColis(i, 'poids_estime'); as m) {
-                  <small class="text-xs text-red-600">{{ m }}</small>
-                }
-              </div>
-            </div>
-
-            <!-- Dimensions -->
             <div>
-              <p class="mb-2 text-xs font-medium text-[#64748B]">Dimensions (facultatives)</p>
+              <h2 class="text-sm font-semibold text-[#1F2937]">Informations sur les colis</h2>
+              <p class="text-xs text-[#94A3B8]">
+                Décrivez les colis à transporter · {{ colis.length }}/20
+              </p>
+            </div>
+          </div>
+
+          <p-button
+            type="button"
+            label="Ajouter un colis"
+            icon="pi pi-plus"
+            size="small"
+            severity="secondary"
+            [outlined]="true"
+            [disabled]="colis.length >= 20"
+            (onClick)="ajouterColis()"
+          />
+        </div>
+
+        <div formArrayName="colis" class="flex flex-col gap-3 p-4 sm:p-5">
+          @for (c of colis.controls; track c; let i = $index) {
+            <div
+              [formGroupName]="i"
+              class="flex flex-col gap-4 rounded-xl border border-[#E2E8F0] bg-[#FCFDFF] p-4"
+            >
+
+              <!-- En-tête du colis -->
+              <div class="flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5">
+                  <div class="flex h-7 w-7 items-center justify-center rounded-lg bg-[#EAF1FF] text-xs font-semibold text-[#1A64DD]">
+                    {{ i + 1 }}
+                  </div>
+                  <span class="text-sm font-semibold text-[#334155]">
+                    Colis {{ i + 1 }}
+                  </span>
+                </div>
+
+                @if (colis.length > 1) {
+                  <p-button
+                    type="button"
+                    icon="pi pi-trash"
+                    [text]="true"
+                    [rounded]="true"
+                    severity="danger"
+                    size="small"
+                    (onClick)="retirerColis(i)"
+                  />
+                }
+              </div>
+
+              <!-- Nature et poids -->
+              <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
+                <div class="flex flex-col gap-1.5 sm:col-span-2">
+                  <label class="text-xs font-medium text-[#475569]">Nature du colis</label>
+                  <input
+                    pInputText
+                    formControlName="libelle"
+                    class="w-full"
+                    placeholder="Ex. : Documents, vêtements..."
+                  />
+                  @if (errColis(i, 'libelle'); as m) {
+                    <small class="text-xs text-red-600">{{ m }}</small>
+                  }
+                </div>
+
+                <div class="flex flex-col gap-1.5">
+                  <label class="text-xs font-medium text-[#475569]">Poids estimé (kg)</label>
+                  <p-inputnumber
+                    formControlName="poids_estime"
+                    [min]="0"
+                    [maxFractionDigits]="2"
+                    fluid
+                  />
+                  @if (errColis(i, 'poids_estime'); as m) {
+                    <small class="text-xs text-red-600">{{ m }}</small>
+                  }
+                </div>
+              </div>
+
+              <!-- Dimensions -->
+              <div>
+                <p class="mb-2 text-xs font-medium text-[#64748B]">Dimensions (facultatives)</p>
+                <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
+                  <div class="flex flex-col gap-1.5">
+                    <label class="text-xs text-[#64748B]">Longueur (cm)</label>
+                    <p-inputnumber
+                      formControlName="longueur"
+                      [min]="0"
+                      [maxFractionDigits]="1"
+                      fluid
+                    />
+                  </div>
+
+                  <div class="flex flex-col gap-1.5">
+                    <label class="text-xs text-[#64748B]">Largeur (cm)</label>
+                    <p-inputnumber
+                      formControlName="largeur"
+                      [min]="0"
+                      [maxFractionDigits]="1"
+                      fluid
+                    />
+                  </div>
+
+                  <div class="flex flex-col gap-1.5">
+                    <label class="text-xs text-[#64748B]">Hauteur (cm)</label>
+                    <p-inputnumber
+                      formControlName="hauteur"
+                      [min]="0"
+                      [maxFractionDigits]="1"
+                      fluid
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <!-- Description et instructions -->
+              <div class="grid grid-cols-1 gap-3 border-t border-[#E2E8F0] pt-3 sm:grid-cols-2">
+                <div class="flex flex-col gap-1.5">
+                  <label class="text-xs font-medium text-[#64748B]">Description (facultative)</label>
+                  <input
+                    pInputText
+                    formControlName="description"
+                    class="w-full"
+                    placeholder="Précisions sur le contenu"
+                  />
+                </div>
+
+                <div class="flex flex-col gap-1.5">
+                  <label class="text-xs font-medium text-[#64748B]">Instructions de manutention</label>
+                  <input
+                    pInputText
+                    formControlName="instructions"
+                    class="w-full"
+                    placeholder="Ex. : Fragile, garder à plat..."
+                  />
+                </div>
+              </div>
+
+            </div>
+          }
+        </div>
+      </section>
+    }
+
+    <!-- ÉTAPE 3 : VÉRIFICATION -->
+    @if (etapeActive() === 3) {
+      <section class="overflow-hidden rounded-xl border border-[#E2E8F0] bg-white">
+
+        <div class="flex flex-wrap items-start justify-between gap-3 border-b border-[#E2E8F0] px-4 py-3.5 sm:px-5">
+          <div class="flex min-w-0 items-start gap-3">
+            <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#EAF1FF]">
+              <i class="pi pi-users text-sm text-[#1A64DD]"></i>
+            </div>
+
+            <div class="min-w-0">
+              <h2 class="text-sm font-semibold text-[#1F2937]">
+                Personnes de vérification
+              </h2>
+              <p class="mt-1 text-xs text-[#64748B]">
+                {{ destinataires.length }}/5 personnes
+              </p>
+              <p class="mt-1 max-w-2xl text-xs leading-relaxed text-[#94A3B8]">
+                À la remise, le livreur vérifiera le CIN ou le téléphone de l'une de ces personnes. La première est la personne principale.
+              </p>
+            </div>
+          </div>
+
+          <p-button
+            type="button"
+            label="Ajouter"
+            icon="pi pi-plus"
+            size="small"
+            severity="secondary"
+            [outlined]="true"
+            [disabled]="destinataires.length >= 5"
+            (onClick)="ajouterDestinataire()"
+          />
+        </div>
+
+        <div formArrayName="destinataires" class="flex flex-col gap-3 p-4 sm:p-5">
+          @for (d of destinataires.controls; track d; let i = $index) {
+            <div
+              [formGroupName]="i"
+              class="flex flex-col gap-3 rounded-xl border border-[#E2E8F0] bg-[#FCFDFF] p-4"
+            >
+
+              <div class="flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5">
+                  <div class="flex h-7 w-7 items-center justify-center rounded-lg bg-[#EAF1FF] text-xs font-semibold text-[#1A64DD]">
+                    {{ i + 1 }}
+                  </div>
+
+                  <span class="text-sm font-semibold text-[#334155]">
+                    Personne {{ i + 1 }}
+                  </span>
+
+                  @if (i === 0) {
+                    <p-tag value="Principale" severity="info" />
+                  }
+                </div>
+
+                @if (destinataires.length > 1) {
+                  <p-button
+                    type="button"
+                    icon="pi pi-trash"
+                    [text]="true"
+                    [rounded]="true"
+                    severity="danger"
+                    size="small"
+                    (onClick)="retirerDestinataire(i)"
+                  />
+                }
+              </div>
+
               <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
                 <div class="flex flex-col gap-1.5">
-                  <label class="text-xs text-[#64748B]">Longueur (cm)</label>
-                  <p-inputnumber
-                    formControlName="longueur"
-                    [min]="0"
-                    [maxFractionDigits]="1"
-                    fluid
+                  <label class="text-xs font-medium text-[#475569]">Nom</label>
+                  <input
+                    pInputText
+                    formControlName="nom"
+                    class="w-full"
+                  />
+                  @if (errDest(i, 'nom'); as m) {
+                    <small class="text-xs text-red-600">{{ m }}</small>
+                  }
+                </div>
+
+                <div class="flex flex-col gap-1.5">
+                  <label class="text-xs text-[#64748B]">Prénom (facultatif)</label>
+                  <input
+                    pInputText
+                    formControlName="prenom"
+                    class="w-full"
                   />
                 </div>
 
                 <div class="flex flex-col gap-1.5">
-                  <label class="text-xs text-[#64748B]">Largeur (cm)</label>
-                  <p-inputnumber
-                    formControlName="largeur"
-                    [min]="0"
-                    [maxFractionDigits]="1"
-                    fluid
+                  <label class="text-xs font-medium text-[#475569]">Téléphone</label>
+                  <input
+                    pInputText
+                    formControlName="telephone"
+                    class="w-full"
                   />
-                </div>
-
-                <div class="flex flex-col gap-1.5">
-                  <label class="text-xs text-[#64748B]">Hauteur (cm)</label>
-                  <p-inputnumber
-                    formControlName="hauteur"
-                    [min]="0"
-                    [maxFractionDigits]="1"
-                    fluid
-                  />
+                  @if (errDest(i, 'telephone'); as m) {
+                    <small class="text-xs text-red-600">{{ m }}</small>
+                  }
                 </div>
               </div>
             </div>
+          }
+        </div>
+      </section>
 
-            <!-- Description et instructions -->
-            <div class="grid grid-cols-1 gap-3 border-t border-[#E2E8F0] pt-3 sm:grid-cols-2">
-              <div class="flex flex-col gap-1.5">
-                <label class="text-xs font-medium text-[#64748B]">Description (facultative)</label>
-                <input
-                  pInputText
-                  formControlName="description"
-                  class="w-full"
-                  placeholder="Précisions sur le contenu"
-                />
-              </div>
-
-              <div class="flex flex-col gap-1.5">
-                <label class="text-xs font-medium text-[#64748B]">Instructions de manutention</label>
-                <input
-                  pInputText
-                  formControlName="instructions"
-                  class="w-full"
-                  placeholder="Ex. : Fragile, garder à plat..."
-                />
-              </div>
-            </div>
+      <!-- Récapitulatif -->
+      <section class="overflow-hidden rounded-xl border border-[#E2E8F0] bg-white">
+        <div class="flex items-center gap-3 border-b border-[#E2E8F0] px-4 py-3.5 sm:px-5">
+          <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#EAF1FF]">
+            <i class="pi pi-clipboard text-sm text-[#1A64DD]"></i>
           </div>
-        }
-      </div>
-    </section>
-
-    <!-- Personnes de vérification -->
-    <section class="overflow-hidden rounded-xl border border-[#E2E8F0] bg-white">
-
-      <div class="flex flex-wrap items-start justify-between gap-3 border-b border-[#E2E8F0] px-4 py-3.5 sm:px-5">
-        <div class="flex min-w-0 items-start gap-3">
-          <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#EAF1FF]">
-            <i class="pi pi-users text-sm text-[#1A64DD]"></i>
-          </div>
-
-          <div class="min-w-0">
-            <h2 class="text-sm font-semibold text-[#1F2937]">
-              Personnes de vérification
-            </h2>
-            <p class="mt-1 text-xs text-[#64748B]">
-              {{ destinataires.length }}/5 personnes
-            </p>
-            <p class="mt-1 max-w-2xl text-xs leading-relaxed text-[#94A3B8]">
-              À la remise, le livreur vérifiera le CIN ou le téléphone de l'une de ces personnes. La première est la personne principale.
-            </p>
+          <div>
+            <h2 class="text-sm font-semibold text-[#1F2937]">Récapitulatif</h2>
+            <p class="text-xs text-[#94A3B8]">Vérifiez les informations avant l'envoi</p>
           </div>
         </div>
 
-        <p-button
-          type="button"
-          label="Ajouter"
-          icon="pi pi-plus"
-          size="small"
-          severity="secondary"
-          [outlined]="true"
-          [disabled]="destinataires.length >= 5"
-          (onClick)="ajouterDestinataire()"
-        />
-      </div>
+        <div class="grid grid-cols-1 gap-4 p-4 sm:grid-cols-2 sm:p-5">
 
-      <div formArrayName="destinataires" class="flex flex-col gap-3 p-4 sm:p-5">
-        @for (d of destinataires.controls; track d; let i = $index) {
-          <div
-            [formGroupName]="i"
-            class="flex flex-col gap-3 rounded-xl border border-[#E2E8F0] bg-[#FCFDFF] p-4"
-          >
-
-            <div class="flex items-center justify-between gap-3">
-              <div class="flex items-center gap-2.5">
-                <div class="flex h-7 w-7 items-center justify-center rounded-lg bg-[#EAF1FF] text-xs font-semibold text-[#1A64DD]">
-                  {{ i + 1 }}
-                </div>
-
-                <span class="text-sm font-semibold text-[#334155]">
-                  Personne {{ i + 1 }}
-                </span>
-
-                @if (i === 0) {
-                  <p-tag value="Principale" severity="info" />
-                }
-              </div>
-
-              @if (destinataires.length > 1) {
-                <p-button
-                  type="button"
-                  icon="pi pi-trash"
-                  [text]="true"
-                  [rounded]="true"
-                  severity="danger"
-                  size="small"
-                  (onClick)="retirerDestinataire(i)"
-                />
-              }
-            </div>
-
-            <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
-              <div class="flex flex-col gap-1.5">
-                <label class="text-xs font-medium text-[#475569]">Nom</label>
-                <input
-                  pInputText
-                  formControlName="nom"
-                  class="w-full"
-                />
-                @if (errDest(i, 'nom'); as m) {
-                  <small class="text-xs text-red-600">{{ m }}</small>
-                }
-              </div>
-
-              <div class="flex flex-col gap-1.5">
-                <label class="text-xs text-[#64748B]">Prénom (facultatif)</label>
-                <input
-                  pInputText
-                  formControlName="prenom"
-                  class="w-full"
-                />
-              </div>
-
-              <div class="flex flex-col gap-1.5">
-                <label class="text-xs font-medium text-[#475569]">Téléphone</label>
-                <input
-                  pInputText
-                  formControlName="telephone"
-                  class="w-full"
-                />
-                @if (errDest(i, 'telephone'); as m) {
-                  <small class="text-xs text-red-600">{{ m }}</small>
-                }
-              </div>
+          <div class="flex items-start gap-3">
+            <i class="pi pi-map-marker mt-0.5 text-sm text-[#1A64DD]"></i>
+            <div class="min-w-0">
+              <p class="text-xs font-medium text-[#64748B]">Récupération</p>
+              <p class="mt-1 break-words text-sm text-[#334155]">
+                {{ form.controls.adresse_recuperation.value || 'Non renseignée' }}
+              </p>
             </div>
           </div>
+
+          <div class="flex items-start gap-3">
+            <i class="pi pi-map-marker mt-0.5 text-sm text-[#1A64DD]"></i>
+            <div class="min-w-0">
+              <p class="text-xs font-medium text-[#64748B]">Livraison</p>
+              <p class="mt-1 break-words text-sm text-[#334155]">
+                {{ form.controls.adresse_livraison.value || 'Non renseignée' }}
+              </p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <i class="pi pi-box text-sm text-[#1A64DD]"></i>
+            <div>
+              <p class="text-xs font-medium text-[#64748B]">Colis</p>
+              <p class="mt-1 text-sm font-semibold text-[#334155]">
+                {{ colis.length }} colis
+              </p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <i class="pi pi-users text-sm text-[#1A64DD]"></i>
+            <div>
+              <p class="text-xs font-medium text-[#64748B]">Personnes de vérification</p>
+              <p class="mt-1 text-sm font-semibold text-[#334155]">
+                {{ destinataires.length }} personne(s)
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </section>
+    }
+
+    <!-- Actions de navigation -->
+    <div class="flex flex-wrap items-center justify-between gap-3 border-t border-[#E2E8F0] pt-4">
+
+      <div>
+        @if (etapeActive() === 1) {
+          <p-button
+            type="button"
+            label="Annuler"
+            severity="secondary"
+            [text]="true"
+            routerLink="/demandes"
+          />
+        } @else {
+          <p-button
+            type="button"
+            label="Précédent"
+            icon="pi pi-arrow-left"
+            severity="secondary"
+            [outlined]="true"
+            (onClick)="etapePrecedente()"
+          />
         }
       </div>
-    </section>
 
-    <!-- Actions -->
-    <div class="flex flex-wrap items-center justify-end gap-2 border-t border-[#E2E8F0] pt-4">
-      <p-button
-        type="button"
-        label="Annuler"
-        severity="secondary"
-        [text]="true"
-        routerLink="/demandes"
-      />
+      <div>
+        @if (etapeActive() < 3) {
+          <p-button
+            type="button"
+            label="Continuer"
+            icon="pi pi-arrow-right"
+            iconPos="right"
+            (onClick)="etapeSuivante()"
+          />
+        } @else {
+          <p-button
+            type="submit"
+            label="Envoyer la demande"
+            icon="pi pi-send"
+            [loading]="saving()"
+          />
+        }
+      </div>
 
-      <p-button
-        type="submit"
-        label="Envoyer la demande"
-        icon="pi pi-send"
-        [loading]="saving()"
-      />
     </div>
 
   </form>
