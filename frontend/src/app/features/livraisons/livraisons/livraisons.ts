@@ -8,6 +8,7 @@ import { ButtonModule } from 'primeng/button';
 import { CheckboxModule } from 'primeng/checkbox';
 import { InputTextModule } from 'primeng/inputtext';
 import { SelectModule } from 'primeng/select';
+import { TooltipModule } from 'primeng/tooltip';
 import { Table, TableLazyLoadEvent, TableModule } from 'primeng/table';
 import { TagModule } from 'primeng/tag';
 import { debounceTime, distinctUntilChanged, merge, timer } from 'rxjs';
@@ -21,7 +22,7 @@ import { labelStatut, severiteStatut } from '../../../shared/utils/statut';
 
 @Component({
   selector: 'app-livraisons',
-  imports: [DatePipe, DecimalPipe, ReactiveFormsModule, RouterLink, TableModule, TagModule, ButtonModule, InputTextModule, SelectModule, CheckboxModule],
+  imports: [DatePipe, DecimalPipe, ReactiveFormsModule, RouterLink, TableModule, TagModule, ButtonModule, InputTextModule, SelectModule, CheckboxModule, TooltipModule],
   templateUrl: './livraisons.html',
   styleUrl: './livraisons.css',
 })

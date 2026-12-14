@@ -1,51 +1,162 @@
-<div class="flex flex-col gap-6">
-  <div class="flex flex-wrap items-center justify-between gap-4">
-    <div>
-      <h1 class="text-2xl font-semibold tracking-tight">Carte de suivi</h1>
-      <p class="text-sm text-gray-500">Position des livreurs, actualisée toutes les 15 secondes.</p>
-    </div>
-    <div class="flex items-center gap-3 text-sm text-gray-500">
-      @if (maj(); as m) { <span>Mis à jour à {{ m | date: 'HH:mm:ss' }}</span> }
-      <p-button icon="pi pi-refresh" severity="secondary" [outlined]="true" [loading]="loading()" (onClick)="charger()" />
+
+<div class="flex w-full flex-col gap-4">
+
+  <!-- En-tête -->
+  <div class="relative overflow-hidden rounded-xl bg-gradient-to-r from-[#1552B5] to-[#1A64DD] px-5 py-4 text-white sm:px-6">
+    <div class="pointer-events-none absolute -right-10 -top-20 h-48 w-48 rounded-full border border-white/10"></div>
+    <div class="pointer-events-none absolute -right-2 -top-14 h-32 w-32 rounded-full border border-white/10"></div>
+
+    <div class="relative flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <h1 class="mt-1 text-lg font-semibold tracking-tight sm:text-xl">Carte de suivi</h1>
+        <p class="mt-1 text-xs text-blue-100 sm:text-sm">
+          Position des livreurs, actualisée toutes les 15 secondes.
+        </p>
+      </div>
+
+      <div class="flex items-center gap-3">
+        @if (maj(); as m) {
+          <div class="text-right">
+            <p class="text-[10px] text-blue-100">Dernière actualisation</p>
+            <p class="text-sm font-semibold">{{ m | date: 'HH:mm:ss' }}</p>
+          </div>
+        }
+        <p-button
+          icon="pi pi-refresh"
+          severity="secondary"
+          [outlined]="true"
+          [loading]="loading()"
+          (onClick)="charger()"
+          styleClass="!border-white/40 !text-white hover:!bg-white/10"
+        />
+      </div>
     </div>
   </div>
 
-  <div class="grid grid-cols-1 xl:grid-cols-3 gap-4">
-    <section class="xl:col-span-2 bg-white border border-gray-100 rounded-2xl p-4 flex flex-col gap-3">
-      <div class="flex flex-wrap gap-4 text-xs text-gray-500">
-        <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-green-600"></span> Libre</span>
-        <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-blue-600"></span> Occupé</span>
-        <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-gray-400"></span> Hors service ou position ancienne</span>
+  <!-- Vue de suivi -->
+  <div class="grid grid-cols-1 gap-4 xl:grid-cols-3">
+
+    <!-- Carte -->
+    <section class="flex flex-col gap-3 overflow-hidden rounded-xl border border-[#E2E8F0] bg-white p-4 xl:col-span-2 sm:p-5">
+
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#EAF1FF] text-[#1A64DD]">
+            <i class="pi pi-map text-sm"></i>
+          </div>
+          <div>
+            <h2 class="text-sm font-semibold text-[#1F2937]">Position en temps réel</h2>
+            <p class="text-xs text-[#94A3B8]">Localisation des livreurs sur la carte</p>
+          </div>
+        </div>
+
+        <span class="inline-flex items-center gap-1.5 rounded-full bg-[#ECFDF5] px-2.5 py-1 text-xs font-medium text-[#15803D]">
+          <span class="h-1.5 w-1.5 rounded-full bg-[#16A34A]"></span>
+          Suivi actif
+        </span>
       </div>
-      <app-tracking-map [marqueurs]="marqueurs()" hauteur="32rem" />
+
+      <!-- Légende -->
+      <div class="flex flex-wrap items-center gap-x-5 gap-y-2 border-y border-[#F1F5F9] py-3">
+        <span class="flex items-center gap-2 text-xs text-[#64748B]">
+          <span class="h-2.5 w-2.5 rounded-full bg-green-600"></span>
+          Libre
+        </span>
+        <span class="flex items-center gap-2 text-xs text-[#64748B]">
+          <span class="h-2.5 w-2.5 rounded-full bg-blue-600"></span>
+          Occupé
+        </span>
+        <span class="flex items-center gap-2 text-xs text-[#64748B]">
+          <span class="h-2.5 w-2.5 rounded-full bg-gray-400"></span>
+          Hors service ou position ancienne
+        </span>
+      </div>
+
+      <div class="overflow-hidden rounded-lg border border-[#E2E8F0]">
+        <app-tracking-map
+          [marqueurs]="marqueurs()"
+          hauteur="32rem"
+        />
+      </div>
     </section>
 
-    <section class="bg-white border border-gray-100 rounded-2xl p-4">
-      <p class="text-xs font-semibold uppercase tracking-widest text-gray-400 mb-3">
-        Livreurs ({{ localises().length }}/{{ livreurs().length }} localisés)
-      </p>
+    <!-- Liste des livreurs -->
+    <section class="flex min-h-0 flex-col overflow-hidden rounded-xl border border-[#E2E8F0] bg-white">
 
-      <ul class="flex flex-col gap-2 max-h-[32rem] overflow-y-auto">
+      <div class="flex items-center justify-between gap-3 border-b border-[#E2E8F0] px-4 py-3.5">
+        <div class="flex items-center gap-3">
+          <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#EAF1FF] text-[#1A64DD]">
+            <i class="pi pi-users text-sm"></i>
+          </div>
+          <div>
+            <h2 class="text-sm font-semibold text-[#1F2937]">Livreurs</h2>
+            <p class="text-xs text-[#94A3B8]">État des positions</p>
+          </div>
+        </div>
+        <span class="rounded-lg bg-[#F1F5F9] px-2.5 py-1 text-xs font-semibold tabular-nums text-[#475569]">
+          {{ localises().length }}/{{ livreurs().length }}
+        </span>
+      </div>
+
+      <div class="flex items-center justify-between border-b border-[#F1F5F9] px-4 py-2.5">
+        <span class="text-xs text-[#64748B]">Livreurs localisés</span>
+        <span class="text-xs font-medium text-[#1A64DD]">
+          {{ livreurs().length }} au total
+        </span>
+      </div>
+
+      <ul class="flex max-h-[32rem] flex-col gap-2 overflow-y-auto p-3">
         @for (l of livreurs(); track l.id_livreur) {
           <li>
             <button
               type="button"
-              class="w-full text-left rounded-xl border border-gray-100 px-3 py-2 hover:bg-gray-50 disabled:opacity-60 disabled:cursor-default disabled:hover:bg-transparent"
+              class="w-full rounded-lg border border-[#E2E8F0] px-3 py-3 text-left transition-colors hover:border-[#BFDBFE] hover:bg-[#F8FAFF] disabled:cursor-default disabled:opacity-60 disabled:hover:border-[#E2E8F0] disabled:hover:bg-white"
               [disabled]="!estLocalise(l)"
               (click)="centrer(l)"
             >
               <div class="flex items-center justify-between gap-2">
-                <span class="text-sm font-medium">{{ l.prenom }} {{ l.nom }}</span>
-                <p-tag [value]="labelStatut(l.disponibilite)" [severity]="severite(l.disponibilite)" />
+                <span class="text-sm font-semibold text-[#334155]">
+                  {{ l.prenom }} {{ l.nom }}
+                </span>
+                <p-tag
+                  [value]="labelStatut(l.disponibilite)"
+                  [severity]="severite(l.disponibilite)"
+                />
               </div>
-              <div class="text-xs text-gray-400 mt-1">
-                {{ ageTexte(l.age_secondes) }}{{ l.ancienne ? ' · ancienne' : '' }}
-                @if (l.numero_suivi_en_cours) { · {{ l.numero_suivi_en_cours }} }
+
+              <div class="mt-2 flex items-center justify-between gap-2">
+                <span class="text-xs text-[#94A3B8]">
+                  <i class="pi pi-clock mr-1"></i>
+                  {{ ageTexte(l.age_secondes) }}{{ l.ancienne ? ' · ancienne' : '' }}
+                </span>
+                @if (estLocalise(l)) {
+                  <span class="text-xs font-medium text-[#1A64DD]">
+                    <i class="pi pi-map-marker mr-1"></i>
+                    Voir sur la carte
+                  </span>
+                }
               </div>
+
+              @if (l.numero_suivi_en_cours) {
+                <div class="mt-2 border-t border-[#F1F5F9] pt-2">
+                  <span class="text-[11px] text-[#94A3B8]">Mission en cours</span>
+                  <p class="mt-0.5 text-xs font-medium text-[#475569]">
+                    {{ l.numero_suivi_en_cours }}
+                  </p>
+                </div>
+              }
             </button>
           </li>
         } @empty {
-          <li class="text-sm text-gray-400 py-4 text-center">{{ loading() ? 'Chargement…' : 'Aucun livreur' }}</li>
+          <li class="flex flex-col items-center gap-2 py-10 text-center">
+            <i class="pi pi-users text-2xl text-[#CBD5E1]"></i>
+            <span class="text-sm font-medium text-[#64748B]">
+              {{ loading() ? 'Chargement…' : 'Aucun livreur' }}
+            </span>
+            @if (!loading()) {
+              <span class="text-xs text-[#94A3B8]">Aucun livreur à afficher pour le moment.</span>
+            }
+          </li>
         }
       </ul>
     </section>

@@ -1,15 +1,42 @@
-<div class="flex flex-col gap-6">
-  <div class="flex items-center justify-between gap-4">
-    <div>
-      <h1 class="text-2xl font-semibold tracking-tight">Dépôts</h1>
-      <p class="text-sm text-gray-500">Lieux où sont ramenés les colis non livrés.</p>
+
+<div class="flex w-full flex-col gap-4">
+
+  <!-- En-tête -->
+  <div class="relative overflow-hidden rounded-xl bg-gradient-to-r from-[#1552B5] to-[#1A64DD] px-5 py-4 text-white sm:px-6">
+    <div class="pointer-events-none absolute -right-10 -top-20 h-48 w-48 rounded-full border border-white/10"></div>
+    <div class="pointer-events-none absolute -right-2 -top-14 h-32 w-32 rounded-full border border-white/10"></div>
+
+    <div class="relative flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <h1 class="mt-1 text-lg font-semibold tracking-tight sm:text-xl">Dépôts</h1>
+        <p class="mt-1 text-xs text-blue-100 sm:text-sm">
+          Lieux où sont ramenés les colis non livrés.
+        </p>
+      </div>
+
+      @if (canWrite) {
+        <p-button
+          label="Nouveau dépôt"
+          icon="pi pi-plus"
+          (onClick)="ouvrirCreation()"
+          styleClass="!border-white !bg-white !text-[#1552B5] hover:!bg-blue-50 !text-sm !font-medium"
+        />
+      }
     </div>
-    @if (canWrite) {
-      <p-button label="Nouveau dépôt" icon="pi pi-plus" (onClick)="ouvrirCreation()" />
-    }
   </div>
 
-  <div class="bg-white border border-gray-100 rounded-2xl overflow-hidden">
+  <!-- Liste des dépôts -->
+  <section class="overflow-hidden rounded-xl border border-[#E2E8F0] bg-white">
+    <div class="flex items-center gap-3 border-b border-[#E2E8F0] px-4 py-3.5 sm:px-5">
+      <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#EAF1FF] text-[#1A64DD]">
+        <i class="pi pi-building text-sm"></i>
+      </div>
+      <div>
+        <h2 class="text-sm font-semibold text-[#1F2937]">Liste des dépôts</h2>
+        <p class="text-xs text-[#94A3B8]">Emplacements et coordonnées géographiques</p>
+      </div>
+    </div>
+
     <p-table
       [value]="items()"
       [lazy]="true"
@@ -23,74 +50,170 @@
     >
       <ng-template #header>
         <tr>
-          <th>Nom</th>
-          <th>Adresse</th>
-          <th>Position</th>
-          <th>Statut</th>
-          @if (canWrite) { <th class="w-28"></th> }
+          <th class="!bg-[#F8FAFC] !text-xs !font-semibold !text-[#64748B]">Nom</th>
+          <th class="!bg-[#F8FAFC] !text-xs !font-semibold !text-[#64748B]">Adresse</th>
+          <th class="!bg-[#F8FAFC] !text-xs !font-semibold !text-[#64748B]">Position</th>
+          <th class="!bg-[#F8FAFC] !text-xs !font-semibold !text-[#64748B]">Statut</th>
+          @if (canWrite) {
+            <th class="!w-28 !bg-[#F8FAFC]"></th>
+          }
         </tr>
       </ng-template>
+
       <ng-template #body let-d>
         <tr>
-          <td class="font-medium">{{ d.nom }}</td>
-          <td>{{ d.adresse }}</td>
-          <td class="text-gray-500 text-sm">{{ d.latitude }}, {{ d.longitude }}</td>
-          <td><p-tag [value]="labelStatut(d.statut)" [severity]="severite(d.statut)" /></td>
+          <td class="!font-semibold !text-[#334155]">{{ d.nom }}</td>
+          <td class="!text-sm !text-[#64748B]">{{ d.adresse }}</td>
+          <td>
+            <div class="flex items-center gap-1.5 text-xs text-[#64748B]">
+              <i class="pi pi-map-marker text-[#94A3B8]"></i>
+              <span>{{ d.latitude }}, {{ d.longitude }}</span>
+            </div>
+          </td>
+          <td>
+            <p-tag
+              [value]="labelStatut(d.statut)"
+              [severity]="severite(d.statut)"
+            />
+          </td>
           @if (canWrite) {
             <td>
-              <p-button icon="pi pi-pencil" [text]="true" [rounded]="true" severity="secondary" (onClick)="ouvrirEdition(d)" />
-              <p-button icon="pi pi-trash" [text]="true" [rounded]="true" severity="danger" (onClick)="supprimer(d)" />
+              <div class="flex items-center justify-end gap-1">
+                <p-button
+                  icon="pi pi-pencil"
+                  [text]="true"
+                  [rounded]="true"
+                  severity="secondary"
+                  (onClick)="ouvrirEdition(d)"
+                  pTooltip="Modifier"
+                />
+                <p-button
+                  icon="pi pi-trash"
+                  [text]="true"
+                  [rounded]="true"
+                  severity="danger"
+                  (onClick)="supprimer(d)"
+                  pTooltip="Supprimer"
+                />
+              </div>
             </td>
           }
         </tr>
       </ng-template>
+
       <ng-template #emptymessage>
-        <tr><td colspan="5" class="text-center py-8 text-gray-400">Aucun dépôt</td></tr>
+        <tr>
+          <td [attr.colspan]="canWrite ? 5 : 4" class="!py-10 text-center">
+            <div class="flex flex-col items-center gap-2">
+              <i class="pi pi-building text-2xl text-[#CBD5E1]"></i>
+              <span class="text-sm font-medium text-[#64748B]">Aucun dépôt</span>
+              <span class="text-xs text-[#94A3B8]">Les dépôts enregistrés apparaîtront ici.</span>
+            </div>
+          </td>
+        </tr>
       </ng-template>
     </p-table>
-  </div>
+  </section>
 </div>
 
-<p-dialog [(visible)]="dialogOuvert" [modal]="true" [draggable]="false" [header]="enEdition() ? 'Modifier le dépôt' : 'Nouveau dépôt'" [style]="{ width: '36rem' }">
-  <form [formGroup]="form" (ngSubmit)="enregistrer()" class="flex flex-col gap-4">
+<!-- Dialog dépôt -->
+<p-dialog
+  [(visible)]="dialogOuvert"
+  [modal]="true"
+  [draggable]="false"
+  [header]="enEdition() ? 'Modifier le dépôt' : 'Nouveau dépôt'"
+  [style]="{ width: '36rem' }"
+  [breakpoints]="{ '768px': '95vw' }"
+>
+  <form [formGroup]="form" (ngSubmit)="enregistrer()" class="flex flex-col gap-3">
+
     <div class="flex flex-col gap-1">
-      <label for="nom" class="text-sm font-medium text-gray-700">Nom</label>
+      <label for="nom" class="text-sm font-medium text-[#334155]">Nom</label>
       <input id="nom" pInputText formControlName="nom" class="w-full" />
-      @if (err('nom'); as m) { <small class="text-red-600">{{ m }}</small> }
+      @if (err('nom'); as m) {
+        <small class="text-red-600">{{ m }}</small>
+      }
     </div>
 
     <div class="flex flex-col gap-1">
-      <label for="adresse" class="text-sm font-medium text-gray-700">Adresse</label>
+      <label for="adresse" class="text-sm font-medium text-[#334155]">Adresse</label>
       <input id="adresse" pInputText formControlName="adresse" class="w-full" />
-      @if (err('adresse'); as m) { <small class="text-red-600">{{ m }}</small> }
+      @if (err('adresse'); as m) {
+        <small class="text-red-600">{{ m }}</small>
+      }
     </div>
 
-    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+    <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
       <div class="flex flex-col gap-1">
-        <label class="text-sm font-medium text-gray-700">Latitude</label>
-        <p-inputnumber formControlName="latitude" [maxFractionDigits]="6" [useGrouping]="false" fluid />
-        @if (err('latitude'); as m) { <small class="text-red-600">{{ m }}</small> }
+        <label class="text-sm font-medium text-[#334155]">Latitude</label>
+        <p-inputnumber
+          formControlName="latitude"
+          [maxFractionDigits]="6"
+          [useGrouping]="false"
+          fluid
+        />
+        @if (err('latitude'); as m) {
+          <small class="text-red-600">{{ m }}</small>
+        }
       </div>
+
       <div class="flex flex-col gap-1">
-        <label class="text-sm font-medium text-gray-700">Longitude</label>
-        <p-inputnumber formControlName="longitude" [maxFractionDigits]="6" [useGrouping]="false" fluid />
-        @if (err('longitude'); as m) { <small class="text-red-600">{{ m }}</small> }
+        <label class="text-sm font-medium text-[#334155]">Longitude</label>
+        <p-inputnumber
+          formControlName="longitude"
+          [maxFractionDigits]="6"
+          [useGrouping]="false"
+          fluid
+        />
+        @if (err('longitude'); as m) {
+          <small class="text-red-600">{{ m }}</small>
+        }
+      </div>
+    </div>
+
+    <!-- Position géographique -->
+    <div class="flex flex-col gap-2">
+      <div>
+        <label class="text-sm font-medium text-[#334155]">Position sur la carte</label>
+        <p class="mt-0.5 text-xs text-[#94A3B8]">
+          Cliquez sur la carte pour placer ou modifier la position du dépôt.
+        </p>
+      </div>
+
+      <div class="overflow-hidden rounded-lg border border-[#E2E8F0]">
+        <app-map-picker
+          mode="point"
+          [point]="position()"
+          (pointChange)="surCarte($event)"
+        />
       </div>
     </div>
 
     <div class="flex flex-col gap-1">
-      <label class="text-sm font-medium text-gray-700">Position sur la carte (cliquez pour la placer)</label>
-      <app-map-picker mode="point" [point]="position()" (pointChange)="surCarte($event)" />
+      <label class="text-sm font-medium text-[#334155]">Statut</label>
+      <p-select
+        [options]="statuts"
+        optionLabel="label"
+        optionValue="value"
+        formControlName="statut"
+        appendTo="body"
+        fluid
+      />
     </div>
 
-    <div class="flex flex-col gap-1">
-      <label class="text-sm font-medium text-gray-700">Statut</label>
-      <p-select [options]="statuts" optionLabel="label" optionValue="value" formControlName="statut" fluid />
-    </div>
-
-    <div class="flex justify-end gap-2 pt-2">
-      <p-button type="button" label="Annuler" severity="secondary" [text]="true" (onClick)="dialogOuvert.set(false)" />
-      <p-button type="submit" label="Enregistrer" [loading]="saving()" />
+    <div class="flex justify-end gap-2 border-t border-[#E2E8F0] pt-3">
+      <p-button
+        type="button"
+        label="Annuler"
+        severity="secondary"
+        [text]="true"
+        (onClick)="dialogOuvert.set(false)"
+      />
+      <p-button
+        type="submit"
+        label="Enregistrer"
+        [loading]="saving()"
+      />
     </div>
   </form>
 </p-dialog>
