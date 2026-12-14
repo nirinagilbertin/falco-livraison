@@ -1,72 +1,244 @@
-<div class="flex flex-col gap-6">
-  <div class="flex flex-wrap items-center justify-between gap-4">
-    <div>
-      <h1 class="text-2xl font-semibold tracking-tight">Statistiques</h1>
-      <p class="text-sm text-gray-500">Activité de la plateforme sur la période choisie.</p>
+
+<div class="flex w-full flex-col gap-4">
+
+  <!-- En-tête -->
+  <header class="relative overflow-hidden rounded-xl bg-gradient-to-r from-[#1552B5] to-[#1A64DD] px-5 py-4 text-white sm:px-6">
+    <div class="pointer-events-none absolute -right-10 -top-20 h-48 w-48 rounded-full border border-white/10"></div>
+    <div class="pointer-events-none absolute -right-2 -top-14 h-32 w-32 rounded-full border border-white/10"></div>
+
+    <div class="relative flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      <div>
+        <h1 class="text-lg font-semibold tracking-tight sm:text-xl">Statistiques</h1>
+        <p class="mt-1 text-xs text-blue-100 sm:text-sm">
+          Activité et performances de la plateforme sur la période choisie.
+        </p>
+      </div>
+
+      <div class="shrink-0">
+        <app-filtre-periode [(periode)]="periode" [jours]="30" />
+      </div>
     </div>
-    <app-filtre-periode [(periode)]="periode" [jours]="30" />
-  </div>
+  </header>
 
   @if (stats(); as s) {
-    <div class="grid grid-cols-2 lg:grid-cols-3 gap-4">
-      <app-stat-card libelle="Demandes" [valeur]="s.demandes.total" icone="pi-box" />
-      <app-stat-card libelle="Livraisons terminées" [valeur]="s.livraisons.par_statut['terminee']" [detail]="(s.livraisons.taux_terminees_pct ?? 0) + ' % des livraisons'" icone="pi-check-circle" />
-      <app-stat-card libelle="Revenus" [valeur]="s.paiements.valides.montant_total | ar" [detail]="s.paiements.valides.nombre + ' paiement(s) validé(s)'" icone="pi-wallet" />
-      <app-stat-card libelle="Paiements échoués" [valeur]="s.paiements.echoues" icone="pi-times-circle" />
-      <app-stat-card libelle="Délai moyen d'affectation" [valeur]="minutes(s.delais.affectation_moyenne_min)" icone="pi-clock" />
-      <app-stat-card libelle="Délai moyen de livraison" [valeur]="minutes(s.delais.livraison_moyenne_min)" icone="pi-stopwatch" />
-    </div>
 
-    <section class="bg-white border border-gray-100 rounded-2xl p-6">
-      <p class="text-xs font-semibold uppercase tracking-widest text-gray-400 mb-4">Évolution (par {{ evolution()?.pas ?? 'jour' }})</p>
-      <div class="h-72"><canvas baseChart [data]="lineData()" [options]="lineOptions" type="line"></canvas></div>
+    <!-- Indicateurs clés -->
+    <section class="flex flex-col gap-3">
+      <div class="flex items-center gap-2">
+        <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#EAF1FF] text-[#1A64DD]">
+          <i class="pi pi-chart-line text-sm"></i>
+        </div>
+        <h2 class="text-sm font-semibold text-[#1F2937]">Indicateurs clés</h2>
+      </div>
+
+      <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
+        <app-stat-card
+          libelle="Demandes"
+          [valeur]="s.demandes.total"
+          icone="pi-box"
+        />
+        <app-stat-card
+          libelle="Livraisons terminées"
+          [valeur]="s.livraisons.par_statut['terminee']"
+          [detail]="(s.livraisons.taux_terminees_pct ?? 0) + ' % des livraisons'"
+          icone="pi-check-circle"
+        />
+        <app-stat-card
+          libelle="Revenus"
+          [valeur]="s.paiements.valides.montant_total | ar"
+          [detail]="s.paiements.valides.nombre + ' paiement(s) validé(s)'"
+          icone="pi-wallet"
+        />
+        <app-stat-card
+          libelle="Paiements échoués"
+          [valeur]="s.paiements.echoues"
+          icone="pi-times-circle"
+        />
+        <app-stat-card
+          libelle="Délai moyen d'affectation"
+          [valeur]="minutes(s.delais.affectation_moyenne_min)"
+          icone="pi-clock"
+        />
+        <app-stat-card
+          libelle="Délai moyen de livraison"
+          [valeur]="minutes(s.delais.livraison_moyenne_min)"
+          icone="pi-stopwatch"
+        />
+      </div>
     </section>
 
-    <section class="bg-white border border-gray-100 rounded-2xl p-6">
-      <p class="text-xs font-semibold uppercase tracking-widest text-gray-400 mb-4">Revenus (Ar)</p>
-      <div class="h-64"><canvas baseChart [data]="barData()" [options]="barOptions" type="bar"></canvas></div>
+    <!-- Évolution et revenus -->
+    <section class="flex flex-col gap-3">
+      <div class="flex items-center gap-2">
+        <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#EAF1FF] text-[#1A64DD]">
+          <i class="pi pi-chart-bar text-sm"></i>
+        </div>
+        <h2 class="text-sm font-semibold text-[#1F2937]">Évolution de l'activité</h2>
+      </div>
+
+      <div class="grid grid-cols-1 gap-3 xl:grid-cols-2">
+
+        <!-- Évolution -->
+        <section class="rounded-xl border border-[#E2E8F0] bg-white p-4 sm:p-5">
+          <div class="mb-4">
+            <h3 class="text-sm font-semibold text-[#1F2937]">Évolution des activités</h3>
+            <p class="mt-0.5 text-xs text-[#94A3B8]">
+              Nombre de demandes et livraisons par {{ evolution()?.pas ?? 'jour' }}.
+            </p>
+          </div>
+          <div class="h-64 sm:h-72">
+            <canvas
+              baseChart
+              [data]="lineData()"
+              [options]="lineOptions"
+              type="line"
+            ></canvas>
+          </div>
+        </section>
+
+        <!-- Revenus -->
+        <section class="rounded-xl border border-[#E2E8F0] bg-white p-4 sm:p-5">
+          <div class="mb-4">
+            <h3 class="text-sm font-semibold text-[#1F2937]">Évolution des revenus</h3>
+            <p class="mt-0.5 text-xs text-[#94A3B8]">
+              Revenus générés par période (Ar).
+            </p>
+          </div>
+          <div class="h-64 sm:h-72">
+            <canvas
+              baseChart
+              [data]="barData()"
+              [options]="barOptions"
+              type="bar"
+            ></canvas>
+          </div>
+        </section>
+
+      </div>
     </section>
 
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-      <app-doughnut-statuts titre="Demandes par statut" [donnees]="s.demandes.par_statut" />
-      <app-doughnut-statuts titre="Livraisons par statut" [donnees]="s.livraisons.par_statut" />
-    </div>
+    <!-- Répartition par statut -->
+    <section class="flex flex-col gap-3">
+      <div class="flex items-center gap-2">
+        <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#EAF1FF] text-[#1A64DD]">
+          <i class="pi pi-chart-pie text-sm"></i>
+        </div>
+        <h2 class="text-sm font-semibold text-[#1F2937]">Répartition des statuts</h2>
+      </div>
 
-    <section class="bg-white border border-gray-100 rounded-2xl overflow-hidden">
-      <p class="text-xs font-semibold uppercase tracking-widest text-gray-400 p-6 pb-2">Paiements validés par mode</p>
+      <div class="grid grid-cols-1 gap-3 lg:grid-cols-2">
+        <app-doughnut-statuts
+          titre="Demandes par statut"
+          [donnees]="s.demandes.par_statut"
+        />
+        <app-doughnut-statuts
+          titre="Livraisons par statut"
+          [donnees]="s.livraisons.par_statut"
+        />
+      </div>
+    </section>
+
+    <!-- Paiements par mode -->
+    <section class="overflow-hidden rounded-xl border border-[#E2E8F0] bg-white">
+      <div class="flex items-center gap-2.5 border-b border-[#E2E8F0] px-4 py-3.5 sm:px-5">
+        <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#EAF1FF] text-[#1A64DD]">
+          <i class="pi pi-wallet text-sm"></i>
+        </div>
+        <div>
+          <h2 class="text-sm font-semibold text-[#1F2937]">Paiements par mode</h2>
+          <p class="text-xs text-[#94A3B8]">Répartition des paiements validés selon le moyen utilisé.</p>
+        </div>
+      </div>
+
       <p-table [value]="parMode()" [scrollable]="true">
-        <ng-template #header><tr><th>Mode</th><th>Paiements</th><th>Montant</th></tr></ng-template>
-        <ng-template #body let-m>
-          <tr><td class="font-medium">{{ m.libelle }}</td><td>{{ m.nombre }}</td><td>{{ m.montant | ar }}</td></tr>
+        <ng-template #header>
+          <tr>
+            <th class="bg-[#F8FAFC] px-4 py-3 text-xs font-semibold text-[#64748B]">Mode</th>
+            <th class="bg-[#F8FAFC] px-4 py-3 text-xs font-semibold text-[#64748B]">Paiements</th>
+            <th class="bg-[#F8FAFC] px-4 py-3 text-xs font-semibold text-[#64748B]">Montant</th>
+          </tr>
         </ng-template>
-        <ng-template #emptymessage><tr><td colspan="3" class="text-center py-6 text-gray-400">Aucun paiement validé</td></tr></ng-template>
+
+        <ng-template #body let-m>
+          <tr class="transition-colors hover:bg-[#F8FAFC]">
+            <td class="px-4 py-3 text-sm font-medium text-[#334155]">{{ m.libelle }}</td>
+            <td class="px-4 py-3 text-sm text-[#64748B]">{{ m.nombre }}</td>
+            <td class="px-4 py-3 text-sm font-semibold text-[#334155]">{{ m.montant | ar }}</td>
+          </tr>
+        </ng-template>
+
+        <ng-template #emptymessage>
+          <tr>
+            <td colspan="3" class="px-4 py-8 text-center text-sm text-[#94A3B8]">
+              Aucun paiement validé
+            </td>
+          </tr>
+        </ng-template>
       </p-table>
     </section>
 
-    <section class="bg-white border border-gray-100 rounded-2xl overflow-hidden">
-      <p class="text-xs font-semibold uppercase tracking-widest text-gray-400 p-6 pb-2">Performance des livreurs</p>
+    <!-- Performance des livreurs -->
+    <section class="overflow-hidden rounded-xl border border-[#E2E8F0] bg-white">
+      <div class="flex items-center gap-2.5 border-b border-[#E2E8F0] px-4 py-3.5 sm:px-5">
+        <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#EAF1FF] text-[#1A64DD]">
+          <i class="pi pi-users text-sm"></i>
+        </div>
+        <div>
+          <h2 class="text-sm font-semibold text-[#1F2937]">Performance des livreurs</h2>
+          <p class="text-xs text-[#94A3B8]">Suivi des missions et taux de réussite par livreur.</p>
+        </div>
+      </div>
+
       <p-table [value]="livreurs()" [scrollable]="true">
         <ng-template #header>
           <tr>
-            <th>Livreur</th><th>Disponibilité</th><th>Missions acceptées</th><th>Terminées</th><th>Inachevées</th><th>Refus</th><th>Expirées</th><th>Taux de réussite</th>
+            <th class="min-w-40 bg-[#F8FAFC] px-4 py-3 text-xs font-semibold text-[#64748B]">Livreur</th>
+            <th class="min-w-32 bg-[#F8FAFC] px-4 py-3 text-xs font-semibold text-[#64748B]">Disponibilité</th>
+            <th class="bg-[#F8FAFC] px-4 py-3 text-xs font-semibold text-[#64748B]">Missions acceptées</th>
+            <th class="bg-[#F8FAFC] px-4 py-3 text-xs font-semibold text-[#64748B]">Terminées</th>
+            <th class="bg-[#F8FAFC] px-4 py-3 text-xs font-semibold text-[#64748B]">Inachevées</th>
+            <th class="bg-[#F8FAFC] px-4 py-3 text-xs font-semibold text-[#64748B]">Refus</th>
+            <th class="bg-[#F8FAFC] px-4 py-3 text-xs font-semibold text-[#64748B]">Expirées</th>
+            <th class="min-w-32 bg-[#F8FAFC] px-4 py-3 text-xs font-semibold text-[#64748B]">Taux de réussite</th>
           </tr>
         </ng-template>
+
         <ng-template #body let-l>
-          <tr>
-            <td class="font-medium">{{ l.prenom }} {{ l.nom }}</td>
-            <td><p-tag [value]="labelStatut(l.disponibilite)" [severity]="severite(l.disponibilite)" /></td>
-            <td>{{ l.missions_acceptees }}</td>
-            <td>{{ l.terminees }}</td>
-            <td>{{ l.inachevees }}</td>
-            <td>{{ l.refus }}</td>
-            <td>{{ l.expirees }}</td>
-            <td>{{ l.taux_reussite_pct === null ? '—' : l.taux_reussite_pct + ' %' }}</td>
+          <tr class="transition-colors hover:bg-[#F8FAFC]">
+            <td class="whitespace-nowrap px-4 py-3 text-sm font-medium text-[#334155]">
+              {{ l.prenom }} {{ l.nom }}
+            </td>
+            <td class="px-4 py-3">
+              <p-tag
+                [value]="labelStatut(l.disponibilite)"
+                [severity]="severite(l.disponibilite)"
+              />
+            </td>
+            <td class="px-4 py-3 text-sm text-[#64748B]">{{ l.missions_acceptees }}</td>
+            <td class="px-4 py-3 text-sm text-[#64748B]">{{ l.terminees }}</td>
+            <td class="px-4 py-3 text-sm text-[#64748B]">{{ l.inachevees }}</td>
+            <td class="px-4 py-3 text-sm text-[#64748B]">{{ l.refus }}</td>
+            <td class="px-4 py-3 text-sm text-[#64748B]">{{ l.expirees }}</td>
+            <td class="px-4 py-3 text-sm font-semibold text-[#334155]">
+              {{ l.taux_reussite_pct === null ? '—' : l.taux_reussite_pct + ' %' }}
+            </td>
           </tr>
         </ng-template>
-        <ng-template #emptymessage><tr><td colspan="8" class="text-center py-6 text-gray-400">Aucun livreur</td></tr></ng-template>
+
+        <ng-template #emptymessage>
+          <tr>
+            <td colspan="8" class="px-4 py-8 text-center text-sm text-[#94A3B8]">
+              Aucun livreur
+            </td>
+          </tr>
+        </ng-template>
       </p-table>
     </section>
+
   } @else {
-    <p class="text-sm text-gray-400">Chargement…</p>
+    <div class="rounded-xl border border-[#E2E8F0] bg-white px-4 py-10 text-center">
+      <i class="pi pi-spin pi-spinner text-xl text-[#1A64DD]"></i>
+      <p class="mt-2 text-sm text-[#64748B]">Chargement des statistiques…</p>
+    </div>
   }
 </div>

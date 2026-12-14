@@ -1,9 +1,20 @@
-<div class="flex flex-col gap-8">
-  <div>
-    <h1 class="text-2xl font-semibold tracking-tight">Configuration</h1>
-    <p class="text-sm text-gray-500">Tarification et paramètres de fonctionnement de la plateforme.</p>
+
+<div class="flex w-full flex-col gap-4">
+
+  <!-- En-tête -->
+  <div class="relative overflow-hidden rounded-xl bg-gradient-to-r from-[#1552B5] to-[#1A64DD] px-5 py-4 text-white sm:px-6">
+    <div class="pointer-events-none absolute -right-10 -top-20 h-48 w-48 rounded-full border border-white/10"></div>
+    <div class="pointer-events-none absolute -right-2 -top-14 h-32 w-32 rounded-full border border-white/10"></div>
+
+    <div class="relative">
+      <h1 class="text-lg font-semibold tracking-tight sm:text-xl">Configuration</h1>
+      <p class="mt-1 text-xs text-blue-100 sm:text-sm">
+        Tarification et paramètres de fonctionnement de la plateforme.
+      </p>
+    </div>
   </div>
 
   <app-tarifs />
   <app-parametres />
+
 </div>

@@ -1,70 +1,132 @@
-<div class="flex flex-col gap-6">
-  <div class="flex items-center justify-between gap-4">
-    <div>
-      <h1 class="text-2xl font-semibold tracking-tight">Livreurs</h1>
-      <p class="text-sm text-gray-500">Un livreur sans véhicule assigné ne peut pas recevoir de mission.</p>
+<div class="flex w-full flex-col gap-4">
+  <!-- En-tête -->
+  <header
+    class="relative overflow-hidden rounded-xl bg-gradient-to-r from-[#1552B5] to-[#1A64DD] px-5 py-4 text-white sm:px-6">
+    <div class="pointer-events-none absolute -right-10 -top-20 h-48 w-48 rounded-full border border-white/10"></div>
+    <div class="pointer-events-none absolute -right-2 -top-14 h-32 w-32 rounded-full border border-white/10"></div>
+
+    <div class="relative flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      <div>
+        <div class="mb-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-blue-100">
+          Gestion logistique
+        </div>
+        <h1 class="text-lg font-semibold tracking-tight sm:text-xl">Livreurs</h1>
+        <p class="mt-1 text-xs text-blue-100 sm:text-sm">
+          Gérez les livreurs, leurs véhicules et leurs zones d'intervention.
+        </p>
+      </div>
+
+      <p-button label="Nouveau livreur" icon="pi pi-plus" (onClick)="ouvrirCreation()"
+        styleClass="!border-white !bg-white !text-[#1552B5] hover:!bg-blue-50" />
     </div>
-    <p-button label="Nouveau livreur" icon="pi pi-plus" (onClick)="ouvrirCreation()" />
+  </header>
+
+  <!-- Information importante -->
+  <div class="flex items-start gap-3 rounded-xl border border-[#DCE8FA] bg-[#F1F6FE] px-4 py-3">
+    <i class="pi pi-info-circle mt-0.5 text-[#1A64DD]"></i>
+    <p class="text-xs leading-relaxed text-[#475569]">
+      Un livreur doit disposer d'un véhicule assigné pour pouvoir recevoir une mission.
+    </p>
   </div>
 
-  <div class="bg-white border border-gray-100 rounded-2xl overflow-hidden">
-    <p-table
-      [value]="items()"
-      [lazy]="true"
-      (onLazyLoad)="charger($event)"
-      [paginator]="true"
-      [rows]="20"
-      [rowsPerPageOptions]="[10, 20, 50]"
-      [totalRecords]="total()"
-      [loading]="loading()"
-      [scrollable]="true"
-    >
+  <!-- Liste des livreurs -->
+  <section class="overflow-hidden rounded-xl border border-[#E2E8F0] bg-white">
+    <div class="flex items-center gap-2.5 border-b border-[#E2E8F0] px-4 py-3.5 sm:px-5">
+      <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#EAF1FF] text-[#1A64DD]">
+        <i class="pi pi-users text-sm"></i>
+      </div>
+      <div>
+        <h2 class="text-sm font-semibold text-[#1F2937]">Liste des livreurs</h2>
+        <p class="text-xs text-[#94A3B8]">Informations personnelles et affectations</p>
+      </div>
+    </div>
+
+    <p-table [value]="items()" [lazy]="true" (onLazyLoad)="charger($event)" [paginator]="true" [rows]="20"
+      [rowsPerPageOptions]="[10, 20, 50]" [totalRecords]="total()" [loading]="loading()" [scrollable]="true">
       <ng-template #header>
         <tr>
-          <th>Livreur</th>
-          <th>Téléphone</th>
-          <th>CIN</th>
-          <th>Permis</th>
-          <th>Véhicule</th>
-          <th>Zones</th>
-          <th>Disponibilité</th>
-          <th>Compte</th>
-          <th class="w-28"></th>
+          <th class="min-w-48 bg-[#F8FAFC] px-4 py-3 text-xs font-semibold text-[#64748B]">Livreur</th>
+          <th class="min-w-32 bg-[#F8FAFC] px-4 py-3 text-xs font-semibold text-[#64748B]">Téléphone</th>
+          <th class="min-w-32 bg-[#F8FAFC] px-4 py-3 text-xs font-semibold text-[#64748B]">CIN</th>
+          <th class="min-w-28 bg-[#F8FAFC] px-4 py-3 text-xs font-semibold text-[#64748B]">Permis</th>
+          <th class="min-w-28 bg-[#F8FAFC] px-4 py-3 text-xs font-semibold text-[#64748B]">Véhicule</th>
+          <th class="bg-[#F8FAFC] px-4 py-3 text-xs font-semibold text-[#64748B]">Zones</th>
+          <th class="min-w-32 bg-[#F8FAFC] px-4 py-3 text-xs font-semibold text-[#64748B]">Disponibilité</th>
+          <th class="min-w-28 bg-[#F8FAFC] px-4 py-3 text-xs font-semibold text-[#64748B]">Compte</th>
+          <th class="w-28 bg-[#F8FAFC] px-4 py-3 text-right text-xs font-semibold text-[#64748B]">Actions</th>
         </tr>
       </ng-template>
+
       <ng-template #body let-l>
-        <tr>
-          <td>
-            <div class="font-medium">{{ l.prenom }} {{ l.nom }}</div>
-            <div class="text-xs text-gray-400">{{ l.email }}</div>
+        <tr class="transition-colors hover:bg-[#F8FAFC]">
+          <td class="px-4 py-3">
+            <div class="text-sm font-semibold text-[#334155]">
+              {{ l.prenom }} {{ l.nom }}
+            </div>
+            <div class="mt-0.5 text-xs text-[#94A3B8]">{{ l.email }}</div>
           </td>
-          <td>{{ l.telephone }}</td>
-          <td>{{ l.cin }}</td>
-          <td>
-            <div class="flex gap-1">
+
+          <td class="whitespace-nowrap px-4 py-3 text-sm text-[#64748B]">
+            {{ l.telephone }}
+          </td>
+
+          <td class="whitespace-nowrap px-4 py-3 text-sm text-[#64748B]">
+            {{ l.cin }}
+          </td>
+
+          <td class="px-4 py-3">
+            <div class="flex flex-wrap gap-1">
               @for (p of l.permis; track p) {
-                <p-tag [value]="p" severity="secondary" />
+              <p-tag [value]="p" severity="secondary" />
               }
             </div>
           </td>
-          <td>{{ l.immatriculation ?? '—' }}</td>
-          <td>{{ l.nb_zones }}</td>
-          <td><p-tag [value]="labelStatut(l.disponibilite)" [severity]="severite(l.disponibilite)" /></td>
-          <td><p-tag [value]="labelStatut(l.statut_compte)" [severity]="severite(l.statut_compte)" /></td>
-          <td class="whitespace-nowrap">
-            <p-button icon="pi pi-pencil" [text]="true" [rounded]="true" severity="secondary" (onClick)="ouvrirEdition(l)" />
-            <p-button icon="pi pi-trash" [text]="true" [rounded]="true" severity="danger" (onClick)="supprimer(l)" />
+
+          <td class="whitespace-nowrap px-4 py-3 text-sm text-[#334155]">
+            {{ l.immatriculation ?? '—' }}
+          </td>
+
+          <td class="px-4 py-3 text-sm text-[#64748B]">
+            {{ l.nb_zones }}
+          </td>
+
+          <td class="px-4 py-3">
+            <p-tag [value]="labelStatut(l.disponibilite)" [severity]="severite(l.disponibilite)" />
+          </td>
+
+          <td class="px-4 py-3">
+            <p-tag [value]="labelStatut(l.statut_compte)" [severity]="severite(l.statut_compte)" />
+          </td>
+
+          <td class="whitespace-nowrap px-4 py-3 text-right">
+            <p-button icon="pi pi-pencil" [text]="true" [rounded]="true" severity="secondary"
+              (onClick)="ouvrirEdition(l)" pTooltip="Modifier" />
+            <p-button icon="pi pi-trash" [text]="true" [rounded]="true" severity="danger" (onClick)="supprimer(l)"
+              pTooltip="Supprimer" />
           </td>
         </tr>
       </ng-template>
+
       <ng-template #emptymessage>
-        <tr><td colspan="9" class="text-center py-8 text-gray-400">Aucun livreur</td></tr>
+        <tr>
+          <td colspan="9" class="px-4 py-10 text-center">
+            <div class="flex flex-col items-center gap-2">
+              <div class="flex h-10 w-10 items-center justify-center rounded-full bg-[#F1F5F9] text-[#94A3B8]">
+                <i class="pi pi-users text-lg"></i>
+              </div>
+              <span class="text-sm font-medium text-[#64748B]">Aucun livreur</span>
+              <span class="text-xs text-[#94A3B8]">Les livreurs créés apparaîtront ici.</span>
+            </div>
+          </td>
+        </tr>
       </ng-template>
     </p-table>
-  </div>
+  </section>
 </div>
 
-<p-dialog [(visible)]="dialogOuvert" [modal]="true" [draggable]="false" [header]="enEdition() ? 'Modifier le livreur' : 'Nouveau livreur'" [style]="{ width: '38rem' }">
+<!-- Dialogue livreur -->
+<p-dialog [(visible)]="dialogOuvert" [modal]="true" [draggable]="false"
+  [header]="enEdition() ? 'Modifier le livreur' : 'Nouveau livreur'" [style]="{ width: '38rem' }">
   <form [formGroup]="form" (ngSubmit)="enregistrer()" class="flex flex-col gap-4">
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
       <div class="flex flex-col gap-1">
@@ -93,18 +155,18 @@
     </div>
 
     @if (!enEdition()) {
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div class="flex flex-col gap-1">
-          <label for="email" class="text-sm font-medium text-gray-700">Adresse e-mail</label>
-          <input id="email" type="email" pInputText formControlName="email" class="w-full" />
-          @if (err('email'); as m) { <small class="text-red-600">{{ m }}</small> }
-        </div>
-        <div class="flex flex-col gap-1">
-          <label for="user" class="text-sm font-medium text-gray-700">Nom d'utilisateur</label>
-          <input id="user" pInputText formControlName="nom_utilisateur" class="w-full" />
-          @if (err('nom_utilisateur'); as m) { <small class="text-red-600">{{ m }}</small> }
-        </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <div class="flex flex-col gap-1">
+        <label for="email" class="text-sm font-medium text-gray-700">Adresse e-mail</label>
+        <input id="email" type="email" pInputText formControlName="email" class="w-full" />
+        @if (err('email'); as m) { <small class="text-red-600">{{ m }}</small> }
       </div>
+      <div class="flex flex-col gap-1">
+        <label for="user" class="text-sm font-medium text-gray-700">Nom d'utilisateur</label>
+        <input id="user" pInputText formControlName="nom_utilisateur" class="w-full" />
+        @if (err('nom_utilisateur'); as m) { <small class="text-red-600">{{ m }}</small> }
+      </div>
+    </div>
     }
 
     <div class="flex flex-col gap-1">
@@ -115,18 +177,20 @@
 
     <div class="flex flex-col gap-1">
       <label class="text-sm font-medium text-gray-700">Zones d'intervention</label>
-      <p-multiselect [options]="zones()" optionLabel="nom_zone" optionValue="id_zone" formControlName="zones" display="chip" placeholder="Choisir" fluid />
+      <p-multiselect [options]="zones()" optionLabel="nom_zone" optionValue="id_zone" formControlName="zones"
+        display="chip" placeholder="Choisir" fluid />
       @if (err('zones'); as m) { <small class="text-red-600">{{ m }}</small> }
     </div>
 
     <div class="flex flex-col gap-1">
       <label class="text-sm font-medium text-gray-700">Véhicule habituel</label>
-      <p-select [options]="vehicules()" optionLabel="immatriculation" optionValue="id_vehicule" placeholder="Aucun" [showClear]="true" formControlName="id_vehicule" fluid />
+      <p-select [options]="vehicules()" optionLabel="immatriculation" optionValue="id_vehicule" placeholder="Aucun"
+        [showClear]="true" formControlName="id_vehicule" fluid />
       @if (err('id_vehicule'); as m) { <small class="text-red-600">{{ m }}</small> }
     </div>
 
     @if (!enEdition()) {
-      <small class="text-gray-400">Un mot de passe temporaire sera généré et affiché après la création.</small>
+    <small class="text-gray-400">Un mot de passe temporaire sera généré et affiché après la création.</small>
     }
 
     <div class="flex justify-end gap-2 pt-2">

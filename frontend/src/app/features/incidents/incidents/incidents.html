@@ -1,22 +1,65 @@
-<div class="flex flex-col gap-6">
-  <div>
-    <h1 class="text-2xl font-semibold tracking-tight">{{ estPersonnel ? 'Incidents' : 'Mes incidents' }}</h1>
-    <p class="text-sm text-gray-500">
-      {{ estPersonnel ? 'Problèmes signalés par les livreurs et les expéditeurs.' : "Pour déclarer un incident, ouvrez le détail de la demande concernée." }}
-    </p>
-  </div>
 
-  <p-select
-    [options]="statuts"
-    optionLabel="label"
-    optionValue="value"
-    placeholder="Tous les statuts"
-    [showClear]="true"
-    [formControl]="filtreStatut"
-    class="w-full sm:w-56"
-  />
+<div class="flex w-full flex-col gap-4">
 
-  <div class="bg-white border border-gray-100 rounded-2xl overflow-hidden">
+  <!-- En-tête -->
+  <section class="relative overflow-hidden rounded-xl bg-gradient-to-r from-[#1552B5] to-[#1A64DD] px-5 py-4 sm:px-6">
+    <div class="pointer-events-none absolute -right-10 -top-20 h-48 w-48 rounded-full border border-white/10"></div>
+    <div class="pointer-events-none absolute -right-2 -top-14 h-32 w-32 rounded-full border border-white/10"></div>
+
+    <div class="relative flex items-center gap-3">
+      <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/15">
+        <i class="pi pi-exclamation-triangle text-lg text-white"></i>
+      </div>
+
+      <div class="min-w-0">
+        <h1 class="mt-0.5 text-lg font-bold tracking-tight text-white sm:text-xl">
+          {{ estPersonnel ? 'Incidents' : 'Mes incidents' }}
+        </h1>
+        <p class="mt-1 text-xs leading-relaxed text-blue-100 sm:text-sm">
+          {{ estPersonnel ? 'Problèmes signalés par les livreurs et les expéditeurs.' : "Pour déclarer un incident, ouvrez le détail de la demande concernée." }}
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Filtre -->
+  <section class="flex flex-col gap-3 rounded-xl border border-[#E2E8F0] bg-white p-4 sm:flex-row sm:items-center sm:justify-between">
+    <div class="flex items-center gap-2">
+      <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#EAF1FF]">
+        <i class="pi pi-filter text-sm text-[#1A64DD]"></i>
+      </div>
+      <div>
+        <p class="text-sm font-semibold text-[#334155]">Filtrer les incidents</p>
+        <p class="text-xs text-[#94A3B8]">Affiner la liste par statut</p>
+      </div>
+    </div>
+
+    <p-select
+      [options]="statuts"
+      optionLabel="label"
+      optionValue="value"
+      placeholder="Tous les statuts"
+      [showClear]="true"
+      [formControl]="filtreStatut"
+      class="w-full sm:w-64"
+    />
+  </section>
+
+  <!-- Tableau des incidents -->
+  <section class="overflow-hidden rounded-xl border border-[#E2E8F0] bg-white">
+
+    <div class="flex items-center justify-between border-b border-[#E2E8F0] px-4 py-3.5 sm:px-5">
+      <div class="flex items-center gap-2.5">
+        <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#EAF1FF]">
+          <i class="pi pi-list text-sm text-[#1A64DD]"></i>
+        </div>
+        <div>
+          <h2 class="text-sm font-semibold text-[#1F2937]">Liste des incidents</h2>
+          <p class="text-xs text-[#94A3B8]">Consultez et suivez les signalements</p>
+        </div>
+      </div>
+    </div>
+
     <p-table
       [value]="items()"
       [lazy]="true"
@@ -30,36 +73,98 @@
     >
       <ng-template #header>
         <tr>
-          <th>N°</th>
+          <th class="whitespace-nowrap">N°</th>
           <th>Type</th>
           <th>Livraison</th>
-          @if (estPersonnel) { <th>Déclaré par</th> }
+          @if (estPersonnel) {
+            <th>Déclaré par</th>
+          }
           <th>Statut</th>
           <th>Responsable</th>
-          <th>Déclaré le</th>
-          <th></th>
+          <th class="whitespace-nowrap">Déclaré le</th>
+          <th class="text-right">Action</th>
         </tr>
       </ng-template>
+
       <ng-template #body let-i>
         <tr>
-          <td class="font-medium">{{ i.id_incident }}</td>
-          <td>
-            <div class="text-sm">{{ libelleType(i.type_incident) }}</div>
-            <div class="text-xs text-gray-400 max-w-xs truncate">{{ i.description }}</div>
+          <td class="font-medium text-[#334155]">
+            {{ i.id_incident }}
           </td>
-          <td class="text-sm">{{ i.numero_suivi }}</td>
-          @if (estPersonnel) { <td class="text-sm">{{ i.declarant }}</td> }
-          <td><p-tag [value]="labelStatut(i.statut)" [severity]="severite(i.statut)" /></td>
-          <td class="text-sm text-gray-500">{{ i.responsable ?? '—' }}</td>
-          <td class="text-sm text-gray-500 whitespace-nowrap">{{ i.date_creation | date: 'dd/MM/yyyy HH:mm' }}</td>
-          <td><p-button label="Ouvrir" size="small" severity="secondary" [text]="true" (onClick)="ouvrir(i)" /></td>
+
+          <td>
+            <div class="text-sm font-medium text-[#334155]">
+              {{ libelleType(i.type_incident) }}
+            </div>
+            <div class="max-w-xs truncate text-xs text-[#94A3B8]">
+              {{ i.description }}
+            </div>
+          </td>
+
+          <td class="text-sm font-medium text-[#475569]">
+            {{ i.numero_suivi }}
+          </td>
+
+          @if (estPersonnel) {
+            <td class="text-sm text-[#475569]">
+              {{ i.declarant }}
+            </td>
+          }
+
+          <td>
+            <p-tag
+              [value]="labelStatut(i.statut)"
+              [severity]="severite(i.statut)"
+            />
+          </td>
+
+          <td class="text-sm text-[#64748B]">
+            {{ i.responsable ?? '—' }}
+          </td>
+
+          <td class="whitespace-nowrap text-sm text-[#64748B]">
+            {{ i.date_creation | date: 'dd/MM/yyyy HH:mm' }}
+          </td>
+
+          <td class="text-right">
+            <p-button
+              label="Ouvrir"
+              size="small"
+              severity="secondary"
+              [text]="true"
+              (onClick)="ouvrir(i)"
+            />
+          </td>
         </tr>
       </ng-template>
+
       <ng-template #emptymessage>
-        <tr><td [attr.colspan]="estPersonnel ? 8 : 7" class="text-center py-8 text-gray-400">Aucun incident</td></tr>
+        <tr>
+          <td
+            [attr.colspan]="estPersonnel ? 8 : 7"
+            class="py-12 text-center"
+          >
+            <div class="flex flex-col items-center gap-2">
+              <div class="flex h-11 w-11 items-center justify-center rounded-full bg-[#F1F5F9]">
+                <i class="pi pi-inbox text-lg text-[#94A3B8]"></i>
+              </div>
+              <p class="text-sm font-medium text-[#475569]">Aucun incident</p>
+              <p class="text-xs text-[#94A3B8]">
+                Aucun signalement ne correspond aux critères actuels.
+              </p>
+            </div>
+          </td>
+        </tr>
       </ng-template>
     </p-table>
-  </div>
+  </section>
+
 </div>
 
-<app-incident-dialog [(visible)]="dialogOuvert" [idIncident]="idOuvert()" [peutAgir]="peutAgir" (modifie)="recharger()" />
+<!-- Dialogue incident -->
+<app-incident-dialog
+  [(visible)]="dialogOuvert"
+  [idIncident]="idOuvert()"
+  [peutAgir]="peutAgir"
+  (modifie)="recharger()"
+/>

@@ -1,10 +1,32 @@
-<div class="flex flex-col gap-6">
-  <div>
-    <h1 class="text-2xl font-semibold tracking-tight">Journal d'audit</h1>
-    <p class="text-sm text-gray-500">Qui a fait quoi, et quand.</p>
-  </div>
 
-  <div class="bg-white border border-gray-100 rounded-2xl overflow-hidden">
+<div class="flex w-full flex-col gap-4">
+  <!-- En-tête -->
+  <header class="relative overflow-hidden rounded-xl bg-gradient-to-r from-[#1552B5] to-[#1A64DD] px-5 py-4 text-white sm:px-6">
+    <div class="pointer-events-none absolute -right-10 -top-20 h-48 w-48 rounded-full border border-white/10"></div>
+    <div class="pointer-events-none absolute -right-2 -top-14 h-32 w-32 rounded-full border border-white/10"></div>
+
+    <div class="relative">
+      <h1 class="text-lg font-semibold tracking-tight sm:text-xl">
+        Journal d'audit
+      </h1>
+      <p class="mt-1 text-xs text-blue-100 sm:text-sm">
+        Consultez l'historique des actions effectuées sur la plateforme.
+      </p>
+    </div>
+  </header>
+
+  <!-- Journal -->
+  <section class="overflow-hidden rounded-xl border border-[#E2E8F0] bg-white">
+    <div class="flex items-center gap-2.5 border-b border-[#E2E8F0] px-4 py-3.5 sm:px-5">
+      <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#EAF1FF] text-[#1A64DD]">
+        <i class="pi pi-history text-sm"></i>
+      </div>
+      <div>
+        <h2 class="text-sm font-semibold text-[#1F2937]">Historique des activités</h2>
+        <p class="text-xs text-[#94A3B8]">Traçabilité des actions et événements système</p>
+      </div>
+    </div>
+
     <p-table
       [value]="items()"
       [lazy]="true"
@@ -15,29 +37,77 @@
       [totalRecords]="total()"
       [loading]="loading()"
       [scrollable]="true"
+      styleClass="p-datatable-sm"
     >
       <ng-template #header>
-        <tr><th>Date</th><th>Compte</th><th>Action</th><th>Objet</th><th>Détails</th></tr>
-      </ng-template>
-      <ng-template #body let-j>
         <tr>
-          <td class="text-sm whitespace-nowrap">{{ j.date_action | date: 'dd/MM/yyyy HH:mm:ss' }}</td>
-          <td>
-            @if (j.id_compte) {
-              <div class="text-sm font-medium">{{ j.nom_utilisateur }}</div>
-              <div class="text-xs text-gray-400">{{ j.email }}</div>
-            } @else {
-              <span class="text-sm text-gray-500">Système</span>
-            }
-          </td>
-          <td><p-tag [value]="libelle(j.action)" severity="secondary" /></td>
-          <td class="text-sm">{{ libelle(j.type_objet) }}{{ j.id_objet !== null ? ' n° ' + j.id_objet : '' }}</td>
-          <td class="text-sm text-gray-500">{{ j.details ?? '—' }}</td>
+          <th class="whitespace-nowrap bg-[#F8FAFC] px-4 py-3 text-xs font-semibold text-[#64748B]">
+            Date
+          </th>
+          <th class="bg-[#F8FAFC] px-4 py-3 text-xs font-semibold text-[#64748B]">
+            Compte
+          </th>
+          <th class="bg-[#F8FAFC] px-4 py-3 text-xs font-semibold text-[#64748B]">
+            Action
+          </th>
+          <th class="bg-[#F8FAFC] px-4 py-3 text-xs font-semibold text-[#64748B]">
+            Objet
+          </th>
+          <th class="bg-[#F8FAFC] px-4 py-3 text-xs font-semibold text-[#64748B]">
+            Détails
+          </th>
         </tr>
       </ng-template>
+
+      <ng-template #body let-j>
+        <tr class="transition-colors hover:bg-[#F8FAFC]">
+          <td class="whitespace-nowrap px-4 py-3 text-xs tabular-nums text-[#64748B]">
+            {{ j.date_action | date: 'dd/MM/yyyy HH:mm:ss' }}
+          </td>
+
+          <td class="px-4 py-3">
+            @if (j.id_compte) {
+              <div class="text-sm font-medium text-[#334155]">
+                {{ j.nom_utilisateur }}
+              </div>
+              <div class="mt-0.5 text-xs text-[#94A3B8]">
+                {{ j.email }}
+              </div>
+            } @else {
+              <span class="text-sm text-[#64748B]">Système</span>
+            }
+          </td>
+
+          <td class="px-4 py-3">
+            <p-tag
+              [value]="libelle(j.action)"
+              severity="secondary"
+            />
+          </td>
+
+          <td class="px-4 py-3 text-sm text-[#334155]">
+            {{ libelle(j.type_objet) }}{{ j.id_objet !== null ? ' n° ' + j.id_objet : '' }}
+          </td>
+
+          <td class="max-w-md px-4 py-3 text-sm leading-relaxed text-[#64748B]">
+            {{ j.details ?? '—' }}
+          </td>
+        </tr>
+      </ng-template>
+
       <ng-template #emptymessage>
-        <tr><td colspan="5" class="text-center py-8 text-gray-400">Aucune entrée</td></tr>
+        <tr>
+          <td colspan="5" class="px-4 py-10 text-center">
+            <div class="flex flex-col items-center gap-2">
+              <div class="flex h-10 w-10 items-center justify-center rounded-full bg-[#F1F5F9] text-[#94A3B8]">
+                <i class="pi pi-history text-lg"></i>
+              </div>
+              <span class="text-sm font-medium text-[#64748B]">Aucune entrée</span>
+              <span class="text-xs text-[#94A3B8]">Les actions enregistrées apparaîtront ici.</span>
+            </div>
+          </td>
+        </tr>
       </ng-template>
     </p-table>
-  </div>
+  </section>
 </div>

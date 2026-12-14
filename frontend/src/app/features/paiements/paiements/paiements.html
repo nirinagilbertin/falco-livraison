@@ -1,21 +1,99 @@
-<div class="flex flex-col gap-6">
-  <div class="flex flex-wrap items-center justify-between gap-4">
-    <div>
-      <h1 class="text-2xl font-semibold tracking-tight">Paiements</h1>
-      <p class="text-sm text-gray-500">Paiements simulés de toutes les demandes.</p>
+
+<div class="flex w-full flex-col gap-4">
+  <!-- En-tête et indicateur -->
+  <header class="relative overflow-hidden rounded-xl bg-gradient-to-r from-[#1552B5] to-[#1A64DD] px-5 py-4 text-white sm:px-6">
+    <div class="pointer-events-none absolute -right-10 -top-20 h-48 w-48 rounded-full border border-white/10"></div>
+    <div class="pointer-events-none absolute -right-2 -top-14 h-32 w-32 rounded-full border border-white/10"></div>
+
+    <div class="relative flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+      <div>
+        <h1 class="text-lg font-semibold tracking-tight sm:text-xl">
+          Paiements
+        </h1>
+        <p class="mt-1 text-xs text-blue-100 sm:text-sm">
+          Suivi des paiements simulés de toutes les demandes.
+        </p>
+      </div>
+
+      <div class="shrink-0 sm:w-64">
+        <app-stat-card
+          libelle="Total validé"
+          [valeur]="totalValide() | ar"
+          icone="pi-wallet"
+          class="block w-full"
+        />
+      </div>
     </div>
-    <app-stat-card libelle="Total validé" [valeur]="totalValide() | ar" icone="pi-wallet" class="w-full sm:w-64" />
-  </div>
+  </header>
 
-  <div class="flex flex-wrap items-center gap-3">
-    <input pInputText [formControl]="recherche" placeholder="N° de suivi, expéditeur, référence…" class="w-full sm:w-72" />
-    <p-select [options]="statuts" optionLabel="label" optionValue="value" placeholder="Tous les statuts" [showClear]="true" [formControl]="filtreStatut" class="w-full sm:w-48" />
-    <p-select [options]="modes" optionLabel="label" optionValue="value" placeholder="Tous les modes" [showClear]="true" [formControl]="filtreMode" class="w-full sm:w-48" />
-    <app-filtre-periode [(periode)]="periode" (periodeChange)="table().reset()" [autoriserVide]="true" [jours]="0" />
-  </div>
+  <!-- Recherche et filtres -->
+  <section class="rounded-xl border border-[#E2E8F0] bg-white p-4 sm:px-5">
+    <div class="flex flex-col gap-3">
+      <div class="flex items-center gap-2.5">
+        <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#EAF1FF] text-[#1A64DD]">
+          <i class="pi pi-filter text-sm"></i>
+        </div>
+        <div>
+          <h2 class="text-sm font-semibold text-[#1F2937]">Recherche et filtres</h2>
+          <p class="text-xs text-[#94A3B8]">Affinez les résultats des paiements.</p>
+        </div>
+      </div>
 
-  <div class="bg-white border border-gray-100 rounded-2xl overflow-hidden">
+      <div class="flex flex-wrap items-center gap-3">
+        <div class="relative w-full sm:min-w-64 sm:flex-1">
+          <i class="pi pi-search absolute left-3 top-1/2 z-10 -translate-y-1/2 text-sm text-[#94A3B8]"></i>
+          <input
+            pInputText
+            [formControl]="recherche"
+            placeholder="N° de suivi, expéditeur, référence…"
+            class="w-full pl-9"
+          />
+        </div>
+
+        <p-select
+          [options]="statuts"
+          optionLabel="label"
+          optionValue="value"
+          placeholder="Tous les statuts"
+          [showClear]="true"
+          [formControl]="filtreStatut"
+          class="w-full sm:w-48"
+        />
+
+        <p-select
+          [options]="modes"
+          optionLabel="label"
+          optionValue="value"
+          placeholder="Tous les modes"
+          [showClear]="true"
+          [formControl]="filtreMode"
+          class="w-full sm:w-48"
+        />
+
+        <app-filtre-periode
+          [(periode)]="periode"
+          (periodeChange)="table().reset()"
+          [autoriserVide]="true"
+          [jours]="0"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- Historique des paiements -->
+  <section class="overflow-hidden rounded-xl border border-[#E2E8F0] bg-white">
+    <div class="flex items-center gap-2.5 border-b border-[#E2E8F0] px-4 py-3.5 sm:px-5">
+      <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#EAF1FF] text-[#1A64DD]">
+        <i class="pi pi-wallet text-sm"></i>
+      </div>
+      <div>
+        <h2 class="text-sm font-semibold text-[#1F2937]">Historique des paiements</h2>
+        <p class="text-xs text-[#94A3B8]">Consultez les transactions et leurs détails.</p>
+      </div>
+    </div>
+
     <p-table
+      #tableRef
       [value]="items()"
       [lazy]="true"
       (onLazyLoad)="charger($event)"
@@ -28,26 +106,78 @@
     >
       <ng-template #header>
         <tr>
-          <th>Date</th><th>Demande</th><th>Expéditeur</th><th>Montant</th><th>Moyen de paiement</th><th>Statut</th><th>Détail</th>
+          <th class="whitespace-nowrap bg-[#F8FAFC] px-4 py-3 text-xs font-semibold text-[#64748B]">Date</th>
+          <th class="bg-[#F8FAFC] px-4 py-3 text-xs font-semibold text-[#64748B]">Demande</th>
+          <th class="bg-[#F8FAFC] px-4 py-3 text-xs font-semibold text-[#64748B]">Expéditeur</th>
+          <th class="bg-[#F8FAFC] px-4 py-3 text-xs font-semibold text-[#64748B]">Montant</th>
+          <th class="bg-[#F8FAFC] px-4 py-3 text-xs font-semibold text-[#64748B]">Moyen de paiement</th>
+          <th class="bg-[#F8FAFC] px-4 py-3 text-xs font-semibold text-[#64748B]">Statut</th>
+          <th class="bg-[#F8FAFC] px-4 py-3 text-xs font-semibold text-[#64748B]">Détail</th>
         </tr>
       </ng-template>
+
       <ng-template #body let-p>
-        <tr>
-          <td class="text-sm whitespace-nowrap">{{ p.date_creation | date: 'dd/MM/yyyy HH:mm' }}</td>
-          <td><a [routerLink]="['/demandes', p.id_demande]" class="font-medium text-blue-600 hover:underline">{{ p.numero_suivi }}</a></td>
-          <td class="text-sm">{{ p.expediteur }}</td>
-          <td class="whitespace-nowrap">{{ p.montant | ar }}</td>
-          <td class="text-sm">{{ libelleMode(p) }}</td>
-          <td><p-tag [value]="labelStatut(p.statut)" [severity]="severite(p.statut)" /></td>
-          <td class="text-sm text-gray-500">
-            @if (p.statut === 'valide') { Reçu {{ p.numero_recu }} } @else { {{ p.motif_echec ?? '—' }} }
-            <div class="text-xs text-gray-400">{{ p.reference_paiement }}</div>
+        <tr class="transition-colors hover:bg-[#F8FAFC]">
+          <td class="whitespace-nowrap px-4 py-3 text-xs tabular-nums text-[#64748B]">
+            {{ p.date_creation | date: 'dd/MM/yyyy HH:mm' }}
+          </td>
+
+          <td class="px-4 py-3">
+            <a
+              [routerLink]="['/demandes', p.id_demande]"
+              class="text-sm font-semibold text-[#1A64DD] hover:underline"
+            >
+              {{ p.numero_suivi }}
+            </a>
+          </td>
+
+          <td class="px-4 py-3 text-sm text-[#334155]">
+            {{ p.expediteur }}
+          </td>
+
+          <td class="whitespace-nowrap px-4 py-3 text-sm font-semibold text-[#334155]">
+            {{ p.montant | ar }}
+          </td>
+
+          <td class="px-4 py-3 text-sm text-[#64748B]">
+            {{ libelleMode(p) }}
+          </td>
+
+          <td class="px-4 py-3">
+            <p-tag
+              [value]="labelStatut(p.statut)"
+              [severity]="severite(p.statut)"
+            />
+          </td>
+
+          <td class="max-w-xs px-4 py-3">
+            <div class="text-sm text-[#64748B]">
+              @if (p.statut === 'valide') {
+                Reçu {{ p.numero_recu }}
+              } @else {
+                {{ p.motif_echec ?? '—' }}
+              }
+            </div>
+            <div class="mt-0.5 text-xs text-[#94A3B8]">
+              {{ p.reference_paiement }}
+            </div>
           </td>
         </tr>
       </ng-template>
+
       <ng-template #emptymessage>
-        <tr><td colspan="7" class="text-center py-8 text-gray-400">Aucun paiement</td></tr>
+        <tr>
+          <td colspan="7" class="px-4 py-10 text-center">
+            <div class="flex flex-col items-center gap-2">
+              <div class="flex h-10 w-10 items-center justify-center rounded-full bg-[#F1F5F9] text-[#94A3B8]">
+                <i class="pi pi-wallet text-lg"></i>
+              </div>
+              <span class="text-sm font-medium text-[#64748B]">Aucun paiement</span>
+              <span class="text-xs text-[#94A3B8]">Les paiements correspondant à vos critères apparaîtront ici.</span>
+            </div>
+          </td>
+        </tr>
       </ng-template>
     </p-table>
-  </div>
+  </section>
 </div>

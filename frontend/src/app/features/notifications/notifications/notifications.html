@@ -1,15 +1,63 @@
-<div class="max-w-3xl flex flex-col gap-6">
-  <div class="flex flex-wrap items-center justify-between gap-4">
-    <div>
-      <h1 class="text-2xl font-semibold tracking-tight">Notifications</h1>
-      <p class="text-sm text-gray-500">{{ notif.nonLues() }} non lue(s).</p>
+
+<div class="flex w-full max-w-3xl flex-col gap-4">
+
+  <!-- En-tête -->
+  <div class="relative overflow-hidden rounded-xl bg-gradient-to-r from-[#1552B5] to-[#1A64DD] px-5 py-4 text-white sm:px-6">
+    <div class="pointer-events-none absolute -right-10 -top-20 h-48 w-48 rounded-full border border-white/10"></div>
+    <div class="pointer-events-none absolute -right-2 -top-14 h-32 w-32 rounded-full border border-white/10"></div>
+
+    <div class="relative flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <h1 class="text-lg font-semibold tracking-tight sm:text-xl">Notifications</h1>
+        <p class="mt-1 text-xs text-blue-100 sm:text-sm">
+          {{ notif.nonLues() }} non lue(s).
+        </p>
+      </div>
+
+      <p-button
+        label="Tout marquer comme lu"
+        icon="pi pi-check"
+        severity="secondary"
+        [outlined]="true"
+        [disabled]="notif.nonLues() === 0"
+        (onClick)="toutLire()"
+        styleClass="!border-white/30 !bg-white/10 !text-white hover:!bg-white/20"
+      />
     </div>
-    <p-button label="Tout marquer comme lu" icon="pi pi-check" severity="secondary" [outlined]="true" [disabled]="notif.nonLues() === 0" (onClick)="toutLire()" />
   </div>
 
-  <p-select [options]="filtres" optionLabel="label" optionValue="value" [formControl]="filtre" class="w-full sm:w-52" />
+  <!-- Filtre -->
+  <section class="rounded-xl border border-[#E2E8F0] bg-white p-4 sm:px-5">
+    <div class="flex flex-wrap items-center gap-3">
+      <div class="flex shrink-0 items-center gap-2.5">
+        <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#EAF1FF] text-[#1A64DD]">
+          <i class="pi pi-filter text-sm"></i>
+        </div>
+        <span class="text-sm font-semibold text-[#1F2937]">Filtrer</span>
+      </div>
 
-  <div class="bg-white border border-gray-100 rounded-2xl overflow-hidden">
+      <p-select
+        [options]="filtres"
+        optionLabel="label"
+        optionValue="value"
+        [formControl]="filtre"
+        class="w-full sm:w-56"
+      />
+    </div>
+  </section>
+
+  <!-- Liste des notifications -->
+  <section class="overflow-hidden rounded-xl border border-[#E2E8F0] bg-white">
+    <div class="flex items-center gap-2.5 border-b border-[#E2E8F0] px-4 py-3.5 sm:px-5">
+      <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#EAF1FF] text-[#1A64DD]">
+        <i class="pi pi-list text-sm"></i>
+      </div>
+      <div>
+        <h2 class="text-sm font-semibold text-[#1F2937]">Toutes les notifications</h2>
+        <p class="text-xs text-[#94A3B8]">Historique de vos notifications</p>
+      </div>
+    </div>
+
     <p-table
       [value]="items()"
       [lazy]="true"
@@ -21,20 +69,47 @@
       [loading]="loading()"
     >
       <ng-template #body let-n>
-        <tr class="cursor-pointer hover:bg-gray-50" (click)="ouvrir(n)">
-          <td class="w-6">
-            <span class="block w-2 h-2 rounded-full" [class]="n.statut === 'non_lue' ? 'bg-blue-500' : 'bg-transparent'"></span>
+        <tr class="cursor-pointer transition-colors hover:!bg-[#F8FAFC]" (click)="ouvrir(n)">
+          <td class="!w-8 !pl-5">
+            <span
+              class="block h-2 w-2 rounded-full"
+              [class]="n.statut === 'non_lue' ? 'bg-[#1A64DD]' : 'bg-transparent'"
+            ></span>
           </td>
+
           <td>
-            <div class="text-sm" [class]="n.statut === 'non_lue' ? 'font-medium text-gray-900' : 'text-gray-500'">{{ n.libelle }}</div>
-            <div class="text-xs text-gray-400 mt-0.5">{{ n.date_creation | date: 'dd/MM/yyyy HH:mm' }}</div>
+            <div
+              class="text-sm"
+              [class]="n.statut === 'non_lue' ? 'font-semibold text-[#1F2937]' : 'text-[#64748B]'"
+            >
+              {{ n.libelle }}
+            </div>
+            <div class="mt-1 text-xs text-[#94A3B8]">
+              {{ n.date_creation | date: 'dd/MM/yyyy HH:mm' }}
+            </div>
           </td>
-          <td class="w-32"><p-tag [value]="libelleType(n.type)" severity="secondary" /></td>
+
+          <td class="!w-32 !pr-5">
+            <p-tag [value]="libelleType(n.type)" severity="secondary" />
+          </td>
         </tr>
       </ng-template>
+
       <ng-template #emptymessage>
-        <tr><td colspan="3" class="text-center py-8 text-gray-400">Aucune notification</td></tr>
+        <tr>
+          <td colspan="3" class="!py-12">
+            <div class="flex flex-col items-center justify-center gap-2 text-center">
+              <div class="flex h-11 w-11 items-center justify-center rounded-full bg-[#F1F5F9] text-[#94A3B8]">
+                <i class="pi pi-inbox text-lg"></i>
+              </div>
+              <span class="text-sm font-medium text-[#475569]">Aucune notification</span>
+              <span class="text-xs text-[#94A3B8]">
+                Vous êtes à jour, aucune notification à afficher.
+              </span>
+            </div>
+          </td>
+        </tr>
       </ng-template>
     </p-table>
-  </div>
+  </section>
 </div>

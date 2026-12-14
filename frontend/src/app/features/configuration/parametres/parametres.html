@@ -1,51 +1,88 @@
-<section class="flex flex-col gap-4">
-  <h2 class="text-lg font-semibold tracking-tight">Paramètres</h2>
 
-  <div class="bg-white border border-gray-100 rounded-2xl px-6">
+<section class="flex flex-col gap-4">
+
+  <!-- En-tête -->
+  <div class="flex items-center gap-2.5">
+    <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#EAF1FF] text-[#1A64DD]">
+      <i class="pi pi-sliders-h text-sm"></i>
+    </div>
+    <div>
+      <h2 class="text-base font-semibold text-[#1F2937]">Paramètres</h2>
+      <p class="text-xs text-[#94A3B8]">Configuration générale du fonctionnement de la plateforme</p>
+    </div>
+  </div>
+
+  <!-- Liste des paramètres -->
+  <div class="overflow-hidden rounded-xl border border-[#E2E8F0] bg-white px-4 sm:px-5">
+
     @for (p of items(); track p.cle) {
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 py-4 border-b border-gray-50 last:border-0">
-        <div class="sm:max-w-md">
-          <div class="text-sm font-medium">{{ libelle(p) }}</div>
+      <div class="flex flex-col justify-between gap-3 border-b border-[#E2E8F0] py-4 last:border-0 sm:flex-row sm:items-center sm:gap-6">
+
+        <!-- Libellé et description -->
+        <div class="min-w-0 sm:max-w-md">
+          <div class="text-sm font-medium text-[#334155]">
+            {{ libelle(p) }}
+          </div>
+
           @if (aide(p); as a) {
-            <div class="text-xs text-gray-400">{{ a }}</div>
+            <div class="mt-0.5 text-xs leading-relaxed text-[#94A3B8]">
+              {{ a }}
+            </div>
           }
         </div>
 
-        <div class="flex items-center gap-2">
-          @switch (type(p)) {
-            @case ('jour') {
-              <p-select
-                [options]="jours"
-                optionLabel="label"
-                optionValue="value"
-                [ngModel]="saisies()[p.cle]"
-                (ngModelChange)="saisir(p.cle, $event)"
-                [disabled]="!editable(p)"
-                class="w-44"
-              />
+        <!-- Champ et action -->
+        <div class="flex w-full items-center gap-2 sm:w-auto sm:shrink-0">
+          <div class="min-w-0 flex-1 sm:w-44 sm:flex-none">
+            @switch (type(p)) {
+              @case ('jour') {
+              <p-select [options]="jours" optionLabel="label" optionValue="value" [ngModel]="saisies()[p.cle]"
+                (ngModelChange)="saisir(p.cle, $event)" [disabled]="!editable(p)" appendTo="body" class="w-full" />
+              }
+
+              @case ('nombre') {
+                <p-inputnumber
+                  [ngModel]="saisies()[p.cle]"
+                  (ngModelChange)="saisir(p.cle, $event)"
+                  [min]="1"
+                  [suffix]="suffixe(p)"
+                  [disabled]="!editable(p)"
+                  class="w-full"
+                />
+              }
+
+              @default {
+                <input
+                  pInputText
+                  [ngModel]="saisies()[p.cle]"
+                  (ngModelChange)="saisir(p.cle, $event)"
+                  [disabled]="!editable(p)"
+                  class="w-full"
+                />
+              }
             }
-            @case ('nombre') {
-              <p-inputnumber
-                [ngModel]="saisies()[p.cle]"
-                (ngModelChange)="saisir(p.cle, $event)"
-                [min]="1"
-                [suffix]="suffixe(p)"
-                [disabled]="!editable(p)"
-                class="w-44"
-              />
-            }
-            @default {
-              <input pInputText [ngModel]="saisies()[p.cle]" (ngModelChange)="saisir(p.cle, $event)" [disabled]="!editable(p)" class="w-44" />
-            }
-          }
+          </div>
 
           @if (editable(p)) {
-            <p-button label="Enregistrer" size="small" [disabled]="!modifie(p)" [loading]="enCours() === p.cle" (onClick)="enregistrer(p)" />
+            <p-button
+              label="Enregistrer"
+              icon="pi pi-check"
+              size="small"
+              [disabled]="!modifie(p)"
+              [loading]="enCours() === p.cle"
+              (onClick)="enregistrer(p)"
+            />
           }
         </div>
       </div>
     } @empty {
-      <p class="py-8 text-center text-sm text-gray-400">Aucun paramètre</p>
+      <div class="flex flex-col items-center justify-center gap-2 py-12 text-center">
+        <div class="flex h-11 w-11 items-center justify-center rounded-full bg-[#F1F5F9] text-[#94A3B8]">
+          <i class="pi pi-sliders-h text-lg"></i>
+        </div>
+        <span class="text-sm font-medium text-[#475569]">Aucun paramètre</span>
+        <span class="text-xs text-[#94A3B8]">Aucun paramètre de configuration disponible.</span>
+      </div>
     }
   </div>
 </section>
